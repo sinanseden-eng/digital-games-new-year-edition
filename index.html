@@ -3,903 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Year 2027 Game Hub — B1+/B2 Vocabulary &amp; General Culture Edition</title>
-<style>
-  :root {
-    --navy-deep: #060a18;
-    --navy: #0b1128;
-    --indigo: #111936;
-    --indigo-light: #1c2852;
-    --gold: #fbbf24;
-    --gold-deep: #f59e0b;
-    --gold-light: #fde68a;
-    --ruby: #f43f5e;
-    --emerald: #10b981;
-    --cyan: #38bdf8;
-    --purple: #a855f7;
-    --silver: #e2e8f0;
-    --muted: #94a3b8;
-    --glass: rgba(17, 25, 54, 0.78);
-    --glass-strong: rgba(6, 10, 24, 0.92);
-    --border-gold: rgba(251, 191, 36, 0.36);
-    --shadow-gold: 0 0 26px rgba(251, 191, 36, 0.14);
-    --radius: 16px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    min-height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: radial-gradient(circle at 18% 8%, #162044 0%, #0b1128 48%, #060a18 100%);
-    color: var(--silver);
-    overflow-x: hidden;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  #fx-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .app-shell {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  /* ================= TOP COMMAND BAR ================= */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(6, 10, 24, 0.9);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border-gold);
-    padding: 10px 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .brand-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.06));
-    border: 1px solid var(--border-gold);
-    color: var(--gold-light);
-    font-weight: 800;
-    font-size: 1rem;
-    padding: 9px 14px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: transform 0.14s, box-shadow 0.2s;
-  }
-  .brand-btn:hover { transform: translateY(-1px); box-shadow: 0 0 18px rgba(251, 191, 36, 0.3); }
-
-  .topbar-controls {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .ctrl-btn, .ctrl-select {
-    background: var(--indigo);
-    color: var(--silver);
-    border: 1px solid rgba(226, 232, 240, 0.2);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.16s;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .ctrl-btn:hover, .ctrl-select:hover { border-color: var(--gold); color: var(--gold-light); }
-  .ctrl-btn.active { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: var(--gold-light); }
-
-  /* ================= PERSISTENT TEAM SCOREBOARD ================= */
-  .scoreboard-strip {
-    background: rgba(11, 17, 40, 0.86);
-    border-bottom: 1px solid rgba(251, 191, 36, 0.2);
-    padding: 8px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    z-index: 30;
-  }
-
-  .team-chip {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: var(--glass);
-    border: 2px solid rgba(226, 232, 240, 0.14);
-    border-radius: 12px;
-    padding: 5px 10px;
-    cursor: pointer;
-    transition: all 0.18s;
-  }
-  .team-chip.active-turn {
-    border-color: var(--gold);
-    box-shadow: 0 0 16px rgba(251, 191, 36, 0.28);
-    background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(17, 25, 54, 0.94));
-  }
-  .team-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .team-name-input {
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--silver);
-    font-weight: 700;
-    font-size: 0.9rem;
-    width: 118px;
-    padding: 2px 4px;
-    border-radius: 6px;
-  }
-  .team-name-input:focus {
-    outline: none;
-    background: rgba(6, 10, 24, 0.85);
-    border-color: var(--gold);
-    color: #fff;
-  }
-  .team-score {
-    font-weight: 900;
-    font-size: 0.98rem;
-    color: var(--gold-light);
-    min-width: 44px;
-    text-align: center;
-  }
-  .score-mini-btn {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    border: 1px solid rgba(226, 232, 240, 0.22);
-    background: rgba(6, 10, 24, 0.75);
-    color: var(--silver);
-    font-weight: 800;
-    font-size: 0.88rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .score-mini-btn:hover { border-color: var(--gold); color: var(--gold); }
-
-  /* ================= MAIN CONTENT ================= */
-  .main-content {
-    flex: 1;
-    width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 20px 18px 42px;
-  }
-
-  .screen { display: none; animation: fadeIn 0.24s ease; }
-  .screen.active { display: block; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Shared Buttons & Panels */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 11px 18px;
-    border-radius: 12px;
-    font-size: 0.94rem;
-    font-weight: 700;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: transform 0.12s, box-shadow 0.2s, background 0.2s, opacity 0.2s;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-
-  .btn-gold {
-    background: linear-gradient(135deg, #fbbf24, #d97706);
-    color: #060a18;
-    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.3);
-  }
-  .btn-gold:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(251, 191, 36, 0.48); }
-
-  .btn-indigo {
-    background: var(--indigo-light);
-    color: var(--silver);
-    border-color: rgba(226, 232, 240, 0.2);
-  }
-  .btn-indigo:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-light); }
-
-  .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
-  .btn-ruby { background: linear-gradient(135deg, #f43f5e, #be123c); color: #fff; }
-
-  .glass-panel {
-    background: var(--glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border-gold);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-gold);
-  }
-
-  .game-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding: 12px 18px;
-    background: var(--glass);
-    border: 1px solid var(--border-gold);
-    border-radius: 16px;
-  }
-  .game-header h2 { font-size: 1.4rem; color: var(--gold-light); display: flex; align-items: center; gap: 8px; }
-  .game-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
-  .stat-pill {
-    background: rgba(6, 10, 24, 0.7);
-    border: 1px solid var(--border-gold);
-    border-radius: 10px;
-    padding: 7px 12px;
-    font-weight: 700;
-    font-size: 0.88rem;
-    color: var(--gold-light);
-  }
-
-  .timer-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(244, 63, 94, 0.16);
-    border: 1px solid rgba(244, 63, 94, 0.5);
-    color: #fda4af;
-    font-weight: 800;
-    font-size: 0.92rem;
-  }
-
-  /* ================= LOBBY HERO & GRIDS ================= */
-  .hero {
-    text-align: center;
-    padding: 24px 20px;
-    margin-bottom: 22px;
-    background: linear-gradient(145deg, rgba(17, 25, 54, 0.9), rgba(6, 10, 24, 0.9));
-    border: 1px solid var(--border-gold);
-    border-radius: 22px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), var(--shadow-gold);
-  }
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: rgba(251, 191, 36, 0.14);
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    color: var(--gold-light);
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .hero h1 {
-    font-size: clamp(1.85rem, 3.8vw, 3rem);
-    font-weight: 900;
-    background: linear-gradient(90deg, #fde68a 0%, #fbbf24 45%, #ffffff 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 8px;
-  }
-  .hero p { max-width: 780px; margin: 0 auto; color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
-
-  .section-label {
-    font-size: 0.85rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    margin: 18px 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .flagship-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .hub-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 16px;
-  }
-
-  .game-card {
-    background: linear-gradient(160deg, rgba(17, 25, 54, 0.92), rgba(6, 10, 24, 0.94));
-    border: 1px solid var(--border-gold);
-    border-radius: 18px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    cursor: pointer;
-    transition: transform 0.18s, box-shadow 0.2s, border-color 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-  .game-card.flagship {
-    border: 2px solid var(--gold);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(251, 191, 36, 0.18);
-  }
-  .game-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold-light);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(251, 191, 36, 0.26);
-  }
-  .game-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .game-icon {
-    width: 48px; height: 48px; border-radius: 13px;
-    background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.4);
-    display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
-  }
-  .game-tag {
-    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-    padding: 4px 9px; border-radius: 999px;
-    background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
-  }
-  .game-tag.flagship-tag {
-    background: rgba(251, 191, 36, 0.2); color: var(--gold-light); border-color: var(--gold);
-  }
-  .game-card h3 { font-size: 1.22rem; font-weight: 800; color: var(--gold-light); }
-  .game-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.48; flex: 1; }
-  .game-card-footer {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 8px; border-top: 1px solid rgba(226, 232, 240, 0.1);
-    font-size: 0.84rem; font-weight: 700; color: var(--gold);
-  }
-
-  /* ================= SHARED QUESTION UI ================= */
-  .q-box {
-    background: rgba(6, 10, 24, 0.78);
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 18px 20px;
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.45;
-    color: #fff;
-  }
-  .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .opt-btn {
-    text-align: left;
-    background: var(--indigo);
-    border: 2px solid rgba(226, 232, 240, 0.18);
-    border-radius: 13px;
-    padding: 13px 15px;
-    color: var(--silver);
-    font-size: 0.96rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .opt-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--indigo-light); }
-  .opt-letter {
-    width: 28px; height: 28px; border-radius: 8px;
-    background: rgba(251, 191, 36, 0.18); color: var(--gold-light);
-    font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .opt-btn.selected-amber { background: rgba(245, 158, 11, 0.32); border-color: var(--gold); color: #fff; box-shadow: 0 0 18px rgba(251, 191, 36, 0.35); }
-  .opt-btn.correct { background: rgba(16, 185, 129, 0.28); border-color: var(--emerald); color: #fff; }
-  .opt-btn.wrong { background: rgba(244, 63, 94, 0.28); border-color: var(--ruby); color: #fff; }
-  .opt-btn.eliminated { opacity: 0.18; pointer-events: none; }
-
-  .explain-box {
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.45);
-    border-radius: 12px;
-    padding: 12px 15px;
-    color: #d1fae5;
-    font-size: 0.94rem;
-    line-height: 1.45;
-    display: none;
-  }
-  .explain-box.show { display: block; }
-  .explain-box.wrong-exp { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.5); color: #ffe4e6; }
-
-  /* ================= GAME 1: BINGO / TOMBALA 2027 ================= */
-  .bingo-caller {
-    padding: 16px 20px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .tombala-ball {
-    width: 72px; height: 72px; border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b 65%, #92400e 100%);
-    color: #060a18; font-weight: 900; font-size: 1.35rem;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
-    flex-shrink: 0;
-  }
-  .tombala-ball.spin { animation: ballSpin 0.55s ease-out; }
-  @keyframes ballSpin {
-    0% { transform: rotate(0deg) scale(0.75); }
-    60% { transform: rotate(380deg) scale(1.1); }
-    100% { transform: rotate(360deg) scale(1); }
-  }
-  .bingo-clue-wrap { flex: 1; min-width: 240px; }
-  .bingo-clue-tag { font-size: 0.76rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; }
-  .bingo-clue-text { font-size: 1.18rem; font-weight: 800; color: #fff; margin-top: 4px; }
-
-  .bingo-boards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 16px;
-  }
-  .bingo-card-box {
-    padding: 14px;
-    border: 2px solid rgba(251, 191, 36, 0.28);
-    border-radius: 16px;
-    background: linear-gradient(160deg, rgba(17, 25, 54, 0.9), rgba(6, 10, 24, 0.92));
-  }
-  .bingo-card-box.active-board {
-    border-color: var(--gold);
-    box-shadow: 0 0 22px rgba(251, 191, 36, 0.25);
-  }
-  .bingo-card-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 10px; font-weight: 800; color: var(--gold-light);
-  }
-  .bingo-grid-4x4 {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .bingo-cell {
-    background: var(--indigo);
-    border: 1.5px solid rgba(226, 232, 240, 0.16);
-    border-radius: 10px;
-    min-height: 68px;
-    padding: 6px 4px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--silver);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    transition: all 0.16s;
-    position: relative;
-  }
-  .bingo-cell:hover:not(.stamped) { border-color: var(--gold); background: var(--indigo-light); }
-  .bingo-cell.stamped {
-    background: linear-gradient(135deg, rgba(251, 191, 36, 0.34), rgba(16, 185, 129, 0.28));
-    border-color: var(--gold);
-    color: #fff;
-    box-shadow: inset 0 0 14px rgba(251, 191, 36, 0.35);
-  }
-  .bingo-cell.stamped::after {
-    content: "★";
-    position: absolute; top: 2px; right: 4px;
-    font-size: 0.75rem; color: var(--gold-light);
-  }
-
-  /* ================= GAME 2: MONOPOLY MIDNIGHT METROPOLIS ================= */
-  .mono-layout {
-    display: grid;
-    grid-template-columns: 1fr 310px;
-    gap: 16px;
-    align-items: start;
-  }
-  .mono-board {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-rows: repeat(6, minmax(84px, auto));
-    gap: 5px;
-    background: rgba(6, 10, 24, 0.85);
-    border: 2px solid var(--gold);
-    border-radius: 18px;
-    padding: 8px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-  }
-  .mono-space {
-    background: var(--indigo);
-    border: 1.5px solid rgba(226, 232, 240, 0.18);
-    border-radius: 10px;
-    padding: 4px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-    min-height: 84px;
-    text-align: center;
-  }
-  .mono-space.corner {
-    background: linear-gradient(145deg, #1c2852, #0b1128);
-    border-color: var(--gold);
-  }
-  .mono-color-bar {
-    height: 8px;
-    border-radius: 4px;
-    margin-bottom: 3px;
-  }
-  .mono-space-name { font-size: 0.68rem; font-weight: 800; color: #fff; line-height: 1.15; }
-  .mono-space-price { font-size: 0.66rem; font-weight: 700; color: var(--gold-light); }
-  .mono-owner-tag {
-    font-size: 0.62rem; font-weight: 800; padding: 1px 4px; border-radius: 4px;
-    color: #060a18; margin-top: 2px; display: inline-block;
-  }
-  .mono-tokens {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 2px;
-    margin-top: 2px; font-size: 0.95rem;
-  }
-  .mono-center {
-    grid-column: 2 / 6;
-    grid-row: 2 / 6;
-    background: radial-gradient(circle at center, rgba(28, 40, 82, 0.85), rgba(6, 10, 24, 0.95));
-    border: 1px solid var(--border-gold);
-    border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    text-align: center;
-  }
-  .dice-row { display: flex; gap: 12px; }
-  .die {
-    width: 54px; height: 54px; border-radius: 12px;
-    background: linear-gradient(145deg, #fde68a, #f59e0b);
-    color: #060a18; font-size: 1.6rem; font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.35);
-  }
-  .die.rolling { animation: dieShake 0.4s ease infinite; }
-  @keyframes dieShake {
-    0%,100% { transform: rotate(0deg); }
-    25% { transform: rotate(-14deg) scale(1.06); }
-    75% { transform: rotate(14deg) scale(1.06); }
-  }
-  .mono-sidebar { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-  .mono-team-card {
-    background: rgba(6, 10, 24, 0.65);
-    border: 1.5px solid rgba(226, 232, 240, 0.14);
-    border-radius: 12px;
-    padding: 10px;
-  }
-  .mono-team-card.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(251, 191, 36, 0.22); }
-
-  /* ================= GAME 3: BILLIONAIRE 2027 ================= */
-  .bill-layout { display: grid; grid-template-columns: 1fr 270px; gap: 16px; }
-  .bill-stage { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-  .lifeline-btn {
-    background: rgba(251, 191, 36, 0.12);
-    border: 1.5px solid var(--gold);
-    color: var(--gold-light);
-    padding: 8px 13px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.84rem;
-    cursor: pointer;
-    transition: all 0.16s;
-  }
-  .lifeline-btn:hover:not(:disabled) { background: rgba(251, 191, 36, 0.26); }
-  .lifeline-btn:disabled { opacity: 0.3; text-decoration: line-through; cursor: not-allowed; }
-  .bill-ladder { padding: 12px; display: flex; flex-direction: column-reverse; gap: 5px; }
-  .ladder-step {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 7px 10px; border-radius: 9px; font-size: 0.84rem; font-weight: 700;
-    color: var(--muted); background: rgba(6, 10, 24, 0.5);
-  }
-  .ladder-step.safe { color: var(--gold-light); border: 1px solid rgba(251, 191, 36, 0.35); }
-  .ladder-step.current { background: linear-gradient(90deg, rgba(251, 191, 36, 0.34), rgba(251, 191, 36, 0.12)); color: #fff; border: 1px solid var(--gold); }
-  .ladder-step.passed { color: #6ee7b7; }
-  .poll-chart { display: none; background: rgba(6, 10, 24, 0.8); border: 1px solid var(--border-gold); border-radius: 12px; padding: 12px; }
-  .poll-chart.show { display: block; }
-  .poll-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; height: 100px; margin-top: 8px; }
-  .poll-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 3px; }
-  .poll-bar { width: 100%; max-width: 44px; background: linear-gradient(180deg, var(--gold-light), var(--gold)); border-radius: 6px 6px 0 0; }
-
-  /* ================= GAME 4: JEOPARDY 5x5 ================= */
-  .jeopardy-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .jeo-cat {
-    background: linear-gradient(180deg, #1c2852, #111936);
-    border: 1px solid var(--border-gold);
-    border-radius: 11px;
-    padding: 12px 6px;
-    text-align: center; font-weight: 800; font-size: 0.86rem; color: var(--gold-light);
-    text-transform: uppercase; min-height: 60px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .jeo-tile {
-    background: linear-gradient(145deg, rgba(17, 25, 54, 0.95), rgba(6, 10, 24, 0.95));
-    border: 2px solid rgba(251, 191, 36, 0.35);
-    border-radius: 12px; min-height: 74px;
-    font-size: 1.45rem; font-weight: 900; color: var(--gold);
-    cursor: pointer; transition: all 0.15s;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .jeo-tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold-light); box-shadow: 0 0 18px rgba(251, 191, 36, 0.3); }
-  .jeo-tile.used { background: rgba(6, 10, 24, 0.5); border-color: rgba(148, 163, 184, 0.14); color: rgba(148, 163, 184, 0.3); cursor: default; font-size: 1rem; }
-
-  /* ================= GAME 5: WHEEL BLITZ ================= */
-  .wheel-layout { display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start; }
-  .wheel-stage { padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .wheel-wrap { position: relative; width: 100%; max-width: 350px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
-  .wheel-pointer {
-    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-    width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent;
-    border-top: 26px solid var(--gold-light); filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6)); z-index: 4;
-  }
-  #wheel-canvas { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 0 28px rgba(251, 191, 36, 0.25); }
-  .wheel-card { padding: 20px; display: flex; flex-direction: column; gap: 14px; min-height: 360px; }
-
-  /* ================= GAME 6: MEMORY SPARK ================= */
-  .memory-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .mem-card { perspective: 900px; height: 126px; cursor: pointer; }
-  .mem-inner { position: relative; width: 100%; height: 100%; transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
-  .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
-  .mem-face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 8px; text-align: center;
-  }
-  .mem-back { background: linear-gradient(145deg, #1c2852, #0b1128); border: 2px solid var(--border-gold); color: var(--gold); font-size: 1.7rem; }
-  .mem-front { transform: rotateY(180deg); background: linear-gradient(145deg, #1c2852, #111936); border: 2px solid var(--gold-light); color: #fff; font-weight: 700; font-size: 0.88rem; }
-  .mem-card.matched .mem-front { background: linear-gradient(145deg, rgba(16, 185, 129, 0.32), rgba(6, 10, 24, 0.94)); border-color: var(--emerald); }
-
-  /* ================= GAME 7: SENTENCE FORGE ================= */
-  .forge-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-  .tile-zone {
-    min-height: 74px; padding: 12px; border-radius: 14px;
-    background: rgba(6, 10, 24, 0.68); border: 2px dashed rgba(251, 191, 36, 0.35);
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-  }
-  .tile-zone.bank-zone { border-style: solid; border-color: rgba(226, 232, 240, 0.16); background: rgba(17, 25, 54, 0.5); }
-  .word-tile {
-    background: linear-gradient(135deg, #fde68a, #fbbf24);
-    color: #060a18; font-weight: 800; font-size: 0.98rem;
-    padding: 9px 14px; border-radius: 10px; cursor: pointer; user-select: none;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32); transition: transform 0.12s;
-  }
-  .word-tile:hover { transform: translateY(-2px); }
-  .word-tile.tile-correct { background: linear-gradient(135deg, #34d399, #10b981); color: #fff; }
-  .word-tile.tile-wrong { background: linear-gradient(135deg, #fb7185, #f43f5e); color: #fff; }
-
-  /* ================= MODALS & TOAST ================= */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(6, 10, 24, 0.84);
-    backdrop-filter: blur(8px); z-index: 70;
-    display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
-    width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto;
-    background: linear-gradient(160deg, #111936, #060a18);
-    border: 2px solid var(--gold); border-radius: 20px; padding: 22px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(251, 191, 36, 0.2);
-    display: flex; flex-direction: column; gap: 14px;
-  }
-  .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-
-  .toast {
-    position: fixed; bottom: 20px; left: 50%;
-    transform: translateX(-50%) translateY(90px);
-    background: rgba(6, 10, 24, 0.96); border: 1px solid var(--gold); color: var(--gold-light);
-    padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
-    z-index: 90; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); }
-
-  @media (max-width: 980px) {
-    .flagship-grid { grid-template-columns: 1fr; }
-    .mono-layout, .bill-layout, .wheel-layout { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .options-grid { grid-template-columns: 1fr; }
-    .jeo-cat { font-size: 0.72rem; }
-    .jeo-tile { font-size: 1.15rem; min-height: 60px; }
-  }
-</style>
+<title>New Year 2027 Snow Wonderland — B1+/B2 English &amp; Culture Game Hub</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/hub.webp" as="image">
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="winter.css">
 </head>
-<body>
-<canvas id="fx-canvas"></canvas>
-
-<div class="app-shell">
-  <!-- Persistent Top Command Bar -->
+<body data-view="hub">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.34 17L20.66 7M3.5 10.5l4-1.1-1-4M17.5 18.6l-1-4 4-1.1M3.5 13.5l4 1.1-1 4M17.5 5.4l-1 4 4 1.1"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-5 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 5q6 7 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M10 2h4m-2 4V2m0 12 3-4m3-2 2-2"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M3 15v6h6"/></symbol>
+<symbol id="i-party" viewBox="0 0 24 24"><path d="M12 2v5m-7-2 3 3m-6 4h5m-2 7 3-3m4 6v-5m7 2-3-3m6-4h-5m2-7-3 3M12 11v2m-1-1h2"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><path d="M14 21v-2q0-4-6-4t-6 4v2M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 4 0 8m1 3q5 1 5 5v1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+</svg>
+<div id="backdrop-layer" aria-hidden="true">
+  <img id="bg-slot-a" src="assets/hub.webp" alt="" class="bg-slot active">
+  <img id="bg-slot-b" alt="" class="bg-slot">
+</div>
+<div id="backdrop-dimmer"></div>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<canvas id="celebration" aria-hidden="true"></canvas>
+<div class="app-shell" id="app-shell">
   <header class="topbar">
-    <button class="brand-btn" onclick="showScreen('hub')">
-      <span>🎆</span> <span>New Year 2027 Game Hub</span>
-    </button>
-    <div class="topbar-controls">
-      <button class="ctrl-btn" onclick="showScreen('hub')">🏠 Hub Home</button>
-      <button class="ctrl-btn active" id="sound-toggle" onclick="toggleSound()">🔊 Sound: ON</button>
-      <select class="ctrl-select" id="timer-select" onchange="setTimerSetting(this.value)" aria-label="Question Timer">
-        <option value="0">⏱️ Timer: Off</option>
-        <option value="15">⏱️ Timer: 15s</option>
-        <option value="30" selected>⏱️ Timer: 30s</option>
-        <option value="45">⏱️ Timer: 45s</option>
-        <option value="60">⏱️ Timer: 60s</option>
-      </select>
-      <button class="ctrl-btn" onclick="addTeam()">➕ Team</button>
-      <button class="ctrl-btn" onclick="removeTeam()">➖ Team</button>
-      <button class="ctrl-btn" onclick="resetAllScores()">🔄 Reset Scores</button>
-      <button class="ctrl-btn" onclick="triggerFireworks(5)">✨ Fireworks</button>
-    </div>
+    <nav>
+      <button class="brand" onclick="showScreen('hub')" title="Game hub"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg><span>Winter Arcade</span></button>
+      <div class="controls">
+        <label class="timer" title="Question timer"><svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg>
+          <select id="timer-select" onchange="setTimerSetting(this.value)" aria-label="Question timer">
+            <option value="0">Off</option><option value="15">15s</option>
+            <option value="25" selected>25s</option><option value="40">40s</option>
+          </select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+        </label>
+        <button onclick="openBackdropsModal()" aria-label="Backdrops and dimmer" title="Backdrops and dimmer"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><span>Backdrops</span></button>
+        <button id="snow-toggle" onclick="cycleSnow()" aria-label="Snow intensity" title="Snow intensity"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg><span>Gentle</span></button>
+        <button id="sound-toggle" onclick="toggleSound()" aria-label="Sound" aria-pressed="true" title="Sound on"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <button onclick="triggerFireworks(5,true)" title="Fireworks" aria-label="Fireworks"><svg class="icon" aria-hidden="true"><use href="#i-party"/></svg></button>
+        <button id="full" onclick="toggleFullScreen()" title="Full screen" aria-label="Full screen"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg></button>
+      </div>
+    </nav>
   </header>
-
-  <!-- Persistent 2-to-4 Team Scoreboard -->
-  <div class="scoreboard-strip" id="scoreboard-strip"></div>
-
+  <button id="peek-toggle" class="ctrl-btn" onclick="togglePeek()">Return to game</button>
   <main class="main-content">
-
-    <!-- ================= LOBBY HUB ================= -->
+    <div class="intro">
+      <div class="eyebrow"><i></i> English &amp; Culture <b>✦</b> B1+ / B2</div>
+      <h1>New Year <em>2027</em></h1>
+    </div>
+    <div class="teams">
+      <button class="return" onclick="showScreen('hub')"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg> Game hub</button>
+      <div id="scoreboard-strip" class="scoreboard-strip"></div>
+      <button class="manage" onclick="manageTeams()" title="Manage teams and scores"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg> <span>Teams</span></button>
+    </div>
     <section id="screen-hub" class="screen active">
-      <div class="hero">
-        <div class="hero-badge">🕛 Midnight Gala Edition • 66 Non-Repeating B1+/B2 &amp; Culture Questions</div>
-        <h1>New Year 2027 Game Hub</h1>
-        <p>Built for Turkish high school English classes on Smartboards &amp; laptops. Play Tombala Bingo, Midnight Metropolis Monopoly, Who Wants to Be a Billionaire, Jeopardy, Wheel Blitz, Memory Spark, and Resolution Sentence Forge.</p>
+      <div class="pick"><h2>Choose a game</h2><i></i>
+        <button onclick="surprise()"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg> Surprise me</button>
       </div>
-
-      <div class="section-label">⭐ Featured Flagship Games</div>
-      <div class="flagship-grid">
-        <article class="game-card flagship" onclick="showScreen('bingo')">
-          <div class="game-card-top">
-            <div class="game-icon">🎱</div>
-            <span class="game-tag flagship-tag">Flagship #1 • Tombala</span>
-          </div>
-          <h3>1. New Year Bingo / Tombala 2027</h3>
-          <p>Classic Turkish New Year's Eve Tombala! Spin the golden ball for B1+/B2 clues, stamp 4×4 team boards, and score Çinko 1, Çinko 2, and TOMBALA!</p>
-          <div class="game-card-footer"><span>2–4 Team Cards</span><span>Play Now →</span></div>
-        </article>
-
-        <article class="game-card flagship" onclick="showScreen('monopoly')">
-          <div class="game-card-top">
-            <div class="game-icon">🎩</div>
-            <span class="game-tag flagship-tag">Flagship #2 • Board Game</span>
-          </div>
-          <h3>2. New Year Monopoly: Midnight Metropolis</h3>
-          <p>20-space perimeter board with Istanbul Classics, Türkiye Wonders, Global Capitals &amp; Gala Venues. Roll dice, answer questions to buy, upgrade hotels &amp; halve rent!</p>
-          <div class="game-card-footer"><span>Dice • Properties • Rent</span><span>Play Now →</span></div>
-        </article>
-
-        <article class="game-card flagship" onclick="showScreen('billionaire')">
-          <div class="game-card-top">
-            <div class="game-icon">💰</div>
-            <span class="game-tag flagship-tag">Flagship #3 • TV Show</span>
-          </div>
-          <h3>3. Who Wants to Be a Billionaire? 2027</h3>
-          <p>12-step ladder from $100K to $1,000,000,000 with 2 Safe Havens, "Final Answer?" lock-in suspense, 50:50, Ask the Class, and Phone a Friend.</p>
-          <div class="game-card-footer"><span>$1 Billion Ladder</span><span>Play Now →</span></div>
-        </article>
-      </div>
-
-      <div class="section-label">🎆 Classic Classroom Arena Games</div>
-      <div class="hub-grid">
-        <article class="game-card" onclick="showScreen('jeopardy')">
-          <div class="game-card-top"><div class="game-icon">🏆</div><span class="game-tag">5×5 • 2 Daily Doubles</span></div>
-          <h3>4. Midnight Jeopardy 2027</h3>
-          <p>5 categories × 5 tiers ($100–$500) covering B1+/B2 Vocab, Idioms, Türkiye Culture, World &amp; New Year, and Science &amp; Tech.</p>
-          <div class="game-card-footer"><span>Team Board</span><span>Play Now →</span></div>
-        </article>
-
-        <article class="game-card" onclick="showScreen('wheel')">
-          <div class="game-card-top"><div class="game-icon">🎡</div><span class="game-tag">10-Wedge Canvas Wheel</span></div>
-          <h3>5. Midnight Wheel Blitz</h3>
-          <p>Spin for +100 to +500 pts, DOUBLE, STEAL 150, MYSTERY GIFT, or SNOWSTORM! Answer B1+/B2 &amp; culture questions to claim your spin.</p>
-          <div class="game-card-footer"><span>Spin &amp; Score</span><span>Play Now →</span></div>
-        </article>
-
-        <article class="game-card" onclick="showScreen('memory')">
-          <div class="game-card-top"><div class="game-icon">🃏</div><span class="game-tag">12 or 16 Cards • 2 Decks</span></div>
-          <h3>6. New Year Memory Spark</h3>
-          <p>3D flip-card challenge matching B1+/B2 words with definitions or Culture Landmarks with cities &amp; facts, with streak combos.</p>
-          <div class="game-card-footer"><span>3D Card Flip</span><span>Play Now →</span></div>
-        </article>
-
-        <article class="game-card" onclick="showScreen('forge')">
-          <div class="game-card-top"><div class="game-icon">🧩</div><span class="game-tag">Moving-Type Tiles</span></div>
-          <h3>7. Resolution Sentence Forge</h3>
-          <p>Build B1+/B2 idiom &amp; New Year resolution sentences by moving word tiles onto the answer rail while leaving 2 distractor tiles behind.</p>
-          <div class="game-card-footer"><span>Tile Builder</span><span>Play Now →</span></div>
-        </article>
+      <div class="collection">
+        <button class="game" data-game="billionaire" onclick="showScreen('billionaire')">
+          <img src="assets/billionaire.webp" alt="">
+          <span class="caption"><strong>Billionaire</strong><small>Climb the 12-rung quiz ladder</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="bingo" onclick="showScreen('bingo')">
+          <img src="assets/bingo.webp" alt="">
+          <span class="caption"><strong>New Year Tombala</strong><small>Match clues on a bingo card</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="monopoly" onclick="showScreen('monopoly')">
+          <img src="assets/monopoly.webp" alt="">
+          <span class="caption"><strong>Winter Metropolis</strong><small>Roll the dice and buy properties</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="jeopardy" onclick="showScreen('jeopardy')">
+          <img src="assets/jeopardy.webp" alt="">
+          <span class="caption"><strong>Snowfall Jeopardy</strong><small>Pick a category and wager</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="wheel" onclick="showScreen('wheel')">
+          <img src="assets/wheel.webp" alt="">
+          <span class="caption"><strong>Blizzard Wheel Blitz</strong><small>Spin for points and bonuses</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="memory" onclick="showScreen('memory')">
+          <img src="assets/memory.webp" alt="">
+          <span class="caption"><strong>Frosty Memory</strong><small>Find the matching pairs</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="forge" onclick="showScreen('forge')">
+          <img src="assets/forge.webp" alt="">
+          <span class="caption"><strong>Sentence Forge</strong><small>Build a sentence from tiles</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
       </div>
     </section>
-
-    <!-- ================= GAME 1: NEW YEAR BINGO / TOMBALA 2027 ================= -->
-    <section id="screen-bingo" class="screen">
-      <div class="game-header">
-        <h2>🎱 New Year Bingo / Tombala 2027</h2>
-        <div class="game-header-actions">
-          <button class="btn btn-indigo" id="bingo-mode-btn" onclick="toggleBingoMode()">⚡ Mode: Turn-Based</button>
-          <button class="btn btn-indigo" onclick="initBingo()">🔀 New Cards</button>
-          <button class="btn btn-indigo" onclick="showScreen('hub')">🏠 Hub</button>
-        </div>
-      </div>
-
-      <div class="glass-panel bingo-caller">
-        <div class="tombala-ball" id="tombala-ball">2027</div>
-        <div class="bingo-clue-wrap">
-          <div class="bingo-clue-tag" id="bingo-clue-tag">Press "Draw Next Clue" to roll the Tombala ball</div>
-          <div class="bingo-clue-text" id="bingo-clue-text">Match the B1+/B2 vocabulary or culture clue to the right tile on your 4×4 Tombala card!</div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-gold" id="bingo-draw-btn" onclick="drawBingoClue()">🎱 Draw Next Clue</button>
-          <button class="btn btn-indigo" id="bingo-skip-btn" onclick="revealBingoClue()" disabled>👁️ Show Answer</button>
-        </div>
-      </div>
-
-      <div class="bingo-boards-grid" id="bingo-boards"></div>
-    </section>
-
-    <!-- ================= GAME 2: MONOPOLY MIDNIGHT METROPOLIS ================= -->
-    <section id="screen-monopoly" class="screen">
-      <div class="game-header">
-        <h2>🎩 New Year Monopoly: Midnight Metropolis</h2>
-        <div class="game-header-actions">
-          <span class="stat-pill">🎆 Free Parking Pot: $<span id="mono-pot">200</span></span>
-          <button class="btn btn-gold" onclick="declareMonopolyTycoon()">👑 Declare Tycoon</button>
-          <button class="btn btn-indigo" onclick="initMonopoly()">🔄 New Board</button>
-          <button class="btn btn-indigo" onclick="showScreen('hub')">🏠 Hub</button>
-        </div>
-      </div>
-
-      <div class="mono-layout">
-        <div class="mono-board" id="mono-board">
-          <div class="mono-center">
-            <div style="font-size:0.8rem; font-weight:800; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase;">Midnight Metropolis 2027</div>
-            <div id="mono-turn-banner" style="font-size:1.15rem; font-weight:800; color:#fff;">Team Starlight's Turn</div>
-            <div class="dice-row">
-              <div class="die" id="die-1">🎲</div>
-              <div class="die" id="die-2">🎲</div>
-            </div>
-            <button class="btn btn-gold" id="mono-roll-btn" onclick="rollMonopolyDice()" style="font-size:1.05rem; padding:12px 24px;">🎲 Roll Dice</button>
-            <div id="mono-log" style="font-size:0.86rem; color:var(--muted); max-width:340px; min-height:38px;">Roll the dice to move around Istanbul, Türkiye &amp; Global Gala landmarks!</div>
-          </div>
-        </div>
-
-        <aside class="glass-panel mono-sidebar" id="mono-sidebar"></aside>
-      </div>
-    </section>
-
-    <!-- ================= GAME 3: WHO WANTS TO BE A BILLIONAIRE? 2027 ================= -->
+    <!-- ================= GAME 1 (FLAGSHIP): BILLIONAIRE 2027 WITH ILLUSTRATED PICTURE LADDER ================= -->
     <section id="screen-billionaire" class="screen">
       <div class="game-header">
-        <h2>💰 Who Wants to Be a Billionaire? 2027</h2>
+        <h2>Who Wants to Be a Billionaire?</h2>
         <div class="game-header-actions">
-          <span class="timer-badge" id="bill-timer" style="display:none;">⏱️ 30s</span>
-          <button class="btn btn-indigo" onclick="advanceTeamTurn(); showToast('Active team switched to ' + teams[activeTeamIdx].name)">🔄 Switch Team</button>
-          <button class="btn btn-indigo" onclick="initBillionaire()">🆕 New Run</button>
-          <button class="btn btn-indigo" onclick="showScreen('hub')">🏠 Hub</button>
+          <span class="timer-badge" id="bill-timer" style="display:none;">⏱️ 25s</span>
+          <button class="btn btn-ice" onclick="if(turnBusy()) return; advanceTeamTurn(); showToast('Active team: ' + teams[activeTeamIdx].name)">🔄 Switch Team</button>
+          <button class="btn btn-ice" onclick="initBillionaire()">🆕 New Climb</button>
+
         </div>
       </div>
 
@@ -908,108 +119,212 @@
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="lifeline-btn" id="bll-5050" onclick="billLifeline5050()">50:50</button>
-              <button class="lifeline-btn" id="bll-class" onclick="billLifelineClass()">📊 Ask the Class</button>
+              <button class="lifeline-btn" id="bll-class" onclick="billLifelineClass()">📊 Class Poll</button>
               <button class="lifeline-btn" id="bll-phone" onclick="billLifelinePhone()">📞 Phone a Friend</button>
             </div>
-            <span class="stat-pill" id="bill-step-label">Step 1 / 12 • $100,000</span>
+            <span class="stat-pill" id="bill-step-label">Rung 1 / 12 • $1,000</span>
           </div>
 
           <div class="q-box" id="bill-question">Loading...</div>
 
           <div class="poll-chart" id="bill-poll">
-            <div style="font-weight:700; color:var(--gold-light); font-size:0.88rem;">📊 Live Class Audience Poll</div>
+            <div style="font-weight:700; color:var(--gold-light); font-size:0.88rem;">📊 Simulated Class Poll</div>
             <div class="poll-bars" id="bill-poll-bars"></div>
           </div>
 
-          <div class="explain-box" id="bill-phone-box" style="background:rgba(56,189,248,0.14); border-color:rgba(56,189,248,0.45); color:#e0f2fe;"></div>
+          <div class="explain-box" id="bill-phone-box" style="background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.5); color:#e0f2fe;"></div>
 
           <div class="options-grid" id="bill-options"></div>
 
-          <div id="bill-lock-bar" style="display:none; justify-content:center; gap:10px; flex-wrap:wrap; padding:8px; background:rgba(251,191,36,0.12); border:1px solid var(--gold); border-radius:12px;">
+          <div id="bill-lock-bar" style="display:none; justify-content:center; gap:10px; flex-wrap:wrap; padding:10px; background:rgba(251,191,36,0.14); border:1.5px solid var(--gold); border-radius:12px;">
             <span style="font-weight:800; color:var(--gold-light); align-self:center;">Is that your Final Answer?</span>
             <button class="btn btn-gold" onclick="lockBillionaireAnswer()">🔒 Lock In Final Answer</button>
-            <button class="btn btn-indigo" onclick="cancelBillionaireSelect()">↩️ Change Choice</button>
+            <button class="btn btn-ice" onclick="cancelBillionaireSelect()">↩️ Change Choice</button>
           </div>
 
           <div class="explain-box" id="bill-explain"></div>
 
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <button class="btn btn-indigo" onclick="walkAwayBillionaire()">💼 Walk Away &amp; Bank Winnings</button>
-            <button class="btn btn-gold" id="bill-next-btn" style="display:none;" onclick="nextBillionaireStep()">Next Question →</button>
+            <button class="btn btn-ice" id="bank" onclick="walkAwayBillionaire()">💼 Walk Away &amp; Bank</button>
+            <button class="btn btn-gold" id="bill-next-btn" style="display:none;" onclick="nextBillionaireStep()">Climb to Next Rung ↑</button>
           </div>
         </div>
 
-        <aside class="glass-panel bill-ladder" id="bill-ladder"></aside>
+        <!-- Illustrated 12-Rung Golden-Ice Ladder + Animated SVG Winter Climber -->
+        <aside class="glass-panel ladder-wrap">
+          <div class="ladder-title">❄️ 2027 Golden-Ice Prize Ladder ❄️</div>
+          <div class="ladder-inner" id="bill-ladder">
+            <div class="ladder-rail-left"></div>
+            <div class="ladder-rail-right"></div>
+            <!-- Animated SVG Climber Mascot -->
+            <div id="climber-mascot" title="Winter Climber">
+              <svg viewBox="0 0 64 68" width="52" height="54" xmlns="http://www.w3.org/2000/svg">
+                <!-- Emergency Parachute (shown on miss) -->
+                <g id="climber-chute">
+                  <path d="M10 18 C10 2, 54 2, 54 18 Z" fill="#f43f5e" stroke="#fde68a" stroke-width="2"/>
+                  <path d="M22 18 C22 4, 42 4, 42 18 Z" fill="#38bdf8"/>
+                  <line x1="14" y1="18" x2="26" y2="34" stroke="#e0f2fe" stroke-width="1.5"/>
+                  <line x1="50" y1="18" x2="38" y2="34" stroke="#e0f2fe" stroke-width="1.5"/>
+                </g>
+                <!-- Summit Trophy (shown at Rung 12) -->
+                <g id="climber-trophy">
+                  <path d="M46 14 L58 14 L55 24 L49 24 Z" fill="#fbbf24" stroke="#fff" stroke-width="1.2"/>
+                  <rect x="50" y="24" width="4" height="5" fill="#d97706"/>
+                  <rect x="47" y="29" width="10" height="3" rx="1" fill="#fde68a"/>
+                </g>
+                <!-- Winter Beanie -->
+                <circle cx="32" cy="18" r="4" fill="#fde68a"/>
+                <path d="M21 28 C21 19, 43 19, 43 28 Z" fill="#f43f5e"/>
+                <rect x="20" y="26" width="24" height="4" rx="2" fill="#e0f2fe"/>
+                <!-- Face -->
+                <circle cx="32" cy="34" r="8" fill="#fed7aa"/>
+                <circle cx="29" cy="33" r="1.4" fill="#071326"/>
+                <circle cx="35" cy="33" r="1.4" fill="#071326"/>
+                <path d="M29 37 Q32 40 35 37" stroke="#071326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <!-- Scarf -->
+                <rect x="23" y="40" width="18" height="4.5" rx="2" fill="#fbbf24"/>
+                <path d="M36 43 L43 49 L39 51 L34 45 Z" fill="#f59e0b"/>
+                <!-- Parka Body -->
+                <rect x="22" y="44" width="20" height="14" rx="5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4"/>
+                <!-- Waving Arms -->
+                <line x1="22" y1="47" x2="12" y2="39" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <line x1="42" y1="47" x2="51" y2="38" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <!-- Mittens -->
+                <circle cx="11" cy="38" r="3" fill="#f43f5e"/>
+                <circle cx="52" cy="37" r="3" fill="#f43f5e"/>
+                <!-- Boots -->
+                <rect x="23" y="57" width="7" height="6" rx="2.5" fill="#1e293b"/>
+                <rect x="34" y="57" width="7" height="6" rx="2.5" fill="#1e293b"/>
+              </svg>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- ================= GAME 4: MIDNIGHT JEOPARDY 2027 ================= -->
+    <!-- ================= GAME 2 (FLAGSHIP): NEW YEAR BINGO / TOMBALA 2027 ================= -->
+    <section id="screen-bingo" class="screen">
+      <div class="game-header">
+        <h2>New Year Tombala · Bingo</h2>
+        <div class="game-header-actions">
+          <button class="btn btn-ice" id="bingo-mode-btn" onclick="toggleBingoMode()">⚡ Mode: Turn-Based</button>
+          <button class="btn btn-ice" onclick="initBingo()">🔀 New Cards</button>
+
+        </div>
+      </div>
+
+      <div class="glass-panel bingo-caller">
+        <div class="tombala-ball" id="tombala-ball">❄️</div>
+        <div style="flex:1; min-width:240px;">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--gold-light); text-transform:uppercase; letter-spacing:0.08em;" id="bingo-clue-tag">Press "Draw Next Clue" to roll the frosty Tombala ball</div>
+          <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Match the B1+/B2 vocabulary or culture clue to the right tile on your 4×4 Tombala card!</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" id="draw" onclick="drawBingoClue()">🎱 Draw Next Clue</button>
+          <button class="btn btn-ice" id="bingo-skip-btn" onclick="revealBingoClue()" disabled>👁️ Show Answer</button>
+        </div>
+      </div>
+
+      <div class="bingo-boards-grid" id="bingo-boards"></div>
+    </section>
+
+    <!-- ================= GAME 3 (FLAGSHIP): MONOPOLY WINTER METROPOLIS ================= -->
+    <section id="screen-monopoly" class="screen">
+      <div class="game-header">
+        <h2>Winter Metropolis</h2>
+        <div class="game-header-actions">
+          <span class="stat-pill">☕ Hot Cocoa Pot: $<span id="mono-pot">200</span></span>
+          <button class="btn btn-gold" onclick="declareMonopolyTycoon()">👑 Declare Tycoon</button>
+          <button class="btn btn-ice" onclick="initMonopoly()">🔄 New Board</button>
+
+        </div>
+      </div>
+
+      <div class="mono-layout">
+        <div class="mono-board" id="mono-board">
+          <div class="mono-center">
+            <div style="font-size:0.78rem; font-weight:800; letter-spacing:0.1em; color:var(--frost-cyan); text-transform:uppercase;">❄️ Winter Metropolis 2027 ❄️</div>
+            <div id="mono-turn-banner" style="font-size:1.14rem; font-weight:800; color:#fff;">Frost Wolves</div>
+            <div class="dice-row">
+              <div class="die" id="die-1">🎲</div>
+              <div class="die" id="die-2">🎲</div>
+            </div>
+            <button class="btn btn-gold" id="mono-roll-btn" onclick="rollMonopolyDice()" style="font-size:1.04rem; padding:11px 22px;">🎲 Roll Dice</button>
+            <div id="mono-log" style="font-size:0.85rem; color:var(--muted); max-width:340px; min-height:36px;">Roll the dice to explore Istanbul, Uludağ, Cappadocia &amp; Global Winter Capitals!</div>
+          </div>
+        </div>
+
+        <aside class="glass-panel mono-sidebar" id="mono-sidebar"></aside>
+      </div>
+    </section>
+
+    <!-- ================= GAME 4: SNOWFALL JEOPARDY 2027 ================= -->
     <section id="screen-jeopardy" class="screen">
       <div class="game-header">
-        <h2>🏆 Midnight Jeopardy 2027</h2>
+        <h2>Snowfall Jeopardy</h2>
         <div class="game-header-actions">
-          <button class="btn btn-indigo" id="jeo-pen-btn" onclick="toggleJeoPenalty()">⚖️ Wrong Penalty: OFF</button>
-          <button class="btn btn-indigo" onclick="initJeopardy()">🔄 Reset Board</button>
-          <button class="btn btn-indigo" onclick="showScreen('hub')">🏠 Hub</button>
+          <button class="btn btn-ice" id="jeo-pen-btn" title="When on, wrong answers and timeouts cost the wager." onclick="toggleJeoPenalty()">⚖️ Wrong Penalty: OFF</button>
+          <button class="btn btn-ice" onclick="initJeopardy()">🔄 Reset Board</button>
+
         </div>
       </div>
       <div class="jeopardy-board" id="jeopardy-board"></div>
     </section>
 
-    <!-- ================= GAME 5: MIDNIGHT WHEEL BLITZ ================= -->
+    <!-- ================= GAME 5: BLIZZARD WHEEL BLITZ ================= -->
     <section id="screen-wheel" class="screen">
       <div class="game-header">
-        <h2>🎡 Midnight Wheel Blitz</h2>
+        <h2>Blizzard Wheel Blitz</h2>
         <div class="game-header-actions">
-          <span class="timer-badge" id="wheel-timer" style="display:none;">⏱️ 30s</span>
-          <button class="btn btn-indigo" onclick="showScreen('hub')">🏠 Hub</button>
+          <span class="timer-badge" id="wheel-timer" style="display:none;">⏱️ 25s</span>
+
         </div>
       </div>
       <div class="wheel-layout">
         <div class="glass-panel wheel-stage">
           <div class="wheel-wrap">
             <div class="wheel-pointer"></div>
-            <canvas id="wheel-canvas" width="360" height="360"></canvas>
+            <canvas id="wheel-canvas" width="680" height="680"></canvas>
           </div>
-          <button class="btn btn-gold" id="spin-btn" onclick="spinWheel()" style="width:100%; font-size:1.05rem;">🎆 SPIN THE 2027 WHEEL</button>
-          <div id="wheel-status" style="color:var(--gold-light); font-weight:700; text-align:center;">Click SPIN to start!</div>
+          <button class="btn btn-gold" id="spin-btn" onclick="spinWheel()" style="width:100%; font-size:1.02rem;">Spin the wheel</button>
+          <div id="wheel-status" style="color:var(--gold-light); font-weight:700; text-align:center;">Ready to spin</div>
         </div>
         <div class="glass-panel wheel-card" id="wheel-card">
           <div style="margin:auto; text-align:center; color:var(--muted); max-width:420px;">
-            <div style="font-size:2.4rem; margin-bottom:8px;">🎡</div>
-            Spin the 10-wedge golden wheel! Land on points, DOUBLE, STEAL 150, MYSTERY GIFT, or watch out for SNOWSTORM!
+            <div class="wheelhero">Spin &amp; score</div>
+            Answer a question to collect your points. Double means spin again for twice the stakes. A gift or a steal scores immediately. A snowstorm costs you a turn.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= GAME 6: NEW YEAR MEMORY SPARK ================= -->
+    <!-- ================= GAME 6: FROSTY MEMORY SPARK ================= -->
     <section id="screen-memory" class="screen">
       <div class="game-header">
-        <h2>🃏 New Year Memory Spark</h2>
+        <h2>Frosty Memory</h2>
         <div class="game-header-actions">
           <button class="btn btn-gold" id="mem-deck-a" onclick="setMemoryDeck('A')">Deck A: B1+/B2 Vocab</button>
-          <button class="btn btn-indigo" id="mem-deck-b" onclick="setMemoryDeck('B')">Deck B: Culture Icons</button>
-          <button class="btn btn-indigo" id="mem-size-btn" onclick="toggleMemorySize()">📐 Size: 16 Cards</button>
-          <button class="btn btn-indigo" onclick="initMemory()">🔄 Restart</button>
-          <button class="btn btn-indigo" onclick="showScreen('hub')">🏠 Hub</button>
+          <button class="btn btn-ice" id="mem-deck-b" onclick="setMemoryDeck('B')">Deck B: Culture Icons</button>
+          <button class="btn btn-ice" id="mem-size-btn" onclick="toggleMemorySize()">📐 Size: 16 Cards</button>
+          <button class="btn btn-ice" onclick="initMemory()">🔄 Restart</button>
+
         </div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <span class="stat-pill">✨ Matches: <span id="mem-matches">0</span> / <span id="mem-total">8</span></span>
+        <span class="stat-pill">❄️ Matches: <span id="mem-matches">0</span> / <span id="mem-total">8</span></span>
         <span class="stat-pill">🔥 Streak: <span id="mem-streak">0</span></span>
         <span class="stat-pill">🔄 Moves: <span id="mem-moves">0</span></span>
       </div>
       <div class="memory-grid" id="memory-grid"></div>
     </section>
 
-    <!-- ================= GAME 7: RESOLUTION SENTENCE FORGE ================= -->
+    <!-- ================= GAME 7: SNOWFLAKE SENTENCE FORGE ================= -->
     <section id="screen-forge" class="screen">
       <div class="game-header">
-        <h2>🧩 Resolution Sentence Forge</h2>
+        <h2>Sentence Forge</h2>
         <div class="game-header-actions">
-          <button class="btn btn-indigo" onclick="initForge()">🔄 Restart</button>
-          <button class="btn btn-indigo" onclick="showScreen('hub')">🏠 Hub</button>
+          <button class="btn btn-ice" onclick="initForge()">🔄 Restart</button>
+
         </div>
       </div>
       <div class="glass-panel forge-panel">
@@ -1018,7 +333,7 @@
           <span class="stat-pill" id="forge-cat">B2 Idiom</span>
           <span class="stat-pill">✅ Completed: <span id="forge-done">0</span> / 10</span>
         </div>
-        <div style="background:rgba(6,10,24,0.7); border-left:4px solid var(--gold); padding:13px 16px; border-radius:10px; color:var(--gold-light); font-weight:700;" id="forge-clue">Loading...</div>
+        <div style="background:rgba(7,19,38,0.75); border-left:4px solid var(--frost-cyan); padding:13px 16px; border-radius:10px; color:var(--gold-light); font-weight:700;" id="forge-clue">Loading...</div>
         <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Answer Rail (click a tile to return it)</div>
         <div class="tile-zone" id="forge-rail"></div>
         <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Word Bank (watch out for 2 distractor tiles!)</div>
@@ -1026,9 +341,9 @@
         <div class="explain-box" id="forge-explain"></div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button class="btn btn-gold" onclick="checkForge()">✅ Check Sentence</button>
-          <button class="btn btn-indigo" onclick="hintForge()">💡 Next-Word Hint</button>
-          <button class="btn btn-indigo" onclick="clearForge()">🧹 Clear</button>
-          <button class="btn btn-indigo" onclick="shuffleForgeBank()">🔀 Shuffle</button>
+          <button class="btn btn-ice" onclick="hintForge()">💡 Next-Word Hint</button>
+          <button class="btn btn-ice" onclick="clearForge()">🧹 Clear</button>
+          <button class="btn btn-ice" onclick="shuffleForgeBank()">🔀 Shuffle</button>
           <button class="btn btn-emerald" id="forge-next-btn" style="display:none; margin-left:auto;" onclick="nextForgeRound()">Next Round →</button>
         </div>
       </div>
@@ -1036,1626 +351,12 @@
   </main>
 </div>
 
-<!-- ================= UNIVERSAL MODAL (JEOPARDY / MONOPOLY / TYCOON) ================= -->
+<!-- Universal Modal -->
 <div class="modal-backdrop" id="app-modal">
-  <div class="modal-box" id="app-modal-box"></div>
+  <div class="modal-box" id="app-modal-box" role="dialog" aria-modal="true" tabindex="-1"></div>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
-<div class="toast" id="toast"></div>
-
-<script>
-/* =====================================================================
-   1. GLOBAL STATE, WEB AUDIO ENGINE & CANVAS SNOW/FIREWORKS
-   ===================================================================== */
-const TEAM_COLORS = ['#fbbf24', '#38bdf8', '#f43f5e', '#10b981'];
-const TEAM_TOKENS = ['🎆', '🥂', '❄️', '⭐'];
-const DEFAULT_NAMES = ['Team Starlight', 'Team Fireworks', 'Team Midnight', 'Team Champagne'];
-
-let teams = [
-  { name: 'Team Starlight', score: 0, color: TEAM_COLORS[0], token: TEAM_TOKENS[0] },
-  { name: 'Team Fireworks', score: 0, color: TEAM_COLORS[1], token: TEAM_TOKENS[1] }
-];
-let activeTeamIdx = 0;
-let soundEnabled = true;
-let timerSeconds = 30;
-let activeTimer = null;
-let audioCtx = null;
-
-function getAudio() {
-  if (!audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (Ctx) audioCtx = new Ctx();
-  }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-  return audioCtx;
-}
-
-function playSound(type) {
-  if (!soundEnabled) return;
-  try {
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    if (type === 'click' || type === 'tick') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(type === 'click' ? 680 : 920, now);
-      gain.gain.setValueAtTime(0.06, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-      osc.start(now); osc.stop(now + 0.05);
-    } else if (type === 'dice') {
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(220 + Math.random() * 260, now);
-      gain.gain.setValueAtTime(0.05, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-      osc.start(now); osc.stop(now + 0.065);
-    } else if (type === 'correct') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.08);
-      osc.frequency.setValueAtTime(783.99, now + 0.16);
-      gain.gain.setValueAtTime(0.16, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-      osc.start(now); osc.stop(now + 0.38);
-    } else if (type === 'wrong') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(210, now);
-      osc.frequency.linearRampToValueAtTime(125, now + 0.25);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      osc.start(now); osc.stop(now + 0.32);
-    } else if (type === 'suspense') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(160, now);
-      osc.frequency.linearRampToValueAtTime(240, now + 0.55);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
-      osc.start(now); osc.stop(now + 0.62);
-    } else if (type === 'fanfare') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.setValueAtTime(659.25, now + 0.1);
-      osc.frequency.setValueAtTime(783.99, now + 0.2);
-      osc.frequency.setValueAtTime(1046.5, now + 0.3);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-      osc.start(now); osc.stop(now + 0.68);
-    } else if (type === 'pop') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(190, now);
-      osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-      gain.gain.setValueAtTime(0.15, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      osc.start(now); osc.stop(now + 0.18);
-    }
-  } catch (e) {}
-}
-
-function toggleSound() {
-  soundEnabled = !soundEnabled;
-  const b = document.getElementById('sound-toggle');
-  b.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
-  b.classList.toggle('active', soundEnabled);
-  if (soundEnabled) playSound('correct');
-}
-
-function setTimerSetting(v) {
-  timerSeconds = parseInt(v, 10) || 0;
-  showToast(timerSeconds ? `Question timer: ${timerSeconds}s` : 'Question timer: OFF');
-}
-
-function clearTimer() {
-  if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
-}
-
-function startTimer(badgeId, onExpire) {
-  clearTimer();
-  const el = document.getElementById(badgeId);
-  if (!el) return;
-  if (timerSeconds <= 0) { el.style.display = 'none'; return; }
-  let rem = timerSeconds;
-  el.style.display = 'inline-flex';
-  el.textContent = `⏱️ ${rem}s`;
-  activeTimer = setInterval(() => {
-    rem--;
-    el.textContent = `⏱️ ${rem}s`;
-    if (rem <= 5 && rem > 0) playSound('tick');
-    if (rem <= 0) {
-      clearTimer();
-      playSound('wrong');
-      if (onExpire) onExpire();
-    }
-  }, 1000);
-}
-
-let toastT = null;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  if (toastT) clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove('show'), 2600);
-}
-
-function openModal(html) {
-  document.getElementById('app-modal-box').innerHTML = html;
-  document.getElementById('app-modal').classList.add('open');
-}
-function closeModal() {
-  clearTimer();
-  document.getElementById('app-modal').classList.remove('open');
-}
-
-/* ================= TEAM SCOREBOARD ================= */
-function renderScoreboard() {
-  const strip = document.getElementById('scoreboard-strip');
-  strip.innerHTML = '';
-  teams.forEach((t, i) => {
-    const chip = document.createElement('div');
-    chip.className = 'team-chip' + (i === activeTeamIdx ? ' active-turn' : '');
-    chip.onclick = () => { activeTeamIdx = i; renderScoreboard(); syncTeamViews(); };
-    chip.innerHTML = `
-      <span class="team-dot" style="background:${t.color};"></span>
-      <span>${t.token}</span>
-      <input class="team-name-input" value="${t.name}" maxlength="20"
-        onclick="event.stopPropagation()"
-        onchange="teams[${i}].name=this.value.trim()||'Team ${i+1}'; syncTeamViews();" />
-      <span class="team-score">${t.score}</span>
-      <button class="score-mini-btn" onclick="event.stopPropagation(); adjustScore(${i},-50)" title="-50">−</button>
-      <button class="score-mini-btn" onclick="event.stopPropagation(); adjustScore(${i},50)" title="+50">+</button>
-    `;
-    strip.appendChild(chip);
-  });
-}
-
-function adjustScore(i, delta) { teams[i].score += delta; renderScoreboard(); }
-function awardActiveTeam(pts) { teams[activeTeamIdx].score += pts; renderScoreboard(); }
-function advanceTeamTurn() { activeTeamIdx = (activeTeamIdx + 1) % teams.length; renderScoreboard(); syncTeamViews(); }
-
-function addTeam() {
-  if (teams.length >= 4) { showToast('Maximum 4 teams reached!'); return; }
-  const i = teams.length;
-  teams.push({ name: DEFAULT_NAMES[i], score: 0, color: TEAM_COLORS[i], token: TEAM_TOKENS[i] });
-  renderScoreboard();
-  initBingo();
-  initMonopoly();
-  showToast(`${DEFAULT_NAMES[i]} joined the gala!`);
-}
-
-function removeTeam() {
-  if (teams.length <= 2) { showToast('Minimum 2 teams required!'); return; }
-  teams.pop();
-  if (activeTeamIdx >= teams.length) activeTeamIdx = 0;
-  renderScoreboard();
-  initBingo();
-  initMonopoly();
-}
-
-function resetAllScores() {
-  teams.forEach(t => t.score = 0);
-  renderScoreboard();
-  showToast('All team scores reset to 0');
-}
-
-function syncTeamViews() {
-  if (document.getElementById('screen-bingo').classList.contains('active')) renderBingoBoards();
-  if (document.getElementById('screen-monopoly').classList.contains('active')) renderMonopoly();
-}
-
-function showScreen(name) {
-  clearTimer();
-  closeModal();
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const el = document.getElementById('screen-' + name);
-  if (el) el.classList.add('active');
-  if (name === 'wheel') drawWheel();
-  if (name === 'bingo') renderBingoBoards();
-  if (name === 'monopoly') renderMonopoly();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/* ================= CANVAS SNOW & FIREWORKS ================= */
-const fxCanvas = document.getElementById('fx-canvas');
-const fxCtx = fxCanvas.getContext('2d');
-let snow = [];
-let sparks = [];
-
-function resizeFx() {
-  fxCanvas.width = window.innerWidth;
-  fxCanvas.height = window.innerHeight;
-  if (snow.length === 0) {
-    for (let i = 0; i < 68; i++) {
-      snow.push({
-        x: Math.random() * fxCanvas.width, y: Math.random() * fxCanvas.height,
-        r: Math.random() * 2.2 + 0.6, vy: Math.random() * 0.45 + 0.15,
-        vx: (Math.random() - 0.5) * 0.25, a: Math.random() * 0.65 + 0.2,
-        gold: Math.random() > 0.4
-      });
-    }
-  }
-}
-
-function triggerFireworks(bursts = 3) {
-  const colors = ['#fbbf24', '#fde68a', '#f43f5e', '#10b981', '#38bdf8', '#ffffff'];
-  for (let b = 0; b < bursts; b++) {
-    setTimeout(() => {
-      playSound('pop');
-      const cx = fxCanvas.width * (0.16 + Math.random() * 0.68);
-      const cy = fxCanvas.height * (0.14 + Math.random() * 0.44);
-      const c = colors[Math.floor(Math.random() * colors.length)];
-      for (let i = 0; i < 40; i++) {
-        const ang = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.2;
-        const spd = Math.random() * 4.8 + 1.8;
-        sparks.push({
-          x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
-          life: 1, decay: Math.random() * 0.016 + 0.012,
-          color: Math.random() > 0.3 ? c : '#fde68a', r: Math.random() * 2.5 + 1.1
-        });
-      }
-    }, b * 230);
-  }
-}
-
-function animateFx() {
-  fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-  for (let s of snow) {
-    s.y += s.vy; s.x += s.vx;
-    if (s.y > fxCanvas.height + 5) { s.y = -5; s.x = Math.random() * fxCanvas.width; }
-    if (s.x > fxCanvas.width + 5) s.x = -5;
-    if (s.x < -5) s.x = fxCanvas.width + 5;
-    fxCtx.beginPath();
-    fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    fxCtx.fillStyle = s.gold ? `rgba(251,191,36,${s.a})` : `rgba(226,232,240,${s.a * 0.7})`;
-    fxCtx.fill();
-  }
-  for (let i = sparks.length - 1; i >= 0; i--) {
-    const p = sparks[i];
-    p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.985; p.life -= p.decay;
-    if (p.life <= 0) { sparks.splice(i, 1); continue; }
-    fxCtx.beginPath();
-    fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    fxCtx.globalAlpha = Math.max(0, p.life);
-    fxCtx.fillStyle = p.color;
-    fxCtx.fill();
-    fxCtx.globalAlpha = 1;
-  }
-  requestAnimationFrame(animateFx);
-}
-
-/* =====================================================================
-   2. 66-QUESTION NON-REPEATING BANK (B1+/B2 VOCAB & GENERAL CULTURE)
-   ===================================================================== */
-const Q_BANK = [
-  // --- vocab_b1 (12) ---
-  { id: 1, tag: 'vocab_b1', tier: 1, q: 'Which word means "having a strong desire to succeed"?', opts: ['Ambitious', 'Reluctant', 'Fragile', 'Casual'], ans: 0, exp: '"Ambitious" describes someone determined to achieve big goals.', hint: 'Think of a student aiming for top university scores.' },
-  { id: 2, tag: 'vocab_b1', tier: 1, q: 'Which adjective means "able to recover quickly from hardship"?', opts: ['Resilient', 'Ambiguous', 'Stubborn', 'Anxious'], ans: 0, exp: '"Resilient" means bouncing back quickly from difficulties.', hint: 'Like a rubber band that springs back after being stretched.' },
-  { id: 3, tag: 'vocab_b1', tier: 1, q: 'If you delay doing your homework until midnight, you ______.', opts: ['thrive', 'procrastinate', 'innovate', 'negotiate'], ans: 1, exp: '"Procrastinate" means to postpone tasks unnecessarily.', hint: 'Starts with "pro-" and is every student’s enemy before exams!' },
-  { id: 4, tag: 'vocab_b1', tier: 1, q: 'A "sustainable" energy source is one that ______.', opts: ['can continue without harming nature', 'runs out in a week', 'costs a billion dollars', 'only works in winter'], ans: 0, exp: '"Sustainable" means able to be maintained long-term without depleting resources.', hint: 'Solar and wind power are classic examples.' },
-  { id: 5, tag: 'vocab_b1', tier: 1, q: 'If someone is "reluctant" to speak on stage, they feel ______.', opts: ['hesitant and unwilling', 'extremely excited', 'very loud', 'completely bored'], ans: 0, exp: '"Reluctant" means hesitant or unwilling to do something.', hint: 'They are holding back rather than volunteering.' },
-  { id: 6, tag: 'vocab_b1', tier: 1, q: 'Which noun means "a sudden, important discovery or development"?', opts: ['Breakthrough', 'Drawback', 'Deadline', 'Outcome'], ans: 0, exp: 'A "breakthrough" is a major advance in science, medicine, or technology.', hint: 'Literally breaking through a barrier to something new.' },
-  { id: 7, tag: 'vocab_b1', tier: 1, q: 'If you feel "overwhelmed" by five exams in one week, you feel ______.', opts: ['stressed by too much to handle', 'calm and relaxed', 'proud of your luck', 'sleepy after lunch'], ans: 0, exp: '"Overwhelmed" means having too much emotion or work to cope with easily.', hint: 'Like being buried under a huge wave of tasks.' },
-  { id: 8, tag: 'vocab_b1', tier: 1, q: 'Which word means "original, creative, and introducing new ideas"?', opts: ['Innovative', 'Ordinary', 'Obsolete', 'Temporary'], ans: 0, exp: '"Innovative" describes fresh, creative methods or inventions.', hint: 'Shares its root with "nova" (new).' },
-  { id: 9, tag: 'vocab_b1', tier: 2, q: 'A "genuine" or "real" Ottoman carpet can also be called ______.', opts: ['authentic', 'artificial', 'ambiguous', 'reluctant'], ans: 0, exp: '"Authentic" means real, original, and not a copy.', hint: 'Museums always check if an artifact is this.' },
-  { id: 10, tag: 'vocab_b1', tier: 2, q: 'Which verb means "to grow strongly and succeed well"?', opts: ['Thrive', 'Deteriorate', 'Hesitate', 'Postpone'], ans: 0, exp: '"Thrive" means to flourish or develop successfully.', hint: 'Plants do this when they get plenty of sun and water.' },
-  { id: 11, tag: 'vocab_b1', tier: 2, q: 'A "substantial" improvement in your English grade is a ______ improvement.', opts: ['large and significant', 'tiny and invisible', 'accidental', 'temporary'], ans: 0, exp: '"Substantial" means considerable in size, value, or importance.', hint: 'Think of the word "substance"—something big and solid.' },
-  { id: 12, tag: 'vocab_b1', tier: 2, q: 'Which word is the opposite of "advantage"?', opts: ['Drawback', 'Breakthrough', 'Milestone', 'Incentive'], ans: 0, exp: 'A "drawback" is a disadvantage or negative feature.', hint: 'Something that pulls or draws a plan back.' },
-
-  // --- vocab_b2 (11) ---
-  { id: 13, tag: 'vocab_b2', tier: 2, q: 'Which B2 adjective means "certain to happen and impossible to avoid"?', opts: ['Inevitable', 'Versatile', 'Meticulous', 'Optional'], ans: 0, exp: '"Inevitable" describes an unavoidable event.', hint: 'Like midnight arriving on December 31—you cannot stop it.' },
-  { id: 14, tag: 'vocab_b2', tier: 2, q: 'Someone who is "versatile" can ______.', opts: ['adapt easily to many different tasks', 'only do one job well', 'never change their mind', 'speak only one language'], ans: 0, exp: '"Versatile" describes a person or tool with many different uses or skills.', hint: 'A Swiss Army knife is the ultimate example.' },
-  { id: 15, tag: 'vocab_b2', tier: 2, q: 'A "meticulous" architect pays extreme attention to ______.', opts: ['every tiny detail', 'only the budget', 'leaving early', 'ignoring blueprints'], ans: 0, exp: '"Meticulous" means showing great care and precision for details.', hint: 'Think of someone checking every single millimeter twice.' },
-  { id: 16, tag: 'vocab_b2', tier: 2, q: 'A sentence with two unclear meanings is described as ______.', opts: ['ambiguous', 'transparent', 'inevitable', 'resilient'], ans: 0, exp: '"Ambiguous" means open to more than one interpretation.', hint: 'The prefix "ambi-" means both (like ambidextrous).' },
-  { id: 17, tag: 'vocab_b2', tier: 3, q: 'Which verb means "to become progressively worse in quality or health"?', opts: ['Deteriorate', 'Cultivate', 'Accelerate', 'Alleviate'], ans: 0, exp: '"Deteriorate" means to worsen over time.', hint: 'Old buildings do this if nobody repairs them.' },
-  { id: 18, tag: 'vocab_b2', tier: 3, q: 'Technology that is no longer used because it is outdated is ______.', opts: ['obsolete', 'cutting-edge', 'versatile', 'substantial'], ans: 0, exp: '"Obsolete" means out of date and replaced by something newer.', hint: 'Floppy disks and VHS tapes are now this.' },
-  { id: 19, tag: 'vocab_b2', tier: 3, q: 'To "alleviate" exam stress means to ______.', opts: ['make it less severe', 'double its intensity', 'ignore it completely', 'cause it on purpose'], ans: 0, exp: '"Alleviate" means to ease or reduce pain, stress, or difficulty.', hint: 'Think of relief—making a heavy burden lighter.' },
-  { id: 20, tag: 'vocab_b2', tier: 3, q: 'Which noun means "something that encourages or motivates you to act"?', opts: ['Incentive', 'Obstacle', 'Dilemma', 'Burden'], ans: 0, exp: 'An "incentive" is a reward or reason that motivates effort.', hint: 'Bonus points in class are a great example!' },
-  { id: 21, tag: 'vocab_b2', tier: 2, q: 'A "plausible" excuse for being late sounds ______.', opts: ['reasonable and believable', 'completely ridiculous', 'impossible to hear', 'written in code'], ans: 0, exp: '"Plausible" means seeming reasonable or probable.', hint: 'A teacher might actually believe it.' },
-  { id: 22, tag: 'vocab_b2', tier: 3, q: 'Which adjective means "lasting for only a very short time"?', opts: ['Fleeting', 'Permanent', 'Meticulous', 'Inevitable'], ans: 0, exp: '"Fleeting" describes something brief that passes quickly, like a firework spark.', hint: 'Like a shooting star that disappears in a second.' },
-  { id: 23, tag: 'vocab_b2', tier: 3, q: 'If two plans are "compatible", they ______.', opts: ['can exist or work well together', 'destroy each other', 'are completely illegal', 'cost too much'], ans: 0, exp: '"Compatible" means able to work together without conflict.', hint: 'Phone chargers and phones need to be this.' },
-
-  // --- idioms_phrasal (13) ---
-  { id: 24, tag: 'idioms_phrasal', tier: 1, q: 'To "put off" a New Year resolution means to ______.', opts: ['postpone it until later', 'finish it early', 'celebrate it loudly', 'write it in gold'], ans: 0, exp: '"Put off" is a phrasal verb meaning to delay or postpone.', hint: 'Same meaning as procrastinate.' },
-  { id: 25, tag: 'idioms_phrasal', tier: 1, q: 'Which phrasal verb means "to invent or think of a great idea"?', opts: ['Come up with', 'Turn down', 'Call off', 'Run out of'], ans: 0, exp: '"Come up with" means to produce a plan, solution, or idea.', hint: 'You do this during a brainstorming session.' },
-  { id: 26, tag: 'idioms_phrasal', tier: 1, q: 'To "break the ice" at a party means to ______.', opts: ['start a friendly conversation', 'drop a cold drink', 'leave before midnight', 'turn off the music'], ans: 0, exp: '"Break the ice" means to help people relax and start talking.', hint: 'Melts the awkward silence between strangers.' },
-  { id: 27, tag: 'idioms_phrasal', tier: 1, q: 'If you "look forward to" 2027, you feel ______ about it.', opts: ['excited and eager', 'terrified', 'confused', 'bored'], ans: 0, exp: '"Look forward to + -ing/noun" expresses eager anticipation.', hint: 'Often used at the end of friendly emails.' },
-  { id: 28, tag: 'idioms_phrasal', tier: 1, q: 'If a concert is "called off" due to snow, it is ______.', opts: ['canceled', 'made louder', 'moved indoors', 'broadcast live'], ans: 0, exp: '"Call off" means to cancel a planned event.', hint: 'Opposite of going ahead with an event.' },
-  { id: 29, tag: 'idioms_phrasal', tier: 2, q: 'To "turn over a new leaf" on January 1st means to ______.', opts: ['start behaving in a better way', 'plant a winter tree', 'read a novel backward', 'throw away old notes'], ans: 0, exp: '"Turn over a new leaf" means to make a fresh start and improve your habits.', hint: 'Think of turning to a fresh, clean page in a notebook.' },
-  { id: 30, tag: 'idioms_phrasal', tier: 2, q: 'If you "take your friends for granted", you ______.', opts: ['fail to appreciate their value', 'buy them expensive gifts', 'invite them everywhere', 'study with them daily'], ans: 0, exp: 'Taking someone for granted means not appreciating them because you expect them to always be there.', hint: 'A common mistake people regret later.' },
-  { id: 31, tag: 'idioms_phrasal', tier: 2, q: 'If a team is "on the same page", they ______.', opts: ['agree and share the same plan', 'read the same textbook', 'argue constantly', 'work in silence'], ans: 0, exp: '"On the same page" means having a shared understanding.', hint: 'Essential for good teamwork.' },
-  { id: 32, tag: 'idioms_phrasal', tier: 2, q: 'To "raise the bar" means to ______.', opts: ['set a higher standard of quality', 'close a café early', 'lower expectations', 'quit a contest'], ans: 0, exp: '"Raise the bar" comes from high-jump athletics and means setting a tougher standard.', hint: 'Picture an Olympic high jumper.' },
-  { id: 33, tag: 'idioms_phrasal', tier: 2, q: 'If good news arrives "out of the blue", it happens ______.', opts: ['completely unexpectedly', 'only near the sea', 'every single winter', 'after months of planning'], ans: 0, exp: '"Out of the blue" means suddenly and without warning.', hint: 'Like lightning from a clear blue sky.' },
-  { id: 34, tag: 'idioms_phrasal', tier: 3, q: 'To "make ends meet" means to ______.', opts: ['earn just enough money to cover expenses', 'tie two ropes together', 'win a race by one second', 'meet someone halfway'], ans: 0, exp: '"Make ends meet" refers to managing financially on a tight budget.', hint: 'A common idiom about money and living costs.' },
-  { id: 35, tag: 'idioms_phrasal', tier: 3, q: 'To "throw in the towel" means to ______.', opts: ['admit defeat and quit', 'clean the gym floor', 'celebrate a victory', 'start a new round'], ans: 0, exp: '"Throw in the towel" comes from boxing and means giving up.', hint: 'A boxing coach does this to stop a match.' },
-  { id: 36, tag: 'idioms_phrasal', tier: 3, q: 'If you "turn down" a scholarship offer, you ______.', opts: ['refuse or reject it', 'accept it immediately', 'ask for more money', 'frame it on the wall'], ans: 0, exp: '"Turn down" means to decline an offer or invitation.', hint: 'Same verb you use for lowering the volume.' },
-
-  // --- culture_tr (12) ---
-  { id: 37, tag: 'culture_tr', tier: 1, q: 'In which Turkish province is the 11,000-year-old site of Göbeklitepe located?', opts: ['Şanlıurfa', 'Konya', 'Nevşehir', 'Mardin'], ans: 0, exp: 'Göbeklitepe in Şanlıurfa is one of the world’s oldest known temple complexes.', hint: 'A southeastern city also famous for Balıklıgöl.' },
-  { id: 38, tag: 'culture_tr', tier: 1, q: 'Which Turkish scientist won the 2015 Nobel Prize in Chemistry for DNA repair?', opts: ['Prof. Dr. Aziz Sancar', 'Cahit Arf', 'Oktay Sinanoğlu', 'Gazi Yaşargil'], ans: 0, exp: 'Aziz Sancar won the 2015 Nobel Prize in Chemistry for mapping cellular DNA repair.', hint: 'He was born in Savur, Mardin.' },
-  { id: 39, tag: 'culture_tr', tier: 1, q: 'What is the highest mountain peak in Türkiye (5,137 m)?', opts: ['Mount Ağrı (Ararat)', 'Mount Erciyes', 'Mount Uludağ', 'Mount Kaçkar'], ans: 0, exp: 'Mount Ağrı (Ağrı Dağı) in eastern Türkiye is the country’s highest peak.', hint: 'Located in the far east near the Armenian and Iranian borders.' },
-  { id: 40, tag: 'culture_tr', tier: 1, q: 'Which classic Turkish family board game is played across Türkiye every New Year’s Eve?', opts: ['Tombala', 'Okey 101', 'Mangala', 'Backgammon'], ans: 0, exp: 'Tombala (Turkish Bingo) is the most iconic New Year’s Eve family game in Türkiye.', hint: 'You shout "Çinko!" when you finish a row.' },
-  { id: 41, tag: 'culture_tr', tier: 1, q: 'Türkiye’s women’s national volleyball team ("Filenin Sultanları") won which major title in 2023?', opts: ['CEV European Championship', 'Winter Olympics', 'Copa América', 'Wimbledon'], ans: 0, exp: 'Filenin Sultanları won both the 2023 FIVB Nations League and the 2023 European Championship.', hint: 'They defeated Serbia in a thrilling 5-set final in Brussels.' },
-  { id: 42, tag: 'culture_tr', tier: 1, q: 'Which region of Türkiye is famous worldwide for its "fairy chimneys" (Peri Bacaları)?', opts: ['Cappadocia', 'Bodrum', 'Rize', 'Edirne'], ans: 0, exp: 'Cappadocia in Central Anatolia is famous for volcanic rock formations and hot-air balloons.', hint: 'Nevşehir and Göreme are right in the heart of it.' },
-  { id: 43, tag: 'culture_tr', tier: 2, q: 'Who won the 2003 Eurovision Song Contest for Türkiye with "Everyway That I Can"?', opts: ['Sertab Erener', 'Tarkan', 'Hadise', 'Sezen Aksu'], ans: 0, exp: 'Sertab Erener won Eurovision 2003 in Riga with "Everyway That I Can".', hint: 'Her victory brought the 2004 Eurovision contest to Istanbul.' },
-  { id: 44, tag: 'culture_tr', tier: 2, q: 'Which legendary Turkish weightlifter was nicknamed "Pocket Hercules" (Cep Herkülü)?', opts: ['Naim Süleymanoğlu', 'Hamza Yerlikaya', 'Mete Gazoz', 'Taha Akgül'], ans: 0, exp: 'Naim Süleymanoğlu won three consecutive Olympic gold medals and broke 46 world records.', hint: 'A hit Turkish biopic film was made about his life in 2019.' },
-  { id: 45, tag: 'culture_tr', tier: 2, q: 'Which Turkish novelist won the 2006 Nobel Prize in Literature?', opts: ['Orhan Pamuk', 'Sabahattin Ali', 'Yaşar Kemal', 'Elif Şafak'], ans: 0, exp: 'Orhan Pamuk became the first Turkish Nobel laureate in 2006.', hint: 'He wrote "My Name Is Red" (Benim Adım Kırmızı) and "Snow" (Kar).' },
-  { id: 46, tag: 'culture_tr', tier: 2, q: 'Which of these is NOT one of the three suspension bridges across the Istanbul Bosphorus?', opts: ['Osmangazi Bridge', '15 July Martyrs Bridge', 'Fatih Sultan Mehmet Bridge', 'Yavuz Sultan Selim Bridge'], ans: 0, exp: 'The Osmangazi Bridge crosses the Gulf of İzmit, not the Bosphorus Strait.', hint: 'One of these crosses the Gulf of İzmit on the way to Bursa.' },
-  { id: 47, tag: 'culture_tr', tier: 2, q: 'Which beloved Anatolian rock musician hosted the TV show "7’den 77’ye" and sang "Dağlar Dağlar"?', opts: ['Barış Manço', 'Cem Karaca', 'Erkin Koray', 'Haluk Levent'], ans: 0, exp: 'Barış Manço was a cultural icon whose songs and TV program united generations.', hint: 'Famous for his long hair, rings, and "Adam Olacak Çocuk".' },
-  { id: 48, tag: 'culture_tr', tier: 3, q: 'Mimar Sinan famously called which mosque in Edirne his "masterpiece" (ustalık eserim)?', opts: ['Selimiye Mosque', 'Süleymaniye Mosque', 'Şehzade Mosque', 'Blue Mosque'], ans: 0, exp: 'Completed in 1575 in Edirne, the Selimiye Mosque is a UNESCO World Heritage Site.', hint: 'Built for Sultan Selim II in Edirne.' },
-
-  // --- culture_world (10) ---
-  { id: 49, tag: 'culture_world', tier: 1, q: 'In Spain, people eat 12 of which fruit at midnight on New Year’s Eve for good luck?', opts: ['Grapes', 'Olives', 'Cherries', 'Figs'], ans: 0, exp: 'Spaniards eat 12 lucky grapes—one for each chime of the clock at midnight.', hint: 'Small, round fruits that grow in bunches.' },
-  { id: 50, tag: 'culture_world', tier: 1, q: 'Which major city’s Harbour Bridge is among the very first in the world to celebrate New Year’s fireworks?', opts: ['Sydney', 'London', 'New York', 'Rio de Janeiro'], ans: 0, exp: 'Because of its eastern time zone, Sydney, Australia welcomes the New Year hours before Europe.', hint: 'Located right next to a famous white-sailed Opera House.' },
-  { id: 51, tag: 'culture_world', tier: 1, q: 'Who wrote the dystopian classic novel "1984"?', opts: ['George Orwell', 'William Shakespeare', 'Charles Dickens', 'J.K. Rowling'], ans: 0, exp: 'George Orwell published "1984" in 1949, introducing "Big Brother" and "Thoughtcrime".', hint: 'He also wrote "Animal Farm".' },
-  { id: 52, tag: 'culture_world', tier: 1, q: 'What is the capital city of Japan?', opts: ['Tokyo', 'Kyoto', 'Osaka', 'Seoul'], ans: 0, exp: 'Tokyo has been Japan’s capital since 1868.', hint: 'Famous for Shibuya Crossing.' },
-  { id: 53, tag: 'culture_world', tier: 2, q: 'In Japan’s "Joya no Kane" New Year tradition, how many times are Buddhist temple bells rung?', opts: ['108 times', '12 times', '50 times', '365 times'], ans: 0, exp: 'Bells ring 108 times to symbolize cleansing the 108 earthly desires.', hint: 'Just over one hundred.' },
-  { id: 54, tag: 'culture_world', tier: 2, q: 'Who wrote the famous tragedies "Hamlet", "Macbeth", and "Romeo and Juliet"?', opts: ['William Shakespeare', 'Victor Hugo', 'Leo Tolstoy', 'Jane Austen'], ans: 0, exp: 'English playwright William Shakespeare wrote all three plays.', hint: 'Known as the Bard of Avon.' },
-  { id: 55, tag: 'culture_world', tier: 2, q: 'In Türkiye and Greece, smashing which fruit on the doorstep at New Year symbolizes abundance?', opts: ['Pomegranate', 'Watermelon', 'Lemon', 'Peach'], ans: 0, exp: 'Smashing a pomegranate (nar kırmak) spreads its many seeds to symbolize prosperity.', hint: 'Filled with hundreds of ruby-red seeds.' },
-  { id: 56, tag: 'culture_world', tier: 2, q: 'Which South American country is home to the ancient Incan citadel of Machu Picchu?', opts: ['Peru', 'Brazil', 'Argentina', 'Chile'], ans: 0, exp: 'Machu Picchu sits high in the Andes Mountains of Peru.', hint: 'Its capital is Lima.' },
-  { id: 57, tag: 'culture_world', tier: 3, q: 'What is the capital city of Australia?', opts: ['Canberra', 'Sydney', 'Melbourne', 'Brisbane'], ans: 0, exp: 'Canberra was chosen as Australia’s capital in 1908 as a compromise between Sydney and Melbourne.', hint: 'Careful—it is NOT Sydney or Melbourne!' },
-  { id: 58, tag: 'culture_world', tier: 3, q: 'In which Italian city did the European Renaissance famously begin in the 14th century?', opts: ['Florence', 'Venice', 'Milan', 'Naples'], ans: 0, exp: 'Florence (Firenze), backed by the Medici family, was the birthplace of the Renaissance.', hint: 'Home to Michelangelo’s David and the Uffizi Gallery.' },
-
-  // --- science_tech (8) ---
-  { id: 59, tag: 'science_tech', tier: 1, q: 'What is the chemical symbol for Gold on the periodic table?', opts: ['Au', 'Ag', 'Gd', 'Go'], ans: 0, exp: '"Au" comes from the Latin word for gold, "aurum".', hint: 'Ag is silver; gold starts with A-u.' },
-  { id: 60, tag: 'science_tech', tier: 1, q: 'Which process allows green plants to turn sunlight into chemical energy?', opts: ['Photosynthesis', 'Evaporation', 'Respiration', 'Gravity'], ans: 0, exp: 'Photosynthesis converts light, water, and CO₂ into glucose and oxygen.', hint: '"Photo" means light, "synthesis" means putting together.' },
-  { id: 61, tag: 'science_tech', tier: 2, q: 'Who was the first person to win two Nobel Prizes in two different sciences (Physics & Chemistry)?', opts: ['Marie Curie', 'Albert Einstein', 'Isaac Newton', 'Nikola Tesla'], ans: 0, exp: 'Marie Curie won the Nobel Prize in Physics (1903) and Chemistry (1911).', hint: 'She discovered polonium and radium.' },
-  { id: 62, tag: 'science_tech', tier: 2, q: 'Which powerful space telescope launched in 2021 captures deep infrared images of the early universe?', opts: ['James Webb Space Telescope', 'Apollo 11', 'Voyager 2', 'Sputnik 1'], ans: 0, exp: 'The James Webb Space Telescope (JWST) observes distant galaxies in infrared light.', hint: 'It has a famous golden hexagonal mirror.' },
-  { id: 63, tag: 'science_tech', tier: 2, q: 'Which British mathematician is known as the father of theoretical computer science and AI?', opts: ['Alan Turing', 'Charles Darwin', 'Alexander Fleming', 'Galileo Galilei'], ans: 0, exp: 'Alan Turing formalized computation and proposed the famous Turing Test for machine intelligence.', hint: 'Featured in the movie "The Imitation Game".' },
-  { id: 64, tag: 'science_tech', tier: 2, q: 'Which 17th-century Italian astronomer improved the telescope and discovered Jupiter’s four largest moons?', opts: ['Galileo Galilei', 'Johannes Kepler', 'Archimedes', 'Louis Pasteur'], ans: 0, exp: 'Galileo Galilei observed Jupiter’s moons in 1610, transforming astronomy.', hint: 'Queen mentions his name in "Bohemian Rhapsody"!' },
-  { id: 65, tag: 'science_tech', tier: 3, q: 'Which planet in our solar system rotates on its side at an extreme 98-degree tilt?', opts: ['Uranus', 'Mars', 'Venus', 'Mercury'], ans: 0, exp: 'Uranus is an ice giant that effectively rolls around the Sun on its side.', hint: 'The seventh planet from the Sun.' },
-  { id: 66, tag: 'science_tech', tier: 3, q: 'What is the spiral-ladder shape of a DNA molecule called?', opts: ['Double helix', 'Triple ring', 'Carbon prism', 'Ionic lattice'], ans: 0, exp: 'DNA consists of two complementary strands twisted into a double helix.', hint: 'Two intertwined spirals.' }
-];
-
-let usedQuestionIds = new Set();
-
-function getFreshQuestion(filterFn = null) {
-  let pool = filterFn ? Q_BANK.filter(filterFn) : Q_BANK;
-  let avail = pool.filter(q => !usedQuestionIds.has(q.id));
-  if (avail.length === 0) {
-    // Reset only the IDs in this pool so gameplay never stalls
-    pool.forEach(q => usedQuestionIds.delete(q.id));
-    avail = pool;
-  }
-  const chosen = avail[Math.floor(Math.random() * avail.length)];
-  usedQuestionIds.add(chosen.id);
-  return chosen;
-}
-
-/* =====================================================================
-   3. GAME 1: NEW YEAR BINGO / TOMBALA 2027
-   ===================================================================== */
-const BINGO_POOL = [
-  { term: 'Resilient', clue: 'B1+ Vocab: Able to recover quickly from difficult conditions' },
-  { term: 'Procrastinate', clue: 'B1+ Vocab: Delay or postpone tasks until the last minute' },
-  { term: 'Inevitable', clue: 'B2 Vocab: Certain to happen and impossible to avoid' },
-  { term: 'Breakthrough', clue: 'B1+ Vocab: A sudden, major scientific or technological discovery' },
-  { term: 'Versatile', clue: 'B2 Vocab: Able to adapt easily to many different tasks' },
-  { term: 'Meticulous', clue: 'B2 Vocab: Paying extreme care and attention to every tiny detail' },
-  { term: 'Authentic', clue: 'B1+ Vocab: Genuine, real, and not a fake copy' },
-  { term: 'Thrive', clue: 'B1+ Vocab: To grow strongly and succeed well' },
-  { term: 'Reluctant', clue: 'B1+ Vocab: Hesitant or unwilling to do something' },
-  { term: 'Put off', clue: 'Phrasal Verb: To postpone an event or task to a later time' },
-  { term: 'Come up with', clue: 'Phrasal Verb: To invent or think of a brilliant idea' },
-  { term: 'Raise the bar', clue: 'B2 Idiom: To set a higher standard of quality or performance' },
-  { term: 'Out of the blue', clue: 'B2 Idiom: Happening suddenly and completely unexpectedly' },
-  { term: 'Break the ice', clue: 'Idiom: To start a friendly conversation and end awkward silence' },
-  { term: 'Göbeklitepe', clue: 'Türkiye Culture: 11,000-year-old ancient temple site in Şanlıurfa' },
-  { term: 'Aziz Sancar', clue: 'Türkiye Culture: 2015 Nobel Prize winner in Chemistry for DNA repair' },
-  { term: 'Cappadocia', clue: 'Türkiye Culture: Famous region of fairy chimneys and hot-air balloons' },
-  { term: 'Mount Ağrı', clue: 'Türkiye Culture: The highest mountain peak in Türkiye (5,137 m)' },
-  { term: 'Sertab Erener', clue: 'Türkiye Culture: Won Eurovision 2003 with "Everyway That I Can"' },
-  { term: '12 Grapes', clue: 'New Year Tradition: Eaten at midnight in Spain for 12 lucky months' },
-  { term: 'Pomegranate', clue: 'New Year Tradition: Smashed on the doorstep in Türkiye for abundance' },
-  { term: '108 Bells', clue: 'New Year Tradition: Rung in Japanese Buddhist temples on New Year’s Eve' },
-  { term: 'Au (Gold)', clue: 'Science: Chemical symbol for Gold on the periodic table' },
-  { term: 'Marie Curie', clue: 'Science: First person to win two Nobel Prizes in Physics & Chemistry' }
-];
-
-let bingoBoards = [];
-let bingoRemaining = [];
-let currentBingoClue = null;
-let bingoAllTeamsMode = false; // false = active team turn, true = first team to click stamps
-let bingoAnsweredCurrent = false;
-
-function toggleBingoMode() {
-  bingoAllTeamsMode = !bingoAllTeamsMode;
-  document.getElementById('bingo-mode-btn').textContent = bingoAllTeamsMode ? '⚡ Mode: Buzz-In (Any Team)' : '⚡ Mode: Turn-Based';
-  showToast(bingoAllTeamsMode ? 'Buzz-In Mode: Click the matching tile on whichever team buzzes first!' : 'Turn-Based Mode: Only the highlighted active team stamps.');
-}
-
-function initBingo() {
-  bingoBoards = teams.map(() => {
-    const shuffled = [...BINGO_POOL].sort(() => Math.random() - 0.5).slice(0, 16);
-    return {
-      cells: shuffled.map(item => ({ term: item.term, stamped: false })),
-      cinko1: false,
-      cinko2: false,
-      tombala: false
-    };
-  });
-  bingoRemaining = [...BINGO_POOL].sort(() => Math.random() - 0.5);
-  currentBingoClue = null;
-  bingoAnsweredCurrent = false;
-  document.getElementById('tombala-ball').textContent = '2027';
-  document.getElementById('bingo-clue-tag').textContent = 'Ready to play Tombala!';
-  document.getElementById('bingo-clue-text').textContent = 'Click "Draw Next Clue" to roll a golden Tombala ball.';
-  document.getElementById('bingo-skip-btn').disabled = true;
-  renderBingoBoards();
-}
-
-function drawBingoClue() {
-  if (bingoRemaining.length === 0) {
-    bingoRemaining = [...BINGO_POOL].sort(() => Math.random() - 0.5);
-  }
-  currentBingoClue = bingoRemaining.pop();
-  bingoAnsweredCurrent = false;
-  const ball = document.getElementById('tombala-ball');
-  ball.classList.remove('spin');
-  void ball.offsetWidth;
-  ball.classList.add('spin');
-  ball.textContent = '#' + (24 - bingoRemaining.length);
-  playSound('dice');
-  document.getElementById('bingo-clue-tag').textContent = `Ball #${24 - bingoRemaining.length} • ${bingoAllTeamsMode ? 'First Team to Match!' : teams[activeTeamIdx].name + "'s Turn"}`;
-  document.getElementById('bingo-clue-text').textContent = currentBingoClue.clue;
-  document.getElementById('bingo-skip-btn').disabled = false;
-}
-
-function revealBingoClue() {
-  if (!currentBingoClue) return;
-  showToast(`Answer: ${currentBingoClue.term}`);
-  if (!bingoAllTeamsMode) advanceTeamTurn();
-  currentBingoClue = null;
-  document.getElementById('bingo-skip-btn').disabled = true;
-}
-
-function renderBingoBoards() {
-  const wrap = document.getElementById('bingo-boards');
-  wrap.innerHTML = '';
-  bingoBoards.forEach((b, tIdx) => {
-    if (!teams[tIdx]) return;
-    const box = document.createElement('div');
-    box.className = 'bingo-card-box' + (!bingoAllTeamsMode && tIdx === activeTeamIdx ? ' active-board' : '');
-    const badges = [
-      b.cinko1 ? '🏅 Çinko 1' : '',
-      b.cinko2 ? '🥈 Çinko 2' : '',
-      b.tombala ? '🎆 TOMBALA!' : ''
-    ].filter(Boolean).join(' ');
-
-    box.innerHTML = `
-      <div class="bingo-card-head">
-        <span>${teams[tIdx].token} ${teams[tIdx].name}</span>
-        <span style="font-size:0.78rem; color:var(--emerald);">${badges || '0 Lines'}</span>
-      </div>
-      <div class="bingo-grid-4x4" id="bingo-grid-${tIdx}"></div>
-    `;
-    wrap.appendChild(box);
-    const grid = box.querySelector(`#bingo-grid-${tIdx}`);
-    b.cells.forEach((cell, cIdx) => {
-      const btn = document.createElement('button');
-      btn.className = 'bingo-cell' + (cell.stamped ? ' stamped' : '');
-      btn.textContent = cell.term;
-      btn.onclick = () => clickBingoCell(tIdx, cIdx);
-      grid.appendChild(btn);
-    });
-  });
-}
-
-function clickBingoCell(tIdx, cIdx) {
-  if (!currentBingoClue) { showToast('Click "Draw Next Clue" first!'); return; }
-  if (!bingoAllTeamsMode && tIdx !== activeTeamIdx) {
-    showToast(`It is ${teams[activeTeamIdx].name}'s turn!`);
-    return;
-  }
-  const cell = bingoBoards[tIdx].cells[cIdx];
-  if (cell.stamped) return;
-
-  if (cell.term === currentBingoClue.term) {
-    cell.stamped = true;
-    playSound('correct');
-    teams[tIdx].score += 100;
-    renderScoreboard();
-    checkBingoLines(tIdx);
-    currentBingoClue = null;
-    document.getElementById('bingo-skip-btn').disabled = true;
-    document.getElementById('bingo-clue-tag').textContent = `✅ Matched by ${teams[tIdx].name}! (+100 pts)`;
-    if (!bingoAllTeamsMode) advanceTeamTurn();
-    renderBingoBoards();
-  } else {
-    playSound('wrong');
-    showToast(`❌ Not "${cell.term}"! Try again or reveal answer.`);
-  }
-}
-
-function checkBingoLines(tIdx) {
-  const b = bingoBoards[tIdx];
-  const s = b.cells.map(c => c.stamped);
-  let lines = 0;
-  for (let r = 0; r < 4; r++) if (s[r*4] && s[r*4+1] && s[r*4+2] && s[r*4+3]) lines++;
-  for (let c = 0; c < 4; c++) if (s[c] && s[c+4] && s[c+8] && s[c+12]) lines++;
-  if (s[0] && s[5] && s[10] && s[15]) lines++;
-  if (s[3] && s[6] && s[9] && s[12]) lines++;
-
-  if (lines >= 1 && !b.cinko1) {
-    b.cinko1 = true;
-    teams[tIdx].score += 250;
-    playSound('fanfare');
-    triggerFireworks(3);
-    showToast(`🏅 ÇİNKO 1! ${teams[tIdx].name} +250 pts!`);
-  }
-  if (lines >= 2 && !b.cinko2) {
-    b.cinko2 = true;
-    teams[tIdx].score += 400;
-    playSound('fanfare');
-    triggerFireworks(4);
-    showToast(`🥈 ÇİNKO 2! ${teams[tIdx].name} +400 pts!`);
-  }
-  if (lines >= 3 && !b.tombala) {
-    b.tombala = true;
-    teams[tIdx].score += 1000;
-    playSound('fanfare');
-    triggerFireworks(8);
-    showToast(`🎆 TOMBALA!! ${teams[tIdx].name} WINS +1000 PTS!`);
-  }
-  renderScoreboard();
-}
-
-/* =====================================================================
-   4. GAME 2: NEW YEAR MONOPOLY: MIDNIGHT METROPOLIS (20 SPACES)
-   ===================================================================== */
-const MONO_SPACES = [
-  { id: 0, name: 'COUNTDOWN GO', type: 'go', color: '#fbbf24', pos: [6, 6] },
-  { id: 1, name: 'Galata Tower', type: 'prop', price: 120, rent: 40, color: '#38bdf8', pos: [6, 5] },
-  { id: 2, name: 'New Year Gift', type: 'chance', color: '#a855f7', pos: [6, 4] },
-  { id: 3, name: 'Kadıköy Moda Pier', type: 'prop', price: 140, rent: 45, color: '#38bdf8', pos: [6, 3] },
-  { id: 4, name: 'Bosphorus Bridge', type: 'prop', price: 160, rent: 55, color: '#38bdf8', pos: [6, 2] },
-  { id: 5, name: 'SNOWED IN', type: 'jail', color: '#94a3b8', pos: [6, 1] },
-  { id: 6, name: 'Cappadocia Balloons', type: 'prop', price: 180, rent: 60, color: '#10b981', pos: [5, 1] },
-  { id: 7, name: 'Gala Tax -$100', type: 'tax', amount: 100, color: '#f43f5e', pos: [4, 1] },
-  { id: 8, name: 'Ephesus Theatre', type: 'prop', price: 200, rent: 70, color: '#10b981', pos: [3, 1] },
-  { id: 9, name: 'Uludağ Ski Lodge', type: 'prop', price: 220, rent: 80, color: '#10b981', pos: [2, 1] },
-  { id: 10, name: 'FREE FIREWORKS', type: 'parking', color: '#fbbf24', pos: [1, 1] },
-  { id: 11, name: 'Tokyo Shibuya', type: 'prop', price: 260, rent: 90, color: '#f59e0b', pos: [1, 2] },
-  { id: 12, name: 'New Year Gift', type: 'chance', color: '#a855f7', pos: [1, 3] },
-  { id: 13, name: 'London Eye', type: 'prop', price: 280, rent: 100, color: '#f59e0b', pos: [1, 4] },
-  { id: 14, name: 'Paris Champs-Élysées', type: 'prop', price: 300, rent: 110, color: '#f59e0b', pos: [1, 5] },
-  { id: 15, name: 'GO TO SNOWSTORM', type: 'gotojail', color: '#f43f5e', pos: [1, 6] },
-  { id: 16, name: 'Sydney Opera House', type: 'prop', price: 340, rent: 125, color: '#f43f5e', pos: [2, 6] },
-  { id: 17, name: 'Resolution Bonus', type: 'bonus', amount: 150, color: '#10b981', pos: [3, 6] },
-  { id: 18, name: 'Times Square Ball', type: 'prop', price: 380, rent: 145, color: '#f43f5e', pos: [4, 6] },
-  { id: 19, name: 'Midnight Palace', type: 'prop', price: 420, rent: 170, color: '#f43f5e', pos: [5, 6] }
-];
-
-const MONO_CHANCE = [
-  { text: 'You won the New Year Tombala! Collect $150.', fn: (p) => { p.cash += 150; } },
-  { text: 'Advance to COUNTDOWN GO and collect $200!', fn: (p) => { p.pos = 0; p.cash += 200; } },
-  { text: 'Host a Midnight Gala Party! Pay $50 to each rival team.', fn: (p, idx) => { monoPlayers.forEach((op, oi) => { if (oi !== idx) { p.cash -= 50; op.cash += 50; } }); } },
-  { text: 'B2 Vocabulary Scholarship! Collect $200.', fn: (p) => { p.cash += 200; } },
-  { text: 'Buy fireworks for the class! Pay $100 to the Free Parking Pot.', fn: (p) => { p.cash -= 100; monoPot += 100; } }
-];
-
-let monoPlayers = [];
-let monoOwners = {}; // spaceId -> { ownerIdx, hotel: bool }
-let monoPot = 200;
-let monoRolling = false;
-
-function initMonopoly() {
-  monoPlayers = teams.map((t, i) => ({ idx: i, cash: 1500, pos: 0, frozen: false }));
-  monoOwners = {};
-  monoPot = 200;
-  monoRolling = false;
-  renderMonopoly();
-}
-
-function renderMonopoly() {
-  const board = document.getElementById('mono-board');
-  const center = board.querySelector('.mono-center');
-  board.innerHTML = '';
-  board.appendChild(center);
-
-  document.getElementById('mono-pot').textContent = monoPot;
-  if (teams[activeTeamIdx]) {
-    document.getElementById('mono-turn-banner').textContent = `${teams[activeTeamIdx].token} ${teams[activeTeamIdx].name}'s Turn`;
-  }
-
-  MONO_SPACES.forEach(sp => {
-    const cell = document.createElement('div');
-    cell.className = 'mono-space' + (['go', 'jail', 'parking', 'gotojail'].includes(sp.type) ? ' corner' : '');
-    cell.style.gridRow = sp.pos[0];
-    cell.style.gridColumn = sp.pos[1];
-
-    const own = monoOwners[sp.id];
-    const ownerHtml = own && teams[own.ownerIdx]
-      ? `<span class="mono-owner-tag" style="background:${teams[own.ownerIdx].color};">${teams[own.ownerIdx].token}${own.hotel ? '⭐' : ''}</span>`
-      : '';
-    const tokensHere = monoPlayers.filter(p => p.pos === sp.id && teams[p.idx]).map(p => teams[p.idx].token).join('');
-
-    cell.innerHTML = `
-      ${sp.type === 'prop' ? `<div class="mono-color-bar" style="background:${sp.color};"></div>` : ''}
-      <div class="mono-space-name">${sp.name}</div>
-      ${sp.price ? `<div class="mono-space-price">$${sp.price}</div>` : ''}
-      <div>${ownerHtml}</div>
-      <div class="mono-tokens">${tokensHere}</div>
-    `;
-    board.appendChild(cell);
-  });
-
-  const side = document.getElementById('mono-sidebar');
-  side.innerHTML = '<div style="font-weight:800; color:var(--gold-light); font-size:0.95rem;">💼 Tycoon Portfolios</div>';
-  monoPlayers.forEach((p, i) => {
-    if (!teams[i]) return;
-    const ownedList = Object.entries(monoOwners).filter(([_, v]) => v.ownerIdx === i).map(([id, v]) => {
-      const sp = MONO_SPACES[Number(id)];
-      return `<span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:${sp.color}; margin-right:3px;" title="${sp.name}${v.hotel ? ' (Hotel)' : ''}"></span>`;
-    }).join('');
-    const card = document.createElement('div');
-    card.className = 'mono-team-card' + (i === activeTeamIdx ? ' active' : '');
-    card.innerHTML = `
-      <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;">
-        <span>${teams[i].token} ${teams[i].name}</span>
-        <span style="color:var(--emerald);">$${p.cash}</span>
-      </div>
-      <div style="font-size:0.78rem; color:var(--muted);">
-        ${p.frozen ? '❄️ Snowed In (1 turn) • ' : ''}Properties: ${ownedList || 'None yet'}
-      </div>
-    `;
-    side.appendChild(card);
-  });
-}
-
-function rollMonopolyDice() {
-  if (monoRolling) return;
-  const p = monoPlayers[activeTeamIdx];
-  if (!p) return;
-  if (p.frozen) {
-    p.frozen = false;
-    document.getElementById('mono-log').textContent = `❄️ ${teams[activeTeamIdx].name} thawed out from Snowed In!`;
-    advanceTeamTurn();
-    renderMonopoly();
-    return;
-  }
-
-  monoRolling = true;
-  document.getElementById('mono-roll-btn').disabled = true;
-  const d1 = document.getElementById('die-1');
-  const d2 = document.getElementById('die-2');
-  d1.classList.add('rolling');
-  d2.classList.add('rolling');
-
-  let ticks = 0;
-  const rollInt = setInterval(() => {
-    playSound('dice');
-    d1.textContent = Math.floor(Math.random() * 6) + 1;
-    d2.textContent = Math.floor(Math.random() * 6) + 1;
-    ticks++;
-    if (ticks >= 8) {
-      clearInterval(rollInt);
-      d1.classList.remove('rolling');
-      d2.classList.remove('rolling');
-      const v1 = Math.floor(Math.random() * 6) + 1;
-      const v2 = Math.floor(Math.random() * 6) + 1;
-      d1.textContent = v1;
-      d2.textContent = v2;
-      const steps = v1 + v2;
-      document.getElementById('mono-log').textContent = `${teams[activeTeamIdx].name} rolled ${v1} + ${v2} = ${steps}!`;
-      stepMonopolyToken(p, steps);
-    }
-  }, 75);
-}
-
-function stepMonopolyToken(p, remaining) {
-  if (remaining <= 0) {
-    monoRolling = false;
-    document.getElementById('mono-roll-btn').disabled = false;
-    handleMonopolyLanding(p);
-    return;
-  }
-  p.pos = (p.pos + 1) % 20;
-  if (p.pos === 0) {
-    p.cash += 200;
-    awardActiveTeam(50);
-    showToast(`🎆 ${teams[p.idx].name} passed COUNTDOWN GO! +$200`);
-  }
-  playSound('tick');
-  renderMonopoly();
-  setTimeout(() => stepMonopolyToken(p, remaining - 1), 190);
-}
-
-function handleMonopolyLanding(p) {
-  const sp = MONO_SPACES[p.pos];
-  const tName = teams[p.idx].name;
-
-  if (sp.type === 'go' || sp.type === 'jail') {
-    document.getElementById('mono-log').textContent = `${tName} landed on ${sp.name}.`;
-    advanceTeamTurn(); renderMonopoly(); return;
-  }
-  if (sp.type === 'parking') {
-    p.cash += monoPot;
-    triggerFireworks(3);
-    playSound('fanfare');
-    document.getElementById('mono-log').textContent = `🎆 ${tName} collected $${monoPot} from Free Fireworks Parking!`;
-    monoPot = 100;
-    advanceTeamTurn(); renderMonopoly(); return;
-  }
-  if (sp.type === 'tax') {
-    p.cash -= sp.amount;
-    monoPot += sp.amount;
-    playSound('wrong');
-    document.getElementById('mono-log').textContent = `💸 ${tName} paid $${sp.amount} Gala Tax to the pot.`;
-    advanceTeamTurn(); renderMonopoly(); return;
-  }
-  if (sp.type === 'bonus') {
-    p.cash += sp.amount;
-    playSound('correct');
-    document.getElementById('mono-log').textContent = `🎁 ${tName} earned $${sp.amount} Resolution Bonus!`;
-    advanceTeamTurn(); renderMonopoly(); return;
-  }
-  if (sp.type === 'gotojail') {
-    p.pos = 5;
-    p.frozen = true;
-    playSound('wrong');
-    document.getElementById('mono-log').textContent = `❄️ Snowstorm! ${tName} is Snowed In for 1 turn.`;
-    advanceTeamTurn(); renderMonopoly(); return;
-  }
-  if (sp.type === 'chance') {
-    const card = MONO_CHANCE[Math.floor(Math.random() * MONO_CHANCE.length)];
-    card.fn(p, p.idx);
-    playSound('correct');
-    openModal(`
-      <div class="modal-top"><h3 style="color:var(--gold-light);">🎁 New Year Gift Card</h3></div>
-      <div class="q-box" style="text-align:center;">${card.text}</div>
-      <button class="btn btn-gold" onclick="closeModal(); advanceTeamTurn(); renderMonopoly();">Continue →</button>
-    `);
-    return;
-  }
-
-  // Property Space
-  const own = monoOwners[sp.id];
-  if (!own) {
-    // Unowned: answer question to buy
-    const q = getFreshQuestion();
-    openMonopolyQuestionModal(sp, q, 'buy', p);
-  } else if (own.ownerIdx === p.idx) {
-    if (!own.hotel) {
-      const q = getFreshQuestion(x => x.tier >= 2);
-      openMonopolyQuestionModal(sp, q, 'upgrade', p);
-    } else {
-      document.getElementById('mono-log').textContent = `${tName} visited their Golden Star Hotel at ${sp.name}.`;
-      advanceTeamTurn(); renderMonopoly();
-    }
-  } else {
-    // Opponent's property: pay rent or B2 Challenge Rescue
-    const rent = own.hotel ? Math.round(sp.rent * 1.5) : sp.rent;
-    const ownerName = teams[own.ownerIdx].name;
-    openModal(`
-      <div class="modal-top"><h3 style="color:var(--ruby);">🏨 Owned by ${ownerName}!</h3></div>
-      <div class="q-box">${tName} landed on <strong>${sp.name}</strong>${own.hotel ? ' (⭐ Hotel)' : ''}.<br>Rent due: <strong style="color:var(--gold-light);">$${rent}</strong></div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-        <button class="btn btn-ruby" onclick="payMonopolyRent(${p.idx}, ${own.ownerIdx}, ${rent})">💸 Pay Full Rent ($${rent})</button>
-        <button class="btn btn-gold" onclick="startMonopolyRescue(${p.idx}, ${own.ownerIdx}, ${rent}, ${sp.id})">🧠 B2 Challenge Rescue (50% Off Rent!)</button>
-      </div>
-    `);
-  }
-}
-
-function payMonopolyRent(fromIdx, toIdx, amount) {
-  monoPlayers[fromIdx].cash -= amount;
-  monoPlayers[toIdx].cash += amount;
-  playSound('wrong');
-  closeModal();
-  document.getElementById('mono-log').textContent = `${teams[fromIdx].name} paid $${amount} rent to ${teams[toIdx].name}.`;
-  advanceTeamTurn();
-  renderMonopoly();
-}
-
-function startMonopolyRescue(fromIdx, toIdx, fullRent, spId) {
-  const q = getFreshQuestion(x => x.tier >= 2);
-  openMonopolyQuestionModal(MONO_SPACES[spId], q, 'rescue', monoPlayers[fromIdx], { toIdx, fullRent });
-}
-
-function openMonopolyQuestionModal(sp, q, mode, p, extra = {}) {
-  const title = mode === 'buy' ? `🎩 Buy ${sp.name} ($${sp.price})` : mode === 'upgrade' ? `⭐ Upgrade ${sp.name} to Hotel (+50% Rent)` : `🧠 B2 Rescue Challenge (Cut $${extra.fullRent} Rent in Half!)`;
-  const letters = ['A', 'B', 'C', 'D'];
-  openModal(`
-    <div class="modal-top">
-      <h3 style="color:var(--gold-light);">${title}</h3>
-      <span class="timer-badge" id="mono-q-timer" style="display:none;">⏱️ 30s</span>
-    </div>
-    <div class="q-box">${q.q}</div>
-    <div class="options-grid" id="mono-q-opts"></div>
-    <div class="explain-box" id="mono-q-exp"></div>
-    <div id="mono-q-actions" style="display:none; justify-content:flex-end; gap:10px;"></div>
-  `);
-
-  let locked = false;
-  const optsEl = document.getElementById('mono-q-opts');
-  const expEl = document.getElementById('mono-q-exp');
-  const actEl = document.getElementById('mono-q-actions');
-
-  function finish(isCorrect) {
-    if (locked) return;
-    locked = true;
-    clearTimer();
-    const btns = optsEl.querySelectorAll('.opt-btn');
-    btns.forEach(b => b.disabled = true);
-    btns[q.ans].classList.add('correct');
-    actEl.style.display = 'flex';
-
-    if (isCorrect) {
-      playSound('correct');
-      awardActiveTeam(50);
-      expEl.className = 'explain-box show';
-      if (mode === 'buy') {
-        expEl.innerHTML = `<strong>✅ Correct!</strong> ${q.exp}`;
-        actEl.innerHTML = `
-          <button class="btn btn-indigo" onclick="closeModal(); advanceTeamTurn(); renderMonopoly();">Pass</button>
-          <button class="btn btn-gold" onclick="confirmMonopolyBuy(${sp.id}, ${p.idx})">🏠 Buy for $${sp.price}</button>
-        `;
-      } else if (mode === 'upgrade') {
-        monoOwners[sp.id].hotel = true;
-        triggerFireworks(2);
-        expEl.innerHTML = `<strong>⭐ Hotel Built!</strong> ${sp.name} now charges +50% rent! ${q.exp}`;
-        actEl.innerHTML = `<button class="btn btn-gold" onclick="closeModal(); advanceTeamTurn(); renderMonopoly();">Awesome! →</button>`;
-      } else if (mode === 'rescue') {
-        const half = Math.round(extra.fullRent / 2);
-        expEl.innerHTML = `<strong>🛡️ Rescue Succeeded!</strong> Rent cut in half to $${half}! ${q.exp}`;
-        actEl.innerHTML = `<button class="btn btn-emerald" onclick="payMonopolyRent(${p.idx}, ${extra.toIdx}, ${half})">Pay $${half} →</button>`;
-      }
-    } else {
-      playSound('wrong');
-      expEl.className = 'explain-box show wrong-exp';
-      expEl.innerHTML = `<strong>❌ Incorrect!</strong> ${q.exp}`;
-      if (mode === 'rescue') {
-        actEl.innerHTML = `<button class="btn btn-ruby" onclick="payMonopolyRent(${p.idx}, ${extra.toIdx}, ${extra.fullRent})">Pay Full Rent ($${extra.fullRent}) →</button>`;
-      } else {
-        actEl.innerHTML = `<button class="btn btn-indigo" onclick="closeModal(); advanceTeamTurn(); renderMonopoly();">Continue →</button>`;
-      }
-    }
-  }
-
-  q.opts.forEach((opt, i) => {
-    const b = document.createElement('button');
-    b.className = 'opt-btn';
-    b.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
-    b.onclick = () => { if (i !== q.ans) b.classList.add('wrong'); finish(i === q.ans); };
-    optsEl.appendChild(b);
-  });
-
-  startTimer('mono-q-timer', () => finish(false));
-}
-
-function confirmMonopolyBuy(spId, pIdx) {
-  const sp = MONO_SPACES[spId];
-  monoPlayers[pIdx].cash -= sp.price;
-  monoOwners[spId] = { ownerIdx: pIdx, hotel: false };
-  triggerFireworks(2);
-  playSound('fanfare');
-  closeModal();
-  document.getElementById('mono-log').textContent = `🏠 ${teams[pIdx].name} bought ${sp.name} for $${sp.price}!`;
-  advanceTeamTurn();
-  renderMonopoly();
-}
-
-function declareMonopolyTycoon() {
-  const totals = monoPlayers.map((p, i) => {
-    let propVal = 0;
-    Object.entries(monoOwners).forEach(([id, v]) => {
-      if (v.ownerIdx === i) propVal += MONO_SPACES[Number(id)].price + (v.hotel ? 100 : 0);
-    });
-    return { name: teams[i].name, token: teams[i].token, cash: p.cash, propVal, total: p.cash + propVal };
-  }).sort((a, b) => b.total - a.total);
-
-  triggerFireworks(6);
-  playSound('fanfare');
-  openModal(`
-    <div class="modal-top"><h3 style="color:var(--gold-light);">👑 Midnight Metropolis Tycoon Results</h3></div>
-    <div class="q-box" style="text-align:center;">
-      🏆 Winner: <strong style="color:var(--gold-light);">${totals[0].token} ${totals[0].name}</strong> ($${totals[0].total})
-    </div>
-    ${totals.map((r, i) => `<div class="stat-pill" style="display:flex; justify-content:space-between;"><span>#${i+1} ${r.token} ${r.name}</span><span>Cash $${r.cash} + Props $${r.propVal} = <strong>$${r.total}</strong></span></div>`).join('')}
-    <button class="btn btn-gold" onclick="closeModal()">Close</button>
-  `);
-}
-
-/* =====================================================================
-   5. GAME 3: WHO WANTS TO BE A BILLIONAIRE? 2027
-   ===================================================================== */
-const BILL_LADDER = [
-  '$100,000', '$250,000', '$500,000', '$1,000,000 ★',
-  '$2,500,000', '$5,000,000', '$15,000,000', '$50,000,000 ★',
-  '$100,000,000', '$250,000,000', '$500,000,000', '$1,000,000,000 🎆'
-];
-
-let billStep = 0;
-let billQ = null;
-let billSelected = -1;
-let billLocked = false;
-let billUsed = { ll50: false, llClass: false, llPhone: false };
-
-function initBillionaire() {
-  billStep = 0;
-  billUsed = { ll50: false, llClass: false, llPhone: false };
-  document.getElementById('bll-5050').disabled = false;
-  document.getElementById('bll-class').disabled = false;
-  document.getElementById('bll-phone').disabled = false;
-  loadBillionaireStep();
-}
-
-function renderBillLadder() {
-  const el = document.getElementById('bill-ladder');
-  el.innerHTML = '';
-  BILL_LADDER.forEach((amt, i) => {
-    const d = document.createElement('div');
-    d.className = 'ladder-step' + ((i === 3 || i === 7 || i === 11) ? ' safe' : '') + (i === billStep ? ' current' : i < billStep ? ' passed' : '');
-    d.innerHTML = `<span>${i + 1}</span><span>${amt}</span>`;
-    el.appendChild(d);
-  });
-}
-
-function loadBillionaireStep() {
-  const tier = billStep < 4 ? 1 : billStep < 8 ? 2 : 3;
-  billQ = getFreshQuestion(q => q.tier === tier);
-  billSelected = -1;
-  billLocked = false;
-  renderBillLadder();
-  document.getElementById('bill-step-label').textContent = `Step ${billStep + 1} / 12 • ${BILL_LADDER[billStep]}`;
-  document.getElementById('bill-question').textContent = billQ.q;
-  document.getElementById('bill-poll').className = 'poll-chart';
-  document.getElementById('bill-phone-box').className = 'explain-box';
-  document.getElementById('bill-explain').className = 'explain-box';
-  document.getElementById('bill-lock-bar').style.display = 'none';
-  document.getElementById('bill-next-btn').style.display = 'none';
-
-  const wrap = document.getElementById('bill-options');
-  wrap.innerHTML = '';
-  const letters = ['A', 'B', 'C', 'D'];
-  billQ.opts.forEach((opt, i) => {
-    const b = document.createElement('button');
-    b.className = 'opt-btn';
-    b.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
-    b.onclick = () => selectBillionaireOpt(i);
-    wrap.appendChild(b);
-  });
-
-  startTimer('bill-timer', () => {
-    if (!billLocked) { billSelected = -1; resolveBillionaire(false); }
-  });
-}
-
-function selectBillionaireOpt(i) {
-  if (billLocked) return;
-  billSelected = i;
-  playSound('click');
-  const btns = document.querySelectorAll('#bill-options .opt-btn');
-  btns.forEach((b, idx) => b.classList.toggle('selected-amber', idx === i));
-  document.getElementById('bill-lock-bar').style.display = 'flex';
-}
-
-function cancelBillionaireSelect() {
-  if (billLocked) return;
-  billSelected = -1;
-  document.querySelectorAll('#bill-options .opt-btn').forEach(b => b.classList.remove('selected-amber'));
-  document.getElementById('bill-lock-bar').style.display = 'none';
-}
-
-function lockBillionaireAnswer() {
-  if (billLocked || billSelected < 0) return;
-  billLocked = true;
-  clearTimer();
-  document.getElementById('bill-lock-bar').style.display = 'none';
-  playSound('suspense');
-  setTimeout(() => resolveBillionaire(billSelected === billQ.ans), 620);
-}
-
-function resolveBillionaire(isCorrect) {
-  billLocked = true;
-  clearTimer();
-  const btns = document.querySelectorAll('#bill-options .opt-btn');
-  btns.forEach(b => { b.disabled = true; b.classList.remove('selected-amber'); });
-  btns[billQ.ans].classList.add('correct');
-  const exp = document.getElementById('bill-explain');
-
-  if (isCorrect) {
-    playSound(billStep === 11 ? 'fanfare' : 'correct');
-    awardActiveTeam(100);
-    if (billStep === 11) {
-      awardActiveTeam(500);
-      triggerFireworks(9);
-      exp.className = 'explain-box show';
-      exp.innerHTML = `<strong>🎆 BILLIONAIRE CHAMPION! $1,000,000,000! (+600 Hub pts for ${teams[activeTeamIdx].name})</strong><br>${billQ.exp}`;
-    } else {
-      if (billStep === 3 || billStep === 7) { triggerFireworks(4); playSound('fanfare'); }
-      exp.className = 'explain-box show';
-      exp.innerHTML = `<strong>✅ Correct! +100 Hub pts.</strong> ${billQ.exp}`;
-      document.getElementById('bill-next-btn').style.display = 'inline-flex';
-    }
-  } else {
-    if (billSelected >= 0) btns[billSelected].classList.add('wrong');
-    playSound('wrong');
-    const safePts = billStep >= 8 ? 250 : billStep >= 4 ? 100 : 0;
-    const safeText = billStep >= 8 ? '$50,000,000 (Safe Haven 2)' : billStep >= 4 ? '$1,000,000 (Safe Haven 1)' : '$0';
-    if (safePts > 0) awardActiveTeam(safePts);
-    exp.className = 'explain-box show wrong-exp';
-    exp.innerHTML = `<strong>❌ Game Over! You leave with ${safeText}.</strong> ${billQ.exp}`;
-    advanceTeamTurn();
-  }
-}
-
-function nextBillionaireStep() { billStep++; loadBillionaireStep(); }
-
-function walkAwayBillionaire() {
-  clearTimer();
-  const prize = billStep > 0 ? BILL_LADDER[billStep - 1] : '$0';
-  const bonus = billStep * 25;
-  if (bonus > 0) awardActiveTeam(bonus);
-  showToast(`${teams[activeTeamIdx].name} banked ${prize} (+${bonus} Hub pts)!`);
-  playSound('fanfare');
-  initBillionaire();
-}
-
-function billLifeline5050() {
-  if (billUsed.ll50 || billLocked) return;
-  billUsed.ll50 = true;
-  document.getElementById('bll-5050').disabled = true;
-  playSound('click');
-  const wrongs = [0, 1, 2, 3].filter(i => i !== billQ.ans).sort(() => Math.random() - 0.5);
-  const btns = document.querySelectorAll('#bill-options .opt-btn');
-  btns[wrongs[0]].classList.add('eliminated');
-  btns[wrongs[1]].classList.add('eliminated');
-}
-
-function billLifelineClass() {
-  if (billUsed.llClass || billLocked) return;
-  billUsed.llClass = true;
-  document.getElementById('bll-class').disabled = true;
-  playSound('click');
-  const pct = [0, 0, 0, 0];
-  const base = billStep < 4 ? 66 : billStep < 8 ? 54 : 42;
-  pct[billQ.ans] = base + Math.floor(Math.random() * 18);
-  let rem = 100 - pct[billQ.ans];
-  const others = [0, 1, 2, 3].filter(i => i !== billQ.ans);
-  others.forEach((o, i) => {
-    if (i === others.length - 1) pct[o] = rem;
-    else { const v = Math.floor(Math.random() * (rem + 1)); pct[o] = v; rem -= v; }
-  });
-  const letters = ['A', 'B', 'C', 'D'];
-  document.getElementById('bill-poll-bars').innerHTML = pct.map((p, i) => `
-    <div class="poll-col">
-      <span style="font-size:0.78rem; font-weight:700; color:var(--gold-light);">${p}%</span>
-      <div class="poll-bar" style="height:${Math.max(8, p)}%;"></div>
-      <span style="font-weight:800;">${letters[i]}</span>
-    </div>
-  `).join('');
-  document.getElementById('bill-poll').classList.add('show');
-}
-
-function billLifelinePhone() {
-  if (billUsed.llPhone || billLocked) return;
-  billUsed.llPhone = true;
-  document.getElementById('bll-phone').disabled = true;
-  playSound('click');
-  const box = document.getElementById('bill-phone-box');
-  box.className = 'explain-box show';
-  box.innerHTML = `📞 <strong>Mentor Hint:</strong> "${billQ.hint}"`;
-}
-
-/* =====================================================================
-   6. GAME 4: MIDNIGHT JEOPARDY 2027 (5x5 = 25 TILES)
-   ===================================================================== */
-const JEO_CATS = [
-  { name: 'B1+/B2 Vocab', tags: ['vocab_b1', 'vocab_b2'] },
-  { name: 'Idioms & Phrasals', tags: ['idioms_phrasal'] },
-  { name: 'Türkiye Culture', tags: ['culture_tr'] },
-  { name: 'World & New Year', tags: ['culture_world'] },
-  { name: 'Science & Tech', tags: ['science_tech'] }
-];
-
-let jeoGrid = [];
-let jeoUsed = new Set();
-let jeoDD = new Set();
-let jeoPenalty = false;
-
-function toggleJeoPenalty() {
-  jeoPenalty = !jeoPenalty;
-  document.getElementById('jeo-pen-btn').textContent = jeoPenalty ? '⚖️ Wrong Penalty: ON' : '⚖️ Wrong Penalty: OFF';
-}
-
-function initJeopardy() {
-  jeoUsed.clear();
-  jeoDD.clear();
-  while (jeoDD.size < 2) jeoDD.add(`${Math.floor(Math.random()*5)}-${Math.floor(Math.random()*5)}`);
-  jeoGrid = JEO_CATS.map(cat => {
-    const qs = [];
-    for (let r = 0; r < 5; r++) {
-      qs.push({ pts: (r + 1) * 100, q: getFreshQuestion(x => cat.tags.includes(x.tag)) });
-    }
-    return { name: cat.name, qs };
-  });
-  renderJeopardy();
-}
-
-function renderJeopardy() {
-  const board = document.getElementById('jeopardy-board');
-  board.innerHTML = '';
-  jeoGrid.forEach(c => {
-    const h = document.createElement('div');
-    h.className = 'jeo-cat';
-    h.textContent = c.name;
-    board.appendChild(h);
-  });
-  for (let r = 0; r < 5; r++) {
-    for (let c = 0; c < 5; c++) {
-      const key = `${c}-${r}`;
-      const btn = document.createElement('button');
-      btn.className = 'jeo-tile' + (jeoUsed.has(key) ? ' used' : '');
-      btn.disabled = jeoUsed.has(key);
-      btn.textContent = jeoUsed.has(key) ? '✓' : '$' + jeoGrid[c].qs[r].pts;
-      btn.onclick = () => openJeoTile(c, r);
-      board.appendChild(btn);
-    }
-  }
-}
-
-function openJeoTile(c, r) {
-  const key = `${c}-${r}`;
-  const item = jeoGrid[c].qs[r];
-  if (jeoDD.has(key)) {
-    playSound('fanfare');
-    triggerFireworks(2);
-    const maxWager = Math.max(500, teams[activeTeamIdx].score);
-    openModal(`
-      <div class="modal-top"><h3 style="color:var(--gold-light);">🎆 MIDNIGHT FIREWORKS DAILY DOUBLE!</h3></div>
-      <div class="q-box" style="text-align:center;">${teams[activeTeamIdx].name}, choose your wager (up to $${maxWager}):</div>
-      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-indigo" onclick="showJeoQ(${c},${r},${item.pts})">Standard ($${item.pts})</button>
-        <button class="btn btn-gold" onclick="showJeoQ(${c},${r},${Math.min(maxWager, item.pts*2)})">Double ($${Math.min(maxWager, item.pts*2)})</button>
-        <button class="btn btn-ruby" onclick="showJeoQ(${c},${r},${maxWager})">All-In ($${maxWager})</button>
-      </div>
-    `);
-  } else {
-    showJeoQ(c, r, item.pts);
-  }
-}
-
-function showJeoQ(c, r, wager) {
-  const key = `${c}-${r}`;
-  const q = jeoGrid[c].qs[r].q;
-  const letters = ['A', 'B', 'C', 'D'];
-  let answered = false;
-
-  openModal(`
-    <div class="modal-top">
-      <h3 style="color:var(--gold-light);">${jeoGrid[c].name} • $${wager}</h3>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <span class="timer-badge" id="jeo-m-timer" style="display:none;">⏱️ 30s</span>
-        <button class="ctrl-btn" onclick="closeModal()">✕ Close</button>
-      </div>
-    </div>
-    <div class="q-box">${q.q}</div>
-    <div class="options-grid" id="jeo-m-opts"></div>
-    <div class="explain-box" id="jeo-m-exp"></div>
-    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-      <button class="btn btn-indigo" id="jeo-oral-btn">👁️ Reveal Answer (Oral Mode)</button>
-      <button class="btn btn-gold" id="jeo-done-btn" style="display:none;" onclick="closeModal()">Back to Board →</button>
-    </div>
-  `);
-
-  const optsEl = document.getElementById('jeo-m-opts');
-  const expEl = document.getElementById('jeo-m-exp');
-
-  function resolve(idx) {
-    if (answered) return;
-    answered = true;
-    clearTimer();
-    jeoUsed.add(key);
-    const btns = optsEl.querySelectorAll('.opt-btn');
-    btns.forEach(b => b.disabled = true);
-    btns[q.ans].classList.add('correct');
-    if (idx === q.ans) {
-      playSound('correct');
-      awardActiveTeam(wager);
-      triggerFireworks(2);
-      expEl.className = 'explain-box show';
-      expEl.innerHTML = `<strong>✅ Correct! +$${wager} for ${teams[activeTeamIdx].name}!</strong> ${q.exp}`;
-    } else {
-      if (idx >= 0) btns[idx].classList.add('wrong');
-      playSound('wrong');
-      if (jeoPenalty && idx >= 0) awardActiveTeam(-wager);
-      expEl.className = 'explain-box show wrong-exp';
-      expEl.innerHTML = `<strong>${idx === -2 ? '👁️ Revealed:' : '❌ Incorrect!'} ${q.opts[q.ans]}</strong><br>${q.exp}`;
-    }
-    document.getElementById('jeo-oral-btn').style.display = 'none';
-    document.getElementById('jeo-done-btn').style.display = 'inline-flex';
-    advanceTeamTurn();
-    renderJeopardy();
-  }
-
-  q.opts.forEach((opt, i) => {
-    const b = document.createElement('button');
-    b.className = 'opt-btn';
-    b.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
-    b.onclick = () => resolve(i);
-    optsEl.appendChild(b);
-  });
-
-  document.getElementById('jeo-oral-btn').onclick = () => resolve(-2);
-  startTimer('jeo-m-timer', () => resolve(-1));
-}
-
-/* =====================================================================
-   7. GAME 5: MIDNIGHT WHEEL BLITZ (10 WEDGES)
-   ===================================================================== */
-const WHEEL_WEDGES = [
-  { label: '+100 PTS', color: '#1e3a8a', type: 'pts', val: 100 },
-  { label: '+200 PTS', color: '#4c1d95', type: 'pts', val: 200 },
-  { label: 'DOUBLE x2', color: '#b45309', type: 'double' },
-  { label: '+300 PTS', color: '#065f46', type: 'pts', val: 300 },
-  { label: 'STEAL 150', color: '#be123c', type: 'steal' },
-  { label: '+250 PTS', color: '#1d4ed8', type: 'pts', val: 250 },
-  { label: 'SNOWSTORM', color: '#334155', type: 'lose' },
-  { label: '+400 PTS', color: '#7e22ce', type: 'pts', val: 400 },
-  { label: 'MYSTERY GIFT', color: '#0f766e', type: 'gift' },
-  { label: '+500 PTS', color: '#9f1239', type: 'pts', val: 500 }
-];
-
-let wheelAngle = 0;
-let wheelSpinning = false;
-let wheelDouble = false;
-
-function drawWheel() {
-  const canvas = document.getElementById('wheel-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
-  const n = WHEEL_WEDGES.length, arc = (Math.PI * 2) / n;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  for (let i = 0; i < n; i++) {
-    const start = wheelAngle + i * arc, end = start + arc;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r, start, end);
-    ctx.closePath();
-    ctx.fillStyle = WHEEL_WEDGES[i].color;
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = '#fbbf24';
-    ctx.stroke();
-
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(start + arc / 2);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#fde68a';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.fillText(WHEEL_WEDGES[i].label, r - 12, 4);
-    ctx.restore();
-  }
-  ctx.beginPath();
-  ctx.arc(cx, cy, 26, 0, Math.PI * 2);
-  ctx.fillStyle = '#060a18';
-  ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = '#fbbf24';
-  ctx.stroke();
-  ctx.fillStyle = '#fde68a';
-  ctx.font = 'bold 12px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('2027', cx, cy + 4);
-}
-
-function spinWheel() {
-  if (wheelSpinning) return;
-  wheelSpinning = true;
-  document.getElementById('spin-btn').disabled = true;
-  document.getElementById('wheel-status').textContent = 'Spinning...';
-  let vel = 0.28 + Math.random() * 0.18;
-  let lastIdx = -1;
-
-  function step() {
-    wheelAngle += vel;
-    vel *= 0.985;
-    drawWheel();
-    const n = WHEEL_WEDGES.length, arc = (Math.PI * 2) / n;
-    const pAng = (Math.PI * 1.5 - (wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    const idx = Math.floor(pAng / arc) % n;
-    if (idx !== lastIdx) { playSound('tick'); lastIdx = idx; }
-    if (vel > 0.0025) requestAnimationFrame(step);
-    else {
-      wheelSpinning = false;
-      document.getElementById('spin-btn').disabled = false;
-      handleWheelResult(WHEEL_WEDGES[idx]);
-    }
-  }
-  requestAnimationFrame(step);
-}
-
-function handleWheelResult(w) {
-  const card = document.getElementById('wheel-card');
-  document.getElementById('wheel-status').textContent = `Landed on: ${w.label}!`;
-
-  if (w.type === 'double') {
-    wheelDouble = true;
-    playSound('fanfare');
-    card.innerHTML = `<div style="margin:auto; text-align:center;"><div style="font-size:2.4rem;">⚡</div><h3 style="color:var(--gold-light);">DOUBLE POINTS ACTIVE!</h3><p>Spin again—your next correct answer earns 2x points!</p></div>`;
-    return;
-  }
-  if (w.type === 'lose') {
-    playSound('wrong');
-    wheelDouble = false;
-    card.innerHTML = `<div style="margin:auto; text-align:center;"><div style="font-size:2.4rem;">❄️</div><h3 style="color:var(--ruby);">SNOWSTORM!</h3><p>${teams[activeTeamIdx].name} loses this turn.</p></div>`;
-    advanceTeamTurn();
-    return;
-  }
-  if (w.type === 'gift') {
-    playSound('fanfare'); triggerFireworks(3);
-    awardActiveTeam(200);
-    card.innerHTML = `<div style="margin:auto; text-align:center;"><div style="font-size:2.4rem;">🎁</div><h3 style="color:var(--emerald);">MYSTERY NEW YEAR GIFT!</h3><p>${teams[activeTeamIdx].name} receives +200 bonus points!</p></div>`;
-    advanceTeamTurn();
-    return;
-  }
-  if (w.type === 'steal') {
-    playSound('fanfare'); triggerFireworks(2);
-    const victim = teams.map((t, i) => ({ t, i })).filter(x => x.i !== activeTeamIdx).sort((a, b) => b.t.score - a.t.score)[0];
-    const amt = Math.min(150, Math.max(0, victim.t.score));
-    victim.t.score -= amt;
-    teams[activeTeamIdx].score += amt;
-    renderScoreboard();
-    card.innerHTML = `<div style="margin:auto; text-align:center;"><div style="font-size:2.4rem;">🥷</div><h3 style="color:var(--ruby);">MIDNIGHT STEAL!</h3><p>${teams[activeTeamIdx].name} stole <strong>${amt} pts</strong> from ${victim.t.name}!</p></div>`;
-    advanceTeamTurn();
-    return;
-  }
-
-  const pts = wheelDouble ? w.val * 2 : w.val;
-  const q = getFreshQuestion();
-  card.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span class="stat-pill">Playing for +${pts} pts${wheelDouble ? ' (2x!)' : ''}</span>
-      <strong style="color:var(--gold-light);">${teams[activeTeamIdx].name}</strong>
-    </div>
-    <div class="q-box">${q.q}</div>
-    <div class="options-grid" id="w-opts"></div>
-    <div class="explain-box" id="w-exp"></div>
-  `;
-  let done = false;
-  const letters = ['A', 'B', 'C', 'D'];
-  const optsEl = document.getElementById('w-opts');
-  q.opts.forEach((opt, i) => {
-    const b = document.createElement('button');
-    b.className = 'opt-btn';
-    b.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
-    b.onclick = () => {
-      if (done) return;
-      done = true; clearTimer();
-      const all = optsEl.querySelectorAll('.opt-btn');
-      all.forEach(x => x.disabled = true);
-      all[q.ans].classList.add('correct');
-      const exp = document.getElementById('w-exp');
-      if (i === q.ans) {
-        playSound('correct'); awardActiveTeam(pts); triggerFireworks(2);
-        exp.className = 'explain-box show';
-        exp.innerHTML = `<strong>✅ Correct! +${pts} pts!</strong> ${q.exp}`;
-      } else {
-        b.classList.add('wrong'); playSound('wrong');
-        exp.className = 'explain-box show wrong-exp';
-        exp.innerHTML = `<strong>❌ Not quite!</strong> ${q.exp}`;
-      }
-      wheelDouble = false;
-      advanceTeamTurn();
-    };
-    optsEl.appendChild(b);
-  });
-  startTimer('wheel-timer', () => {
-    if (!done) {
-      done = true;
-      optsEl.querySelectorAll('.opt-btn').forEach((x, i) => { x.disabled = true; if (i === q.ans) x.classList.add('correct'); });
-      wheelDouble = false;
-      advanceTeamTurn();
-    }
-  });
-}
-
-/* =====================================================================
-   8. GAME 6: NEW YEAR MEMORY SPARK (12 OR 16 CARDS, 2 DECKS)
-   ===================================================================== */
-const MEM_DECKS = {
-  A: [
-    ['Resilient', 'Recovers quickly'], ['Inevitable', 'Certain to happen'],
-    ['Procrastinate', 'Delay tasks'], ['Reluctant', 'Unwilling'],
-    ['Thrive', 'Grow & succeed'], ['Authentic', 'Genuine / real'],
-    ['Versatile', 'Adaptable'], ['Meticulous', 'Detail-focused']
-  ],
-  B: [
-    ['Göbeklitepe', 'Şanlıurfa'], ['Aziz Sancar', 'Nobel Chemistry'],
-    ['Cappadocia', 'Fairy Chimneys'], ['Mount Ağrı', '5,137 m Peak'],
-    ['Sertab Erener', 'Eurovision 2003'], ['12 Grapes', 'Spain Midnight'],
-    ['108 Bells', 'Japan New Year'], ['Marie Curie', '2 Nobel Prizes']
-  ]
-};
-
-let memDeck = 'A', memPairsCount = 8, memCards = [], memFlipped = [], memMatches = 0, memMoves = 0, memStreak = 0, memBusy = false;
-
-function setMemoryDeck(d) {
-  memDeck = d;
-  document.getElementById('mem-deck-a').className = d === 'A' ? 'btn btn-gold' : 'btn btn-indigo';
-  document.getElementById('mem-deck-b').className = d === 'B' ? 'btn btn-gold' : 'btn btn-indigo';
-  initMemory();
-}
-
-function toggleMemorySize() {
-  memPairsCount = memPairsCount === 8 ? 6 : 8;
-  document.getElementById('mem-size-btn').textContent = `📐 Size: ${memPairsCount * 2} Cards`;
-  initMemory();
-}
-
-function initMemory() {
-  memMatches = 0; memMoves = 0; memStreak = 0; memFlipped = []; memBusy = false;
-  document.getElementById('mem-matches').textContent = '0';
-  document.getElementById('mem-total').textContent = memPairsCount;
-  document.getElementById('mem-moves').textContent = '0';
-  document.getElementById('mem-streak').textContent = '0';
-
-  const pairs = MEM_DECKS[memDeck].slice(0, memPairsCount);
-  memCards = [];
-  pairs.forEach((p, id) => {
-    memCards.push({ id, text: p[0], matched: false });
-    memCards.push({ id, text: p[1], matched: false });
-  });
-  memCards.sort(() => Math.random() - 0.5);
-
-  const grid = document.getElementById('memory-grid');
-  grid.innerHTML = '';
-  memCards.forEach((c, i) => {
-    const el = document.createElement('div');
-    el.className = 'mem-card';
-    el.id = `mc-${i}`;
-    el.onclick = () => flipMem(i);
-    el.innerHTML = `<div class="mem-inner"><div class="mem-face mem-back">🎆</div><div class="mem-face mem-front">${c.text}</div></div>`;
-    grid.appendChild(el);
-  });
-}
-
-function flipMem(i) {
-  if (memBusy || memCards[i].matched || memFlipped.includes(i)) return;
-  playSound('click');
-  document.getElementById(`mc-${i}`).classList.add('flipped');
-  memFlipped.push(i);
-  if (memFlipped.length === 2) {
-    memMoves++;
-    document.getElementById('mem-moves').textContent = memMoves;
-    const [a, b] = memFlipped;
-    if (memCards[a].id === memCards[b].id) {
-      memCards[a].matched = memCards[b].matched = true;
-      document.getElementById(`mc-${a}`).classList.add('matched');
-      document.getElementById(`mc-${b}`).classList.add('matched');
-      memMatches++; memStreak++;
-      document.getElementById('mem-matches').textContent = memMatches;
-      document.getElementById('mem-streak').textContent = memStreak;
-      const pts = 100 + (memStreak > 1 ? 50 : 0);
-      awardActiveTeam(pts);
-      playSound('correct');
-      memFlipped = [];
-      if (memMatches === memPairsCount) { triggerFireworks(6); playSound('fanfare'); showToast('🎆 Memory Board Cleared!'); }
-    } else {
-      memBusy = true; memStreak = 0;
-      document.getElementById('mem-streak').textContent = '0';
-      setTimeout(() => {
-        document.getElementById(`mc-${a}`).classList.remove('flipped');
-        document.getElementById(`mc-${b}`).classList.remove('flipped');
-        memFlipped = []; memBusy = false;
-        advanceTeamTurn();
-      }, 800);
-    }
-  }
-}
-
-/* =====================================================================
-   9. GAME 7: RESOLUTION SENTENCE FORGE (10 ROUNDS)
-   ===================================================================== */
-const FORGE_DATA = [
-  { cat: 'B2 Idiom', clue: 'Resolution: Make a fresh start on January 1st.', words: ['I', 'will', 'turn', 'over', 'a', 'new', 'leaf', 'in', '2027.'], dist: ['page', 'turning'] },
-  { cat: 'B1+ Vocab', clue: 'Resolution: Stop delaying homework before exams.', words: ['We', 'must', 'not', 'procrastinate', 'before', 'our', 'final', 'exams.'], dist: ['never', 'delaying'] },
-  { cat: 'B2 Idiom', clue: 'Idiom meaning "set a higher standard".', words: ['Our', 'team', 'wants', 'to', 'raise', 'the', 'bar', 'this', 'year.'], dist: ['lift', 'bars'] },
-  { cat: 'Phrasal Verb', clue: 'Phrasal verb meaning "invent a great idea".', words: ['She', 'came', 'up', 'with', 'an', 'innovative', 'science', 'project.'], dist: ['went', 'in'] },
-  { cat: 'Türkiye Culture', clue: '2015 Nobel Prize winner in Chemistry.', words: ['Aziz', 'Sancar', 'won', 'the', 'Nobel', 'Prize', 'in', 'Chemistry.'], dist: ['Physics', 'wins'] },
-  { cat: 'New Year Tradition', clue: 'Turkish family game on New Year’s Eve.', words: ['Families', 'in', 'Türkiye', 'play', 'Tombala', 'on', 'New', 'Year’s', 'Eve.'], dist: ['playing', 'at'] },
-  { cat: 'B2 Idiom', clue: 'Idiom meaning "fail to appreciate someone".', words: ['Never', 'take', 'your', 'true', 'friends', 'for', 'granted.'], dist: ['give', 'asking'] },
-  { cat: 'B1+ Vocab', clue: 'Adjective meaning "bounces back from hardship".', words: ['Resilient', 'students', 'stay', 'calm', 'under', 'heavy', 'exam', 'pressure.'], dist: ['Reluctant', 'above'] },
-  { cat: 'New Year Tradition', clue: 'Spanish midnight countdown custom.', words: ['People', 'in', 'Spain', 'eat', 'twelve', 'grapes', 'at', 'midnight.'], dist: ['ten', 'olives'] },
-  { cat: 'B2 Idiom', clue: 'Idiom meaning "agree and share the same plan".', words: ['Everyone', 'in', 'our', 'class', 'is', 'on', 'the', 'same', 'page.'], dist: ['book', 'at'] }
-];
-
-let fIdx = 0, fDone = 0, fRail = [], fBank = [], fChecked = false;
-
-function initForge() { fIdx = 0; fDone = 0; document.getElementById('forge-done').textContent = '0'; loadForge(); }
-
-function loadForge() {
-  const r = FORGE_DATA[fIdx];
-  fChecked = false; fRail = [];
-  fBank = [...r.words, ...r.dist].sort(() => Math.random() - 0.5);
-  document.getElementById('forge-round').textContent = fIdx + 1;
-  document.getElementById('forge-cat').textContent = r.cat;
-  document.getElementById('forge-clue').textContent = '💡 Clue: ' + r.clue;
-  document.getElementById('forge-explain').className = 'explain-box';
-  document.getElementById('forge-next-btn').style.display = 'none';
-  renderForge();
-}
-
-function renderForge() {
-  const target = FORGE_DATA[fIdx].words;
-  const rail = document.getElementById('forge-rail');
-  const bank = document.getElementById('forge-bank');
-  rail.innerHTML = fRail.length ? '' : '<span style="color:var(--muted); font-size:0.88rem;">Click golden tiles below to build the sentence...</span>';
-  fRail.forEach((w, i) => {
-    const t = document.createElement('div');
-    t.className = 'word-tile' + (fChecked ? (w === target[i] ? ' tile-correct' : ' tile-wrong') : '');
-    t.textContent = w;
-    t.onclick = () => { fChecked = false; fBank.push(fRail.splice(i, 1)[0]); playSound('click'); renderForge(); };
-    rail.appendChild(t);
-  });
-  bank.innerHTML = '';
-  fBank.forEach((w, i) => {
-    const t = document.createElement('div');
-    t.className = 'word-tile';
-    t.textContent = w;
-    t.onclick = () => { fChecked = false; fRail.push(fBank.splice(i, 1)[0]); playSound('click'); renderForge(); };
-    bank.appendChild(t);
-  });
-}
-
-function checkForge() {
-  const target = FORGE_DATA[fIdx].words;
-  fChecked = true; renderForge();
-  const exp = document.getElementById('forge-explain');
-  if (fRail.length === target.length && fRail.every((w, i) => w === target[i])) {
-    playSound('correct'); awardActiveTeam(100); triggerFireworks(3);
-    if (document.getElementById('forge-next-btn').style.display === 'none') {
-      fDone++; document.getElementById('forge-done').textContent = fDone;
-    }
-    exp.className = 'explain-box show';
-    exp.innerHTML = `<strong>✅ Perfect! +100 pts for ${teams[activeTeamIdx].name}!</strong> "${target.join(' ')}"`;
-    document.getElementById('forge-next-btn').style.display = 'inline-flex';
-  } else {
-    playSound('wrong');
-    exp.className = 'explain-box show wrong-exp';
-    exp.innerHTML = '<strong>❌ Almost there!</strong> Green tiles are in the right spot; fix the red tiles and leave the 2 distractor words in the bank.';
-  }
-}
-
-function hintForge() {
-  const target = FORGE_DATA[fIdx].words;
-  let p = 0; while (p < target.length && fRail[p] === target[p]) p++;
-  if (p >= target.length) return;
-  const need = target[p];
-  const bi = fBank.indexOf(need);
-  if (bi !== -1) { fBank.splice(bi, 1); fRail.splice(p, 0, need); }
-  else { const ri = fRail.indexOf(need, p); if (ri !== -1) { fRail.splice(ri, 1); fRail.splice(p, 0, need); } }
-  fChecked = false; playSound('click'); renderForge();
-}
-
-function clearForge() { fBank.push(...fRail); fRail = []; fChecked = false; renderForge(); }
-function shuffleForgeBank() { fBank.sort(() => Math.random() - 0.5); playSound('click'); renderForge(); }
-function nextForgeRound() {
-  if (fIdx < FORGE_DATA.length - 1) { fIdx++; advanceTeamTurn(); loadForge(); }
-  else { triggerFireworks(6); playSound('fanfare'); showToast('🎆 All 10 Resolutions Forged!'); showScreen('hub'); }
-}
-
-/* ================= BOOT ================= */
-window.addEventListener('resize', resizeFx);
-window.onload = function () {
-  resizeFx();
-  animateFx();
-  renderScoreboard();
-  initBingo();
-  initMonopoly();
-  initBillionaire();
-  initJeopardy();
-  drawWheel();
-  initMemory();
-  initForge();
-};
-</script>
+<script src="games.js"></script>
 </body>
 </html>
