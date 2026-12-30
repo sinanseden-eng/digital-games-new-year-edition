@@ -246,3 +246,17 @@ body:has(.modal-backdrop.open){overflow:hidden}
  .backdrop-card{padding:6px}
  .backdrop-card>div:last-child{flex-wrap:wrap}
 }
+
+/* Winter Metropolis: economy and portfolio controls */
+.mono-setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mono-setup-grid label{display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--frost-cyan);font-weight:700}
+.mono-setup-grid input{width:100%;min-width:0;padding:12px;border:1px solid var(--ice-border);border-radius:10px;background:#061020;color:white;font-size:20px;font-weight:800}
+.mono-setup-grid input:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.mono-risk{border:1px solid #fbbf2466;border-left:4px solid #fbbf24;background:#c56d1022;color:#ffedc5;padding:12px 14px;border-radius:10px;font-size:.94rem;line-height:1.5}
+.mono-portfolio-info{font-size:.78rem;color:var(--muted);line-height:1.4}
+.mono-property{display:flex;flex-direction:column;gap:4px;border-top:1px solid #bad8ff24;padding-top:9px;margin-top:9px;font-size:.83rem;line-height:1.25}
+.mono-property-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.mono-property-rent{color:var(--gold-light);font-size:.77rem;font-weight:700}
+.mono-upgrade-btn{width:100%;font-size:.76rem;padding:6px 8px;white-space:normal;line-height:1.25;justify-content:center}
+#mono-q-actions{flex-wrap:wrap}
+@media(max-width:520px){.mono-setup-grid{grid-template-columns:1fr}}

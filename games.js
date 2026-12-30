@@ -243,7 +243,7 @@ function changeTeams(delta){
   if(wheelPending || wheelDouble || memFlipped.length || currentBingoClue){
     return showToast('Finish the open turn in '+(wheelPending||wheelDouble?'Wheel Blitz':memFlipped.length?'Memory':'Tombala')+' first.');
   }
-  if((bingoCount || Object.keys(monoOwners).length || monoPlayers.some(p=>p.pos || p.cash!==1500)) &&
+  if((bingoCount || Object.keys(monoOwners).length || monoStarted) &&
      !confirm('Restart Tombala and Winter Metropolis to change teams?'))return;
   if(delta>0)addTeam();else removeTeam();
   manageTeams();
@@ -271,6 +271,7 @@ function showScreen(name) {
   if(name==='bingo' && currentBingoClue&&!bingoAllTeamsMode){activeTeamIdx=bingoTeam;renderScoreboard();}
   syncTeamViews();
   window.scrollTo(0,0);
+  if(name==='monopoly' && !monoConfigured)openMonopolySetup();
 }
 const SCENE_META={
   hub:{label:'Game hub',title:'Midnight in Istanbul'},
@@ -1116,20 +1117,66 @@ const MONO_SPACES = [
 
 const MONO_CHANCE = [
   { text: 'You won the New Year Tombala! Collect $150.', fn: (p) => { p.cash += 150; } },
-  { text: 'Advance to 2027 SNOW GATE and collect $200!', fn: (p) => { p.pos = 0; p.cash += 200; } },
+  { text: () => `Advance to 2027 SNOW GATE and collect $${monoGateIncome}!`, fn: (p) => { p.pos = 0; p.cash += monoGateIncome; } },
   { text: 'Host a Hot Cocoa Party! Pay $50 to each rival team.', fn: (p, idx) => { monoPlayers.forEach((op, oi) => { if (oi !== idx) { p.cash -= 50; op.cash += 50; } }); } },
   { text: 'B2 Vocabulary Scholarship! Collect $200.', fn: (p) => { p.cash += 200; } },
   { text: 'Buy winter fireworks for the class! Pay $100 to the Hot Cocoa Pot.', fn: (p) => { p.cash -= 100; monoPot += 100; } }
 ];
 
+const MONO_LEVELS = ['Property', 'Winter Lodge', 'Grand Chalet'];
 let monoPlayers = [], monoOwners = {}, monoPot = 200, monoRolling = false;
+let monoStartCash = 1500, monoGateIncome = 200, monoConfigured = false, monoStarted = false;
+
+function monoRent(sp, level=0) { return sp.rent * (1 + level*0.5); }
+function monoUpgradeCost(sp) { return Math.ceil(sp.price / 2); }
+function monoMoney(value) { return '$' + value.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2}); }
+
+function openMonopolySetup() {
+  if(monoRolling)return;
+  openModal(`
+    <div class="modal-top"><h3>Winter Metropolis · Game setup</h3><button class="btn btn-ice" onclick="closeModal()">Cancel</button></div>
+    <div class="mono-setup-grid">
+      <label for="mono-start-cash">Starting cash per team ($)<input id="mono-start-cash" type="number" min="0" max="1000000" step="1" value="${monoStartCash}" inputmode="numeric"></label>
+      <label for="mono-gate-income">Income each time you reach or pass Snow Gate ($)<input id="mono-gate-income" type="number" min="0" max="1000000" step="1" value="${monoGateIncome}" inputmode="numeric"></label>
+    </div>
+    <p>Each correct upgrade question lets you build the next level for half the original purchase price. Lodges charge 150% rent, Grand Chalets 200%.</p>
+    <p>Rent challenge: correct = half rent; wrong or time's up = double rent. Or pay normal rent without a question.</p>
+    ${monoStarted ? '<p class="mono-risk">Starting a new board resets this game’s cash, positions and properties.</p>' : ''}
+    <div class="buttons"><button class="btn btn-gold" onclick="applyMonopolySetup()">Start new board →</button></div>
+  `);
+}
+
+function applyMonopolySetup() {
+  const cashInput=$('mono-start-cash'), incomeInput=$('mono-gate-income');
+  for(const input of [cashInput,incomeInput]){
+    if(input.value.trim()==='' || !input.checkValidity()){
+      input.reportValidity(); input.focus();
+      showToast('Enter a whole dollar amount from 0 to 1,000,000.'); return;
+    }
+  }
+  monoStartCash=Number(cashInput.value);
+  monoGateIncome=Number(incomeInput.value);
+  monoConfigured=true;
+  closeModal();
+  initMonopoly();
+}
+
+function finishMonopolyTurn(p) {
+  p.upgradeUsed=false;
+  closeModal();
+  advanceTeamTurn();
+  renderMonopoly();
+}
+function endMonopolyTurn() { finishMonopolyTurn(monoPlayers[activeTeamIdx]); }
+
 
 function initMonopoly() {
   if(monoRolling)return;
   $('mono-roll-btn').disabled=false;
+  monoStarted=false;
   $('mono-log').textContent='Roll to explore the board. Answer correctly to buy or upgrade a property.';
   $('die-1').textContent=$('die-2').textContent='🎲';
-  monoPlayers = teams.map((t, i) => ({ idx: i, cash: 1500, pos: 0, frozen: false }));
+  monoPlayers = teams.map((t, i) => ({ idx: i, cash: monoStartCash, pos: 0, frozen: false, upgradeUsed: false }));
   monoOwners = {};
   monoPot = 200;
   monoRolling = false;
@@ -1143,6 +1190,7 @@ function renderMonopoly() {
   board.appendChild(center);
 
   document.getElementById('mono-pot').textContent = monoPot;
+  $('mono-economy').textContent = `Start ${monoMoney(monoStartCash)} · Gate +${monoMoney(monoGateIncome)}`;
   if (teams[activeTeamIdx]) {
     document.getElementById('mono-turn-banner').textContent = `${teams[activeTeamIdx].token} ${teams[activeTeamIdx].name}'s Turn`;
   }
@@ -1154,13 +1202,13 @@ function renderMonopoly() {
     cell.style.gridColumn = sp.pos[1];
     const own = monoOwners[sp.id];
     const ownerHtml = own && teams[own.ownerIdx]
-      ? `<span class="mono-owner-tag" style="background:${teams[own.ownerIdx].color};">${teams[own.ownerIdx].token}${own.hotel ? '⭐' : ''}</span>`
+      ? `<span class="mono-owner-tag" style="background:${teams[own.ownerIdx].color};">${teams[own.ownerIdx].token}${'★'.repeat(own.level)}</span>`
       : '';
     const tokensHere = monoPlayers.filter(p => p.pos === sp.id && teams[p.idx]).map(p => teams[p.idx].token).join('');
     cell.innerHTML = `
       ${sp.type === 'prop' ? `<div class="mono-color-bar" style="background:${sp.color};"></div>` : ''}
       <div class="mono-space-name">${sp.name}</div>
-      ${sp.price ? `<div class="mono-space-price">$${sp.price}</div>` : ''}
+      ${sp.type==='prop' ? `<div class="mono-space-price">${own ? 'Rent '+monoMoney(monoRent(sp,own.level)) : monoMoney(sp.price)}</div>` : sp.type==='go' ? `<div class="mono-space-price">+${monoMoney(monoGateIncome)}</div>` : ''}
       <div>${ownerHtml}</div>
       <div class="mono-tokens">${tokensHere}</div>
     `;
@@ -1173,31 +1221,38 @@ function renderMonopoly() {
     if (!teams[i]) return;
     const ownedList = Object.entries(monoOwners).filter(([_, v]) => v.ownerIdx === i).map(([id, v]) => {
       const sp = MONO_SPACES[Number(id)];
-      return `<span style="display:inline-block; width:10px; height:10px; border-radius:3px; background:${sp.color}; margin-right:3px;" title="${sp.name}${v.hotel ? ' (Ski Chalet)' : ''}"></span>`;
+      const rent=monoRent(sp,v.level), cost=monoUpgradeCost(sp);
+      const canUpgrade= i===activeTeamIdx && !monoRolling && !p.upgradeUsed && !p.frozen && v.level<MONO_LEVELS.length-1 && p.cash>=cost;
+      return `<div class="mono-property">
+        <div><span class="mono-property-dot" style="background:${sp.color}"></span><strong>${sp.name}</strong></div>
+        <div class="mono-property-rent">${MONO_LEVELS[v.level]} · Rent ${monoMoney(rent)}</div>
+        ${i===activeTeamIdx && v.level<MONO_LEVELS.length-1 ? `<button class="btn btn-ice mono-upgrade-btn" ${canUpgrade?'':'disabled'} onclick="offerMonopolyUpgrade(${sp.id},false)">Upgrade ${monoMoney(cost)} → Rent ${monoMoney(monoRent(sp,v.level+1))}</button>` : ''}
+      </div>`;
     }).join('');
     const card = document.createElement('div');
     card.className = 'mono-team-card' + (i === activeTeamIdx ? ' active' : '');
     card.innerHTML = `
       <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;">
         <span>${teams[i].token} ${escapeText(teams[i].name)}</span>
-        <span style="color:var(--emerald);">$${p.cash}</span>
+        <span style="color:${p.cash<0?'var(--berry)':'var(--emerald)'};">${monoMoney(p.cash)}</span>
       </div>
-      <div style="font-size:0.78rem; color:var(--muted);">
-        ${p.frozen ? '❄️ Blizzard Delay • ' : ''}Properties: ${ownedList || 'None yet'}
-      </div>
+      <div class="mono-portfolio-info">${p.frozen ? '❄️ Blizzard Delay · ' : ''}${i===activeTeamIdx && p.upgradeUsed ? 'Upgrade attempt used this turn' : 'Properties'}</div>
+      ${ownedList || '<div class="mono-portfolio-info">None yet</div>'}
     `;
     side.appendChild(card);
   });
 }
 
 function rollMonopolyDice() {
-  if (monoRolling) return;
+  if (monoRolling || modalOpen()) return;
+  if(!monoConfigured){openMonopolySetup();return;}
   const p = monoPlayers[activeTeamIdx];
   if (!p) return;
+  monoStarted=true;
   if (p.frozen) {
     p.frozen = false;
     document.getElementById('mono-log').textContent = `❄️ ${teams[activeTeamIdx].name} cleared the snowstorm delay!`;
-    advanceTeamTurn(); renderMonopoly(); return;
+    finishMonopolyTurn(p); return;
   }
 
   monoRolling = true;
@@ -1230,7 +1285,7 @@ function stepMonopolyToken(p, remaining) {
     return;
   }
   p.pos = (p.pos + 1) % 20;
-  if (p.pos === 0) { p.cash += 200; awardActiveTeam(50); showToast(`❄️ ${teams[p.idx].name} passed 2027 SNOW GATE! +$200`); }
+  if (p.pos === 0) { p.cash += monoGateIncome; awardActiveTeam(50); showToast(`❄️ ${teams[p.idx].name} passed 2027 SNOW GATE! +${monoMoney(monoGateIncome)}`); }
   playSound('tick');
   renderMonopoly();
   setTimeout(() => stepMonopolyToken(p, remaining - 1), 185);
@@ -1238,29 +1293,29 @@ function stepMonopolyToken(p, remaining) {
 
 function handleMonopolyLanding(p) {
   const sp = MONO_SPACES[p.pos], tName = teams[p.idx].name;
-  if (sp.type === 'go' || sp.type === 'jail') { document.getElementById('mono-log').textContent = `${tName} landed on ${sp.name}.`; advanceTeamTurn(); renderMonopoly(); return; }
+  if (sp.type === 'go' || sp.type === 'jail') { document.getElementById('mono-log').textContent = `${tName} landed on ${sp.name}.`; finishMonopolyTurn(p); return; }
   if (sp.type === 'parking') {
     p.cash += monoPot; triggerFireworks(3); playSound('fanfare');
     document.getElementById('mono-log').textContent = `☕ ${tName} collected $${monoPot} from Hot Cocoa Lounge!`;
-    monoPot = 100; advanceTeamTurn(); renderMonopoly(); return;
+    monoPot = 100; finishMonopolyTurn(p); return;
   }
   if (sp.type === 'tax') {
     p.cash -= sp.amount; monoPot += sp.amount; playSound('wrong');
     document.getElementById('mono-log').textContent = `💸 ${tName} paid $${sp.amount} New Year Tax.`;
-    advanceTeamTurn(); renderMonopoly(); return;
+    finishMonopolyTurn(p); return;
   }
   if (sp.type === 'gotojail') {
     p.pos = 5; p.frozen = true; playSound('wrong');
     document.getElementById('mono-log').textContent = `🌨️ Snowstorm! ${tName} is delayed for 1 turn.`;
-    advanceTeamTurn(); renderMonopoly(); return;
+    finishMonopolyTurn(p); return;
   }
   if (sp.type === 'chance') {
     const card = MONO_CHANCE[Math.floor(Math.random() * MONO_CHANCE.length)];
     card.fn(p, p.idx); playSound('correct');
     openModal(`
       <div class="modal-top"><h3 style="color:var(--gold-light);">🎁 Snow Gift Card</h3></div>
-      <div class="q-box" style="text-align:center;">${card.text}</div>
-      <button class="btn btn-gold" onclick="closeModal(); advanceTeamTurn(); renderMonopoly();">Continue →</button>
+      <div class="q-box" style="text-align:center;">${typeof card.text==='function'?card.text():card.text}</div>
+      <button class="btn btn-gold" onclick="endMonopolyTurn()">Continue →</button>
     `);
     return;
   }
@@ -1269,27 +1324,54 @@ function handleMonopolyLanding(p) {
   if (!own) {
     openMonopolyQuestionModal(sp, getFreshQuestion(), 'buy', p);
   } else if (own.ownerIdx === p.idx) {
-    if (!own.hotel) openMonopolyQuestionModal(sp, getFreshQuestion(x => x.tier >= 2), 'upgrade', p);
-    else { document.getElementById('mono-log').textContent = `${tName} visited their Grand Ski Chalet at ${sp.name}.`; advanceTeamTurn(); renderMonopoly(); }
+    if (own.level<MONO_LEVELS.length-1 && !p.upgradeUsed && p.cash>=monoUpgradeCost(sp)) offerMonopolyUpgrade(sp.id,true);
+    else { $('mono-log').textContent = `${tName} visited their ${MONO_LEVELS[own.level]} at ${sp.name}.`; finishMonopolyTurn(p); }
   } else {
-    const rent = own.hotel ? Math.round(sp.rent * 1.5) : sp.rent;
+    const rent = monoRent(sp,own.level);
     openModal(`
       <div class="modal-top"><h3 style="color:var(--berry);">🏨 Owned by ${escapeText(teams[own.ownerIdx].name)}!</h3></div>
-      <div class="q-box">${escapeText(tName)} landed on <strong>${sp.name}</strong>${own.hotel ? ' (⭐ Ski Chalet)' : ''}.<br>Rent due: <strong style="color:var(--gold-light);">$${rent}</strong></div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-        <button class="btn btn-berry" onclick="payMonopolyRent(${p.idx}, ${own.ownerIdx}, ${rent})">💸 Pay Full Rent ($${rent})</button>
-        <button class="btn btn-gold" onclick="startMonopolyRescue(${p.idx}, ${own.ownerIdx}, ${rent}, ${sp.id})">🧠 B2 Rescue (50% Off Rent!)</button>
+      <div class="q-box">${escapeText(tName)} landed on <strong>${sp.name}</strong>${own.level ? ' ('+MONO_LEVELS[own.level]+')' : ''}.<br>Rent due: <strong style="color:var(--gold-light);">${monoMoney(rent)}</strong></div>
+      <div class="mono-risk"><strong>Risk challenge</strong><br>Correct: pay ${monoMoney(rent/2)} (−50%) · Wrong or timeout: pay ${monoMoney(rent*2)} (2× rent).</div>
+      <div class="buttons">
+        <button class="btn btn-ice" onclick="payMonopolyRent(${p.idx}, ${own.ownerIdx}, ${rent})">Pay normal rent (${monoMoney(rent)})</button>
+        <button class="btn btn-gold" onclick="startMonopolyRescue(${p.idx}, ${own.ownerIdx}, ${rent}, ${sp.id})">Take the risk →</button>
       </div>
     `);
   }
 }
 
-function payMonopolyRent(fromIdx, toIdx, amount) {
+function settleMonopolyRent(fromIdx, toIdx, amount) {
   monoPlayers[fromIdx].cash -= amount;
   monoPlayers[toIdx].cash += amount;
-  playSound('wrong'); closeModal();
-  document.getElementById('mono-log').textContent = `${teams[fromIdx].name} paid $${amount} rent to ${teams[toIdx].name}.`;
-  advanceTeamTurn(); renderMonopoly();
+  $('mono-log').textContent = `${teams[fromIdx].name} paid ${monoMoney(amount)} rent to ${teams[toIdx].name}.`;
+  renderMonopoly();
+}
+function payMonopolyRent(fromIdx, toIdx, amount) {
+  settleMonopolyRent(fromIdx,toIdx,amount);
+  playSound('wrong');
+  finishMonopolyTurn(monoPlayers[fromIdx]);
+}
+function offerMonopolyUpgrade(spId, onLanding) {
+  const sp=MONO_SPACES[spId], own=monoOwners[spId], p=monoPlayers[activeTeamIdx];
+  if(monoRolling || !own || own.ownerIdx!==p.idx || own.level>=MONO_LEVELS.length-1 || p.upgradeUsed || p.frozen || p.cash<monoUpgradeCost(sp))return;
+  const cost=monoUpgradeCost(sp), next=own.level+1;
+  openModal(`
+    <div class="modal-top"><h3>Upgrade ${sp.name}</h3></div>
+    <div class="q-box">${MONO_LEVELS[own.level]} → <strong>${MONO_LEVELS[next]}</strong><br>Rent: ${monoMoney(monoRent(sp,own.level))} → <strong>${monoMoney(monoRent(sp,next))}</strong><br>Upgrade cost: ${monoMoney(cost)} · Cash: ${monoMoney(p.cash)}</div>
+    <p>Answer correctly to build and pay the upgrade cost. A wrong answer costs nothing, but uses your upgrade attempt for this turn.</p>
+    <div class="buttons"><button class="btn btn-ice" onclick="${onLanding?'endMonopolyTurn()':'closeModal()'}">Skip upgrade</button><button class="btn btn-gold" onclick="startMonopolyUpgrade(${sp.id},${onLanding})">Answer to upgrade →</button></div>
+  `);
+}
+function startMonopolyUpgrade(spId,onLanding) {
+  const sp=MONO_SPACES[spId], own=monoOwners[spId], p=monoPlayers[activeTeamIdx];
+  if(!own || own.ownerIdx!==p.idx || own.level>=MONO_LEVELS.length-1 || p.upgradeUsed || p.cash<monoUpgradeCost(sp))return;
+  monoStarted=true;
+  p.upgradeUsed=true;
+  openMonopolyQuestionModal(sp,getFreshQuestion(x=>x.tier>=2),'upgrade',p,{onLanding});
+}
+function continueMonopolyUpgrade(onLanding) {
+  if(onLanding)endMonopolyTurn();
+  else {closeModal();renderMonopoly();}
 }
 
 function startMonopolyRescue(fromIdx, toIdx, fullRent, spId) {
@@ -1297,13 +1379,14 @@ function startMonopolyRescue(fromIdx, toIdx, fullRent, spId) {
 }
 
 function openMonopolyQuestionModal(sp, q, mode, p, extra = {}) {
-  const title = mode === 'buy' ? `🎩 Buy ${sp.name} ($${sp.price})` : mode === 'upgrade' ? `⭐ Upgrade ${sp.name} to Ski Chalet (+50% Rent)` : `🧠 B2 Rescue Challenge (Cut $${extra.fullRent} Rent in Half!)`;
+  const title = mode === 'buy' ? `🎩 Buy ${sp.name} (${monoMoney(sp.price)})` : mode === 'upgrade' ? `Upgrade ${sp.name} · ${MONO_LEVELS[monoOwners[sp.id].level+1]}` : `Rent risk challenge · Half or double`;
   const letters = ['A', 'B', 'C', 'D'];
   openModal(`
     <div class="modal-top">
       <h3 style="color:var(--gold-light);">${title}</h3>
       <span class="timer-badge" id="mono-q-timer" style="display:none;">⏱️ 25s</span>
     </div>
+    ${mode==='rescue' ? `<div class="mono-risk">Correct: ${monoMoney(extra.fullRent/2)} · Wrong or timeout: ${monoMoney(extra.fullRent*2)}</div>` : ''}
     <div class="q-box">${q.q}</div>
     <div class="options-grid" id="mono-q-opts"></div>
     <div class="explain-box" id="mono-q-exp"></div>
@@ -1325,23 +1408,31 @@ function openMonopolyQuestionModal(sp, q, mode, p, extra = {}) {
       if (mode === 'buy') {
         expEl.innerHTML = `<strong>✅ Correct!</strong> ${q.exp}`;
         if(p.cash<sp.price)expEl.innerHTML+=' You don’t have enough cash to buy this property.';
-        actEl.innerHTML = `<button class="btn btn-ice"  onclick="closeModal(); advanceTeamTurn(); renderMonopoly();">Pass</button><button class="btn btn-gold" ${p.cash<sp.price?"disabled":""} onclick="confirmMonopolyBuy(${sp.id}, ${p.idx})">🏠 Buy for $${sp.price}</button>`;
+        actEl.innerHTML = `<button class="btn btn-ice"  onclick="endMonopolyTurn()">Pass</button><button class="btn btn-gold" ${p.cash<sp.price?"disabled":""} onclick="confirmMonopolyBuy(${sp.id}, ${p.idx})">🏠 Buy for $${sp.price}</button>`;
       } else if (mode === 'upgrade') {
-        monoOwners[sp.id].hotel = true; triggerFireworks(2);
-        expEl.innerHTML = `<strong>⭐ Ski Chalet Built!</strong> ${sp.name} now charges +50% rent! ${q.exp}`;
-        actEl.innerHTML = `<button class="btn btn-gold" onclick="closeModal(); advanceTeamTurn(); renderMonopoly();">Awesome! →</button>`;
+        const own=monoOwners[sp.id], cost=monoUpgradeCost(sp);
+        own.level++; p.cash-=cost; triggerFireworks(2);renderMonopoly();
+        $('mono-log').textContent = `${teams[p.idx].name} built a ${MONO_LEVELS[own.level]} at ${sp.name} for ${monoMoney(cost)}!`;
+        expEl.innerHTML = `<strong>Upgrade built!</strong> Paid ${monoMoney(cost)}. New rent: ${monoMoney(monoRent(sp,own.level))}. ${q.exp}`;
+        actEl.innerHTML = `<button class="btn btn-gold" onclick="continueMonopolyUpgrade(${extra.onLanding})">Continue →</button>`;
       } else {
-        const half = Math.round(extra.fullRent / 2);
-        expEl.innerHTML = `<strong>🛡️ Rescue Succeeded!</strong> Rent cut in half to $${half}! ${q.exp}`;
-        actEl.innerHTML = `<button class="btn btn-emerald" onclick="payMonopolyRent(${p.idx}, ${extra.toIdx}, ${half})">Pay $${half} →</button>`;
+        const half = extra.fullRent / 2;
+        settleMonopolyRent(p.idx,extra.toIdx,half);
+        expEl.innerHTML = `<strong>Correct! Half rent paid: ${monoMoney(half)}.</strong> ${q.exp}`;
+        actEl.innerHTML = `<button class="btn btn-emerald" onclick="endMonopolyTurn()">Continue →</button>`;
       }
     } else {
       playSound('wrong');
       expEl.className = 'explain-box show wrong-exp';
       expEl.innerHTML = `<strong>❌ Incorrect!</strong> ${q.exp}`;
-      actEl.innerHTML = mode === 'rescue'
-        ? `<button class="btn btn-berry" onclick="payMonopolyRent(${p.idx}, ${extra.toIdx}, ${extra.fullRent})">Pay Full Rent ($${extra.fullRent}) →</button>`
-        : `<button class="btn btn-ice" onclick="closeModal(); advanceTeamTurn(); renderMonopoly();">Continue →</button>`;
+      if(mode==='rescue'){
+        const penalty=extra.fullRent*2;
+        settleMonopolyRent(p.idx,extra.toIdx,penalty);
+        expEl.innerHTML = `<strong>Wrong or out of time! Double rent paid: ${monoMoney(penalty)}.</strong> ${q.exp}`;
+      }
+      actEl.innerHTML = mode==='upgrade'
+        ? `<button class="btn btn-ice" onclick="continueMonopolyUpgrade(${extra.onLanding})">Continue →</button>`
+        : '<button class="btn btn-ice" onclick="endMonopolyTurn()">Continue →</button>';
     }
   }
 
@@ -1359,24 +1450,24 @@ function confirmMonopolyBuy(spId, pIdx) {
   const sp = MONO_SPACES[spId];
   if(monoPlayers[pIdx].cash<sp.price)return showToast('Insufficient cash. Choose Pass to continue.');
   monoPlayers[pIdx].cash -= sp.price;
-  monoOwners[spId] = { ownerIdx: pIdx, hotel: false };
+  monoOwners[spId] = { ownerIdx: pIdx, level: 0 };
   triggerFireworks(2); playSound('fanfare'); closeModal();
   document.getElementById('mono-log').textContent = `🏠 ${teams[pIdx].name} bought ${sp.name} for $${sp.price}!`;
-  advanceTeamTurn(); renderMonopoly();
+  finishMonopolyTurn(monoPlayers[pIdx]);
 }
 
 function declareMonopolyTycoon() {
   if(monoRolling)return;
   const totals = monoPlayers.map((p, i) => {
     let propVal = 0;
-    Object.entries(monoOwners).forEach(([id, v]) => { if (v.ownerIdx === i) propVal += MONO_SPACES[Number(id)].price + (v.hotel ? 100 : 0); });
+    Object.entries(monoOwners).forEach(([id, v]) => { if (v.ownerIdx === i) propVal += MONO_SPACES[Number(id)].price + v.level*monoUpgradeCost(MONO_SPACES[Number(id)]); });
     return { name: teams[i].name, token: teams[i].token, cash: p.cash, propVal, total: p.cash + propVal };
   }).sort((a, b) => b.total - a.total);
   triggerFireworks(6); playSound('fanfare');
   openModal(`
     <div class="modal-top"><h3 style="color:var(--gold-light);">👑 Winter Metropolis Tycoon Results</h3></div>
-    <div class="q-box" style="text-align:center;">🏆 ${totals[0].total===totals[1].total?'Tie':'Winner'}: <strong style="color:var(--gold-light);">${totals.filter(t=>t.total===totals[0].total).map(t=>t.token+' '+escapeText(t.name)).join(' &amp; ')}</strong> ($${totals[0].total})</div>
-    ${totals.map((r, i) => `<div class="stat-pill" style="display:flex; justify-content:space-between;"><span>#${i+1} ${r.token} ${escapeText(r.name)}</span><span>Cash $${r.cash} + Props $${r.propVal} = <strong>$${r.total}</strong></span></div>`).join('')}
+    <div class="q-box" style="text-align:center;">🏆 ${totals[0].total===totals[1].total?'Tie':'Winner'}: <strong style="color:var(--gold-light);">${totals.filter(t=>t.total===totals[0].total).map(t=>t.token+' '+escapeText(t.name)).join(' &amp; ')}</strong> (${monoMoney(totals[0].total)})</div>
+    ${totals.map((r, i) => `<div class="stat-pill" style="display:flex; justify-content:space-between;"><span>#${i+1} ${r.token} ${escapeText(r.name)}</span><span>Cash ${monoMoney(r.cash)} + Props ${monoMoney(r.propVal)} = <strong>${monoMoney(r.total)}</strong></span></div>`).join('')}
     <button class="btn btn-gold" onclick="closeModal()">Close</button>
   `);
 }
