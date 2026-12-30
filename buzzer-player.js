@@ -1,6 +1,25 @@
-import {connect, configured, roomCode, validCode} from './buzzer-core.js';
+import {connect, configured, roomCode, validCode, createAnswerClock, ANSWER_SECONDS} from './buzzer-core.js';
 const $=id=>document.getElementById(id);
 let api, code='', slot=-1, state=null, connected=false, pressing=false, unwatch, unconnect, joining=false;
+const answerClock=createAnswerClock();
+let clockTicker=null;
+function updateAnswerClock(){
+  const button=$('buzz-button'), r=state?.round;
+  const ownLock=state?.players?.[slot]===api?.uid&&r?.phase==='locked'&&r.winner===slot;
+  answerClock.sync(ownLock?r:null);
+  if(!ownLock){
+    if(clockTicker!==null){clearInterval(clockTicker);clockTicker=null;}
+    button.textContent='BUZZ!';
+    button.setAttribute('aria-label','Buzz in');
+    button.classList.remove('urgent');
+    return;
+  }
+  const seconds=answerClock.seconds;
+  button.textContent=seconds+'s';
+  button.setAttribute('aria-label',seconds+' seconds remaining');
+  button.classList.toggle('urgent',seconds<=2);
+  if(clockTicker===null)clockTicker=setInterval(updateAnswerClock,100);
+}
 function message(text){$('player-status').textContent=text;}
 function render(){
   const r=state?.round, member=state?.players?.[slot]===api?.uid;
@@ -10,11 +29,12 @@ function render(){
   $('buzz-button').disabled=!enabled;
   $('buzz-button').classList.toggle('ready',enabled);
   $('buzz-button').classList.toggle('won',member&&r?.phase==='locked'&&r.winner===slot);
+  updateAnswerClock();
   if(!state){message('Room closed or unavailable. Ask your teacher for another link.');return;}
   if(!member){message('This seat was released. Rejoin or ask your teacher.');return;}
   if(!connected){message('Reconnecting…');return;}
   if(pressing){message('Buzz sent — waiting for the server…');return;}
-  if(r.phase==='locked')message(r.winner===slot?'🏆 You buzzed first! Give your answer.':'Other team buzzed first. Wait for the teacher.');
+  if(r.phase==='locked')message(r.winner===slot?'🏆 You buzzed first! Answer within '+ANSWER_SECONDS+' seconds.':'Other team buzzed first. Wait for the teacher.');
   else if(r.phase==='open')message(r.excluded===slot?'The other team has the next chance.':'Ready! Tap BUZZ when you know the answer.');
   else message('Joined! Waiting for the next clue.');
 }
@@ -47,7 +67,7 @@ $('buzz-button').addEventListener('click',async()=>{
   finally{pressing=false;render();}
 });
 $('leave-button').addEventListener('click',()=>{
-  unwatch?.();unconnect?.();state=null;connected=false;pressing=false;
+  unwatch?.();unconnect?.();state=null;connected=false;pressing=false;updateAnswerClock();
   $('join-panel').hidden=false;$('play-panel').hidden=true;message('Enter your room code to join.');
 });
 const p=new URLSearchParams(location.search);

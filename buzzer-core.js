@@ -10,6 +10,20 @@ const randomCode = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), 
 export const newRound = (phase = 'idle', clue = '', excluded = -1) => ({
   id: crypto.randomUUID(), phase, clue, excluded, winner: -1
 });
+// The teacher's observed Firebase lock is the authoritative answer deadline.
+export const ANSWER_SECONDS = 6;
+export function createAnswerClock(now = () => performance.now()) {
+  let id = null, deadline = 0;
+  return {
+    sync(round) {
+      const next = round?.phase === 'locked' ? round.id : null;
+      if (next !== id) { id = next; deadline = id ? now() + ANSWER_SECONDS * 1000 : 0; }
+    },
+    get id() { return id; },
+    get milliseconds() { return id ? Math.max(0, deadline - now()) : 0; },
+    get seconds() { return Math.ceil(this.milliseconds / 1000); }
+  };
+}
 export function buzzUpdate(round, id, slot) {
   if (!round || round.id !== id || round.phase !== 'open' || round.winner !== -1 || round.excluded === slot) return;
   return {...round, phase: 'locked', winner: slot};

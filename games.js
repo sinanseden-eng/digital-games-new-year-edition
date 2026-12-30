@@ -962,6 +962,7 @@ window.BingoGame={
   get teamNames(){return teams.map(t=>t.name)},
   get clue(){return currentBingoClue?.clue||null},
   enableBuzz(){if(!bingoAllTeamsMode)toggleBingoMode()},
+  reveal:revealBingoClue,
   notify:showToast
 };
 

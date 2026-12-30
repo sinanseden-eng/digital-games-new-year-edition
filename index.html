@@ -222,6 +222,10 @@
           <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Match the general B2 vocabulary or culture clue to the right tile on your 4×4 Tombala card!</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div id="live-answer-clock" class="live-answer-clock" role="timer" hidden>
+            <span id="live-answer-team">Team</span>
+            <strong id="live-answer-seconds">6s</strong>
+          </div>
           <button class="btn btn-gold" id="draw" onclick="drawBingoClue()">🎱 Draw Next Clue</button>
           <button class="btn btn-ice" id="bingo-skip-btn" onclick="revealBingoClue()" disabled>👁️ Show Answer</button>
         </div>
@@ -229,7 +233,7 @@
 
       <section id="live-panel" class="live-panel" hidden aria-label="Live iPad buzzer">
         <h3>Live iPad Buzzer</h3>
-        <p>Use two iPads, one per team. The first press received by Firebase wins the right to answer. The teacher checks the answer and stamps the correct tile.</p>
+        <p>Use two iPads, one per team. The first press received by Firebase wins the right to answer. The winning team has <strong>6 seconds</strong> to answer. The teacher stamps the correct tile; when time runs out, the other team gets a chance.</p>
         <div class="live-controls">
           <button type="button" class="btn btn-gold" id="live-create">Create live room</button>
           <button type="button" class="btn btn-ice" id="live-pass" hidden disabled>Wrong answer — other team</button>

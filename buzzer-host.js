@@ -1,6 +1,33 @@
-import {connect, configured, newRound} from './buzzer-core.js';
+import {connect, configured, newRound, createAnswerClock, ANSWER_SECONDS} from './buzzer-core.js';
 const $ = id => document.getElementById(id);
 let api, code='', room=null, connected=false, pending=false, active=false, stopRoom, stopConnection, qrPromise;
+const answerClock = createAnswerClock();
+let clockTicker = null, expiredRoundId = null;
+function stopTicker() {
+  if(clockTicker !== null){clearInterval(clockTicker);clockTicker=null;}
+}
+function updateAnswerClock(){
+  const r=active?room?.round:null, clue=window.BingoGame.clue;
+  answerClock.sync(r);
+  const badge=$('live-answer-clock'), visible=!!(answerClock.id&&clue);
+  badge.hidden=!visible;
+  if(!visible){stopTicker();return;}
+  const seconds=answerClock.seconds;
+  $('live-answer-team').textContent=room.names?.[r.winner]||('Team '+(r.winner+1));
+  $('live-answer-seconds').textContent=seconds+'s';
+  badge.classList.toggle('urgent',seconds<=2);
+  badge.style.setProperty('--answer-progress', (answerClock.milliseconds/(ANSWER_SECONDS*1000)*100)+'%');
+  if(clockTicker===null)clockTicker=setInterval(updateAnswerClock,80);
+  if(answerClock.milliseconds>0||!connected||pending||expiredRoundId===r.id)return;
+  expiredRoundId=r.id;
+  if(r.excluded===-1){
+    toast('⏱ Time’s up! The other team may buzz.');
+    publish(newRound('open',clue,r.winner));
+  }else{
+    toast('⏱ Time’s up! The answer is revealed.');
+    window.BingoGame.reveal();
+  }
+}
 const status = text => { $('live-status').textContent=text; };
 function toast(text){window.BingoGame.notify(text);}
 function report(error){
@@ -46,11 +73,12 @@ async function makeInvites(){
 }
 function paint(){
   $('live-create').hidden=active;
-  $('live-invites').hidden=!active;
+  $('live-invites').hidden=!active||!!window.BingoGame.clue;
   $('live-pass').hidden=!active;
   $('live-stop').hidden=!active;
   $('live-create').disabled=pending;
   $('live-stop').disabled=pending;
+  updateAnswerClock();
   if(!active)return;
   $('live-code').textContent=code;
   const r=room?.round;
@@ -64,13 +92,13 @@ function paint(){
   if(!connected){status('Connection interrupted. Wait for Firebase or end live mode.');return;}
   if(pending){status('Synchronising room…');return;}
   if(!room){status('Room unavailable. End live mode and create another.');return;}
-  if(r?.phase==='locked')status('🏆 '+(room.names?.[r.winner]||'Team '+(r.winner+1))+' buzzed first! They have the right to answer.');
+  if(r?.phase==='locked')status('🏆 '+(room.names?.[r.winner]||'Team '+(r.winner+1))+' buzzed first! Answer within '+ANSWER_SECONDS+' seconds.');
   else if(r?.phase==='open')status(r.excluded===-1?'Both iPads are live — first press wins.':'Only the other team can buzz now.');
   else status(room.players?.[0]&&room.players?.[1]?'Both iPads joined. Draw the next clue to arm the buzzers.':'Scan or open the separate team links on the two iPads.');
 }
 function clear(){
   stopRoom?.();stopRoom=null;stopConnection?.();stopConnection=null;
-  active=false;code='';room=null;connected=false;pending=false;
+  active=false;code='';room=null;connected=false;pending=false;expiredRoundId=null;stopTicker();answerClock.sync(null);
   for(let slot=0;slot<2;slot++){$('live-qr-'+slot).hidden=true;$('live-qr-'+slot).removeAttribute('src');}
   paint();status('Live mode ended. Regular Tombala is ready.');
 }
@@ -142,6 +170,8 @@ window.LiveBuzzer={
     const r=room?.round;
     if(!connected||pending||r?.phase!=='locked'){toast('Wait for an iPad to buzz first.');return false;}
     if(r.winner!==slot){toast('Only the team that buzzed first may answer.');return false;}
+    answerClock.sync(r);
+    if(answerClock.milliseconds<=0){updateAnswerClock();toast('Time is up — this answer is no longer eligible.');return false;}
     return true;
   },
   onResolved(){if(active)publish(newRound());},

@@ -37,3 +37,14 @@
 .buzzer-status{text-align:center;min-height:2.8em;font-weight:750;color:#fce7a6;font-size:clamp(17px,3vw,24px);line-height:1.4;margin:0}
 @media(max-width:480px){.live-invites{grid-template-columns:1fr}.buzzer-tablet{padding:18px 16px}.buzzer-clue{padding:12px}}
 @media(prefers-reduced-motion:reduce){.giant-buzzer{transition:none}}
+
+/* Six-second answer countdown, independent of the generic quiz timer. */
+.live-answer-clock[hidden]{display:none!important}
+.live-answer-clock{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:8px 14px 12px;min-height:48px;border:1px solid #67d8ad;border-radius:13px;background:#0c3d33;color:#d1fae5;font-weight:800;box-shadow:0 0 20px #10b98130;isolation:isolate}
+.live-answer-clock::after{content:"";position:absolute;bottom:0;left:0;height:5px;width:var(--answer-progress,100%);background:#67e8ba;transition:width .08s linear;z-index:-1}
+.live-answer-clock strong{font-size:2rem;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.live-answer-clock span{max-width:145px;font-size:.85rem;overflow-wrap:anywhere}
+.live-answer-clock.urgent{background:#771e32;border-color:#ff8394;color:#ffe4e6;box-shadow:0 0 20px #fb718555}
+.live-answer-clock.urgent::after{background:#fda4af}
+.giant-buzzer.won.urgent{background:radial-gradient(circle at 43% 32%,#fb8597,#c82949 65%);border-color:#ffc4ce}
+@media(prefers-reduced-motion:reduce){.live-answer-clock::after{transition:none}}
