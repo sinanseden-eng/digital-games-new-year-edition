@@ -1,0 +1,39 @@
+/* Standalone live buzzer + host panel. Existing games are unchanged. */
+.live-panel[hidden],.live-panel [hidden],.buzzer-page [hidden]{display:none!important}
+.live-panel{margin:14px 0 18px;padding:16px;border:1px solid rgba(186,230,253,.25);border-radius:16px;background:rgba(9,23,47,.9);color:#f4f9ff}
+.live-panel h3{font-size:1.1rem;margin:0 0 6px;color:#fef3c7}
+.live-panel p{margin:0 0 12px;font-size:.89rem;line-height:1.4;color:#cee5f7}
+.live-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.live-code{font-weight:800;color:#fde68a;font-size:1.15rem;letter-spacing:.1em}
+.live-invites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.live-invite{min-width:0;display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid #365474;border-radius:13px;background:#142c47}
+.live-invite strong{font-size:1rem;color:#e0f2fe}
+.live-invite small{color:#b9d9ed}
+.live-invite a{color:#9fdefd;text-decoration:underline;font-size:.88rem}
+.live-invite img{width:126px;height:126px;object-fit:contain;border:5px solid #fff;border-radius:8px;background:#fff}
+.live-invite .btn{width:fit-content;padding:7px 10px;font-size:.78rem}
+.live-panel .live-status{font-weight:700;margin:12px 0 0;color:#fde68a}
+.live-room-caption{font-size:.89rem;margin:12px 0;color:#dbeafe}
+.buzzer-page{margin:0;min-height:100dvh;background:linear-gradient(135deg,rgba(6,16,36,.92),rgba(13,37,66,.84)),url('assets/hub.webp') center/cover fixed;color:#f5faff;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+.buzzer-tablet{box-sizing:border-box;max-width:780px;min-height:100dvh;margin:auto;padding:max(20px,env(safe-area-inset-top)) 24px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:20px}
+.buzzer-tablet header{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:1rem;letter-spacing:.04em}
+.buzzer-tablet header a{color:#b9dfff;font-size:.9rem}
+.buzzer-brand{font-weight:750;color:#f8de94}
+.buzzer-join,.buzzer-play{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:20px;text-align:center}
+.buzzer-tablet h1{font-size:clamp(26px,5vw,42px);margin:0}
+.buzzer-join form{display:grid;text-align:left;width:min(100%,420px);gap:11px}
+.buzzer-join label{font-weight:680;color:#b9dff6}
+.buzzer-join input,.buzzer-join select{font:inherit;color:#fff;border:1px solid #5684a4;border-radius:12px;background:#122a45;padding:12px 15px;font-size:18px;min-height:48px;width:100%;box-sizing:border-box}
+.buzzer-primary,.buzzer-secondary{font:inherit;border-radius:12px;min-height:48px;padding:12px 20px;cursor:pointer;color:#fff;border:1px solid #7dd3fc;background:#075985;font-weight:750;touch-action:manipulation}
+.buzzer-secondary{background:transparent;border-color:#55748d;color:#cbe6fb;font-size:.9rem}
+.buzzer-primary:disabled{opacity:.55}
+.buzzer-team-head span{color:#b2d3ed;font-size:.95rem}
+.buzzer-clue{border:1px solid #45698e;background:rgba(14,38,65,.85);border-radius:18px;padding:18px 22px;max-width:620px;font-size:clamp(18px,3.4vw,27px);line-height:1.4}
+.giant-buzzer{width:min(66vw,300px);aspect-ratio:1;border-radius:50%;border:8px solid #91b4d9;font-weight:900;font-size:clamp(30px,9vw,64px);color:#d4e7f7;background:#25415b;box-shadow:inset 0 0 28px #101c31,0 9px 0 #14263c;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;transition:transform .12s,background .18s}
+.giant-buzzer.ready{cursor:pointer;background:radial-gradient(circle at 43% 32%,#5bb4ff,#1464cc 55%,#103c90);border-color:#b1e3ff;color:white;box-shadow:inset 0 0 20px #80d0ff55,0 9px 0 #102957,0 0 42px #59b5fb66}
+.buzzer-page[data-team="1"] .giant-buzzer.ready{background:radial-gradient(circle at 43% 32%,#ff8c92,#d32f4b 55%,#8d173b);border-color:#ffbec7;box-shadow:inset 0 0 20px #ffb4b455,0 9px 0 #591a2c,0 0 42px #d83d6966}
+.giant-buzzer.ready:active{transform:translateY(6px)}
+.giant-buzzer.won{background:radial-gradient(circle at 43% 32%,#65e5b2,#16835b 65%);border-color:#aff8d0;color:white}
+.buzzer-status{text-align:center;min-height:2.8em;font-weight:750;color:#fce7a6;font-size:clamp(17px,3vw,24px);line-height:1.4;margin:0}
+@media(max-width:480px){.live-invites{grid-template-columns:1fr}.buzzer-tablet{padding:18px 16px}.buzzer-clue{padding:12px}}
+@media(prefers-reduced-motion:reduce){.giant-buzzer{transition:none}}

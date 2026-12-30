@@ -8,6 +8,7 @@
 <link rel="preload" href="assets/hub.webp" as="image">
 <link rel="stylesheet" href="games.css">
 <link rel="stylesheet" href="winter.css">
+<link rel="stylesheet" href="buzzer.css">
 </head>
 <body data-view="hub">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.34 17L20.66 7M3.5 10.5l4-1.1-1-4M17.5 18.6l-1-4 4-1.1M3.5 13.5l4 1.1-1 4M17.5 5.4l-1 4 4 1.1"/></symbol>
@@ -208,6 +209,7 @@
         <h2>New Year Tombala · Bingo</h2>
         <div class="game-header-actions">
           <button class="btn btn-ice" id="bingo-mode-btn" onclick="toggleBingoMode()">⚡ Mode: Turn-Based</button>
+          <button class="btn btn-ice" id="live-toggle" type="button" aria-expanded="false" aria-controls="live-panel">📱 Live iPad Buzzer</button>
           <button class="btn btn-ice" onclick="initBingo()">🔀 New Cards</button>
 
         </div>
@@ -225,6 +227,35 @@
         </div>
       </div>
 
+      <section id="live-panel" class="live-panel" hidden aria-label="Live iPad buzzer">
+        <h3>Live iPad Buzzer</h3>
+        <p>Use two iPads, one per team. The first press received by Firebase wins the right to answer. The teacher checks the answer and stamps the correct tile.</p>
+        <div class="live-controls">
+          <button type="button" class="btn btn-gold" id="live-create">Create live room</button>
+          <button type="button" class="btn btn-ice" id="live-pass" hidden disabled>Wrong answer — other team</button>
+          <button type="button" class="btn btn-ice" id="live-stop" hidden>End live room</button>
+        </div>
+        <div id="live-invites" hidden>
+          <div class="live-room-caption">Room code: <span id="live-code" class="live-code"></span> · If scanning is unavailable, open <a href="buzzer.html" target="_blank" rel="noopener" style="color:#9fdefd">buzzer.html</a> on each iPad and enter the code and assigned team.</div>
+          <div class="live-invites">
+            <div class="live-invite">
+              <strong id="live-team-0">Team A</strong><small id="live-joined-0">Waiting for iPad</small>
+              <img id="live-qr-0" alt="Scan to join Team A" hidden>
+              <a id="live-link-0" target="_blank" rel="noopener">Open Team A buzzer</a>
+              <button class="btn btn-ice" id="live-copy-0" type="button">Copy Team A link</button>
+              <button class="btn btn-ice" id="live-release-0" type="button" hidden>Release this device</button>
+            </div>
+            <div class="live-invite">
+              <strong id="live-team-1">Team B</strong><small id="live-joined-1">Waiting for iPad</small>
+              <img id="live-qr-1" alt="Scan to join Team B" hidden>
+              <a id="live-link-1" target="_blank" rel="noopener">Open Team B buzzer</a>
+              <button class="btn btn-ice" id="live-copy-1" type="button">Copy Team B link</button>
+              <button class="btn btn-ice" id="live-release-1" type="button" hidden>Release this device</button>
+            </div>
+          </div>
+        </div>
+        <p class="live-status" id="live-status" role="status" aria-live="polite">Create a private room for the two iPads.</p>
+      </section>
       <div class="bingo-boards-grid" id="bingo-boards"></div>
     </section>
 
@@ -358,5 +389,6 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="games.js"></script>
+<script type="module" src="buzzer-host.js"></script>
 </body>
 </html>

@@ -236,8 +236,10 @@ function manageTeams(){
 function renameTeam(i,name){
   teams[i].name=name.trim()||'Team '+(i+1);
   renderScoreboard();syncTeamViews();
+  window.LiveBuzzer?.onNames(teams.map(t=>t.name));
 }
 function changeTeams(delta){
+  if(window.LiveBuzzer?.active)return showToast('End the live room before changing the number of teams.');
   if(wheelPending || wheelDouble || memFlipped.length || currentBingoClue){
     return showToast('Finish the open turn in '+(wheelPending||wheelDouble?'Wheel Blitz':memFlipped.length?'Memory':'Tombala')+' first.');
   }
@@ -956,8 +958,15 @@ const BINGO_POOL = [
 ];
 
 let bingoCount=0,bingoTeam=0,bingoBoards = [], currentBingoClue = null, bingoAllTeamsMode = false;
+window.BingoGame={
+  get teamNames(){return teams.map(t=>t.name)},
+  get clue(){return currentBingoClue?.clue||null},
+  enableBuzz(){if(!bingoAllTeamsMode)toggleBingoMode()},
+  notify:showToast
+};
 
 function toggleBingoMode() {
+  if(window.LiveBuzzer?.active)return showToast('End the live room before changing mode.');
   if(currentBingoClue)return showToast('Match or reveal this clue before switching modes.');
   bingoAllTeamsMode = !bingoAllTeamsMode;
   renderBingoBoards();
@@ -966,6 +975,7 @@ function toggleBingoMode() {
 }
 
 function initBingo() {
+  if(window.LiveBuzzer?.active&&!window.LiveBuzzer.canResolve())return;
   bingoBoards = teams.map(() => ({
     cells: shuffle(BINGO_POOL).slice(0, 16).map(item => ({ term: item.term, stamped: false })),
     cinko1: false, cinko2: false, tombala: false
@@ -977,10 +987,12 @@ function initBingo() {
   document.getElementById('bingo-clue-text').textContent = 'Click "Draw Next Clue" to roll a frosty Tombala ball.';
   document.getElementById('bingo-skip-btn').disabled = true;
   renderBingoBoards();
+  window.LiveBuzzer?.onResolved();
 }
 
 function drawBingoClue() {
   if(currentBingoClue)return;
+  if(window.LiveBuzzer?.active&&!window.LiveBuzzer.canDraw())return;
   const playable=new Set(bingoBoards.flatMap((board,i)=>
     (bingoAllTeamsMode||i===activeTeamIdx)?board.cells.filter(c=>!c.stamped).map(c=>c.term):[]));
   const pool=BINGO_POOL.filter(q=>playable.has(q.term));
@@ -994,15 +1006,18 @@ function drawBingoClue() {
   document.getElementById('bingo-clue-tag').textContent = `Ball #${bingoCount} • ${bingoAllTeamsMode ? 'First Team to Match!' : teams[activeTeamIdx].name + "'s Turn"}`;
   document.getElementById('bingo-clue-text').textContent = currentBingoClue.clue;
   document.getElementById('bingo-skip-btn').disabled = false;
+  window.LiveBuzzer?.onClue(currentBingoClue.clue);
 }
 
 function revealBingoClue() {
   if (!currentBingoClue) return;
+  if(window.LiveBuzzer?.active&&!window.LiveBuzzer.canResolve())return;
   $('bingo-clue-tag').textContent='Answer · '+currentBingoClue.term;
   $('draw').disabled=false;
   if (!bingoAllTeamsMode) advanceTeamTurn();
   currentBingoClue = null;
   document.getElementById('bingo-skip-btn').disabled = true;
+  window.LiveBuzzer?.onResolved();
 }
 
 function renderBingoBoards() {
@@ -1034,6 +1049,7 @@ function renderBingoBoards() {
 
 function clickBingoCell(tIdx, cIdx) {
   if (!currentBingoClue) { showToast('Click "Draw Next Clue" first!'); return; }
+  if(window.LiveBuzzer?.active&&!window.LiveBuzzer.allowTile(tIdx))return;
   if (!bingoAllTeamsMode && tIdx !== activeTeamIdx) { showToast(`It is ${teams[activeTeamIdx].name}'s turn!`); return; }
   const cell = bingoBoards[tIdx].cells[cIdx];
   if (cell.stamped) return;
@@ -1045,6 +1061,7 @@ function clickBingoCell(tIdx, cIdx) {
     checkBingoLines(tIdx);
     $('draw').disabled=bingoBoards[tIdx].tombala;
     currentBingoClue = null;
+    window.LiveBuzzer?.onResolved();
     document.getElementById('bingo-skip-btn').disabled = true;
     document.getElementById('bingo-clue-tag').textContent = `✅ Matched by ${teams[tIdx].name}! (+100 pts)`;
     if(bingoBoards[tIdx].tombala)$('bingo-clue-tag').textContent='Tombala! '+teams[tIdx].name+' won. Deal new cards to play again.';

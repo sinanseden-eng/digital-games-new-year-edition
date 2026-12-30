@@ -1,0 +1,150 @@
+import {connect, configured, newRound} from './buzzer-core.js';
+const $ = id => document.getElementById(id);
+let api, code='', room=null, connected=false, pending=false, active=false, stopRoom, stopConnection, qrPromise;
+const status = text => { $('live-status').textContent=text; };
+function toast(text){window.BingoGame.notify(text);}
+function report(error){
+  console.warn('Live buzzer:',error);
+  status('Live buzzer: ' + (error?.message || 'Connection failed. Try again.'));
+}
+function shareLink(slot) {
+  const url=new URL('buzzer.html',document.baseURI);
+  url.searchParams.set('room',code);
+  url.searchParams.set('team',String(slot));
+  return url.href;
+}
+function qrLibrary(){
+  if(window.qrcode) return Promise.resolve(window.qrcode);
+  if(!qrPromise) qrPromise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+    script.onload=()=>window.qrcode?resolve(window.qrcode):reject(new Error('QR library unavailable'));
+    script.onerror=reject;
+    document.head.append(script);
+  }).catch(e=>{qrPromise=null;throw e});
+  return qrPromise;
+}
+async function makeInvites(){
+  for(let slot=0;slot<2;slot++){
+    const link=shareLink(slot), anchor=$('live-link-'+slot);
+    anchor.href=link;
+    anchor.textContent='Open Team '+(slot===0?'A':'B')+' buzzer';
+    $('live-copy-'+slot).onclick=async()=>{
+      try{await navigator.clipboard.writeText(link);toast('Team link copied.');}
+      catch{window.prompt('Copy the team link:',link);}
+    };
+  }
+  const thisRoom=code;
+  try{
+    const qrcode=await qrLibrary();
+    if(!active||code!==thisRoom)return;
+    for(let slot=0;slot<2;slot++){
+      const q=qrcode(0,'M');q.addData(shareLink(slot));q.make();
+      const img=$('live-qr-'+slot);img.src=q.createDataURL(4,8);img.hidden=false;
+    }
+  }catch{/* Links and manual room-code entry still work. */}
+}
+function paint(){
+  $('live-create').hidden=active;
+  $('live-invites').hidden=!active;
+  $('live-pass').hidden=!active;
+  $('live-stop').hidden=!active;
+  $('live-create').disabled=pending;
+  $('live-stop').disabled=pending;
+  if(!active)return;
+  $('live-code').textContent=code;
+  const r=room?.round;
+  for(let slot=0;slot<2;slot++){
+    $('live-team-'+slot).textContent=room?.names?.[slot] || (slot===0?'Team A':'Team B');
+    $('live-joined-'+slot).textContent=room?.players?.[slot]?'Joined':'Waiting for iPad';
+    $('live-release-'+slot).hidden=!room?.players?.[slot];
+    $('live-release-'+slot).disabled=pending||!connected||!!window.BingoGame.clue;
+  }
+  $('live-pass').disabled=pending||!connected||r?.phase!=='locked'||r.excluded!==-1||!window.BingoGame.clue;
+  if(!connected){status('Connection interrupted. Wait for Firebase or end live mode.');return;}
+  if(pending){status('Synchronising room…');return;}
+  if(!room){status('Room unavailable. End live mode and create another.');return;}
+  if(r?.phase==='locked')status('🏆 '+(room.names?.[r.winner]||'Team '+(r.winner+1))+' buzzed first! They have the right to answer.');
+  else if(r?.phase==='open')status(r.excluded===-1?'Both iPads are live — first press wins.':'Only the other team can buzz now.');
+  else status(room.players?.[0]&&room.players?.[1]?'Both iPads joined. Draw the next clue to arm the buzzers.':'Scan or open the separate team links on the two iPads.');
+}
+function clear(){
+  stopRoom?.();stopRoom=null;stopConnection?.();stopConnection=null;
+  active=false;code='';room=null;connected=false;pending=false;
+  for(let slot=0;slot<2;slot++){$('live-qr-'+slot).hidden=true;$('live-qr-'+slot).removeAttribute('src');}
+  paint();status('Live mode ended. Regular Tombala is ready.');
+}
+async function create(){
+  if(pending||active)return;
+  if(window.BingoGame.clue)return toast('Finish the current clue first.');
+  if(window.BingoGame.teamNames.length!==2)return toast('Set exactly two teams before starting a live room.');
+  if(!configured()){status('Firebase setup required. Follow FIREBASE_SETUP.md in the repository.');return;}
+  pending=true;paint();status('Connecting to Firebase…');
+  try{
+    api=await connect();
+    const created=await api.createRoom(window.BingoGame.teamNames);
+    if(window.BingoGame.clue||window.BingoGame.teamNames.length!==2){
+      api.close(created.code).catch(()=>{});
+      throw Error('The game changed while connecting. Finish the clue, set two teams, and try again.');
+    }
+    code=created.code;room=created.state;
+    window.BingoGame.enableBuzz();
+    active=true;
+    stopConnection=api.watchConnection(value=>{connected=value;paint();});
+    stopRoom=api.watchRoom(code,value=>{room=value;paint();},error=>{room=null;report(error);});
+    makeInvites();
+  }catch(e){report(e);}
+  finally{pending=false;if(active||!configured())paint();else $('live-create').disabled=false;}
+}
+async function publish(round){
+  if(!active)return;
+  pending=true;paint();
+  try{await api.setRound(code,round);}
+  catch(e){report(e);toast('Live room update failed. End live mode to continue locally.');}
+  finally{pending=false;paint();}
+}
+async function end(){
+  if(!active||pending)return;
+  if(!confirm('End the live room? Both iPad buzzers will stop. You can continue Tombala normally.'))return;
+  pending=true;paint();
+  const oldCode=code;
+  // If the connection is unavailable, local play must not be held hostage.
+  try{await Promise.race([api.close(oldCode),new Promise(resolve=>setTimeout(resolve,1500))]);}catch{}
+  clear();
+}
+$('live-toggle').addEventListener('click',()=>{
+  const panel=$('live-panel');if(active&& !panel.hidden)return;panel.hidden=!panel.hidden;
+  $('live-toggle').setAttribute('aria-expanded',String(!panel.hidden));
+  if(!panel.hidden&&!active)status(configured()?'Create a private room for the two iPads.':'Firebase setup required. Regular Tombala still works.');
+});
+$('live-create').addEventListener('click',create);
+$('live-stop').addEventListener('click',end);
+$('live-pass').addEventListener('click',()=>{
+  const r=room?.round;
+  if(!pending&&connected&&r?.phase==='locked'&&r.excluded===-1&&window.BingoGame.clue)publish(newRound('open',window.BingoGame.clue,r.winner));
+});
+for(let slot=0;slot<2;slot++)$('live-release-'+slot).addEventListener('click',async()=>{
+  if(!active||pending||!connected||window.BingoGame.clue)return;
+  pending=true;paint();try{await api.release(code,slot);}catch(e){report(e);}finally{pending=false;paint();}
+});
+window.LiveBuzzer={
+  get active(){return active;},
+  canDraw(){
+    if(!active)return true;
+    if(!connected||pending||!room||room.round?.phase!=='idle'){toast('Wait for the live room to synchronise, or end live mode.');return false;}
+    if(!room.players?.[0]||!room.players?.[1]){toast('Both iPads must join before drawing.');return false;}
+    return true;
+  },
+  canResolve(){if(!active)return true;if(pending||!connected){toast('Wait for the room to synchronise or end live mode.');return false;}return true;},
+  onClue(clue){if(active)publish(newRound('open',clue));},
+  allowTile(slot){
+    if(!active)return true;
+    const r=room?.round;
+    if(!connected||pending||r?.phase!=='locked'){toast('Wait for an iPad to buzz first.');return false;}
+    if(r.winner!==slot){toast('Only the team that buzzed first may answer.');return false;}
+    return true;
+  },
+  onResolved(){if(active)publish(newRound());},
+  onNames(names){if(active&&connected&&names.length===2)api.setNames(code,names).catch(report);}
+};
+paint();
