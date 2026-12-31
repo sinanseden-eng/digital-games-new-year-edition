@@ -962,6 +962,8 @@ let bingoCount=0,bingoTeam=0,bingoBoards = [], currentBingoClue = null, bingoAll
 window.BingoGame={
   get teamNames(){return teams.map(t=>t.name)},
   get clue(){return currentBingoClue?.clue||null},
+  get cards(){return bingoBoards.map(b=>b.cells.map(c=>({term:c.term,stamped:c.stamped})))},
+  pick:clickBingoCell,
   enableBuzz(){if(!bingoAllTeamsMode)toggleBingoMode()},
   reveal:revealBingoClue,
   notify:showToast
@@ -979,7 +981,7 @@ function toggleBingoMode() {
 function initBingo() {
   if(window.LiveBuzzer?.active&&!window.LiveBuzzer.canResolve())return;
   bingoBoards = teams.map(() => ({
-    cells: shuffle(BINGO_POOL).slice(0, 16).map(item => ({ term: item.term, stamped: false })),
+    cells: shuffle(BINGO_POOL).slice(0, window.TombalaCard.SIZE).map(item => ({ term: item.term, stamped: false })),
     cinko1: false, cinko2: false, tombala: false
   }));
   bingoCount=0; $('draw').disabled=false;
@@ -1019,33 +1021,18 @@ function revealBingoClue() {
   if (!bingoAllTeamsMode) advanceTeamTurn();
   currentBingoClue = null;
   document.getElementById('bingo-skip-btn').disabled = true;
-  window.LiveBuzzer?.onResolved();
+  window.LiveBuzzer?.onResolved('Answer: '+$('bingo-clue-tag').textContent.replace('Answer · ',''));
 }
 
 function renderBingoBoards() {
   const wrap = document.getElementById('bingo-boards');
-  wrap.innerHTML = '';
-  bingoBoards.forEach((b, tIdx) => {
-    if (!teams[tIdx]) return;
-    const box = document.createElement('div');
-    box.className = 'bingo-card-box' + (!bingoAllTeamsMode && tIdx === activeTeamIdx ? ' active-board' : '');
-    const badges = [b.cinko1 ? '🏅 1. Çinko' : '', b.cinko2 ? '🥈 2. Çinko' : '', b.tombala ? '🎆 TOMBALA!' : ''].filter(Boolean).join(' ');
-    box.innerHTML = `
-      <div class="bingo-card-head">
-        <span>${teams[tIdx].token} ${escapeText(teams[tIdx].name)}</span>
-        <span style="font-size:0.78rem; color:var(--emerald);">${badges || '0 Lines'}</span>
-      </div>
-      <div class="bingo-grid-4x4" id="bingo-grid-${tIdx}"></div>
-    `;
+  wrap.replaceChildren();
+  bingoBoards.forEach((b,tIdx)=>{
+    if(!teams[tIdx])return;
+    const box=document.createElement('div');
+    box.className='bingo-card-box'+(!bingoAllTeamsMode&&tIdx===activeTeamIdx?' active-board':'');
+    window.TombalaCard.render(box,{cells:b.cells,name:teams[tIdx].token+' '+teams[tIdx].name,slot:tIdx,enabled:true,onPick:cIdx=>clickBingoCell(tIdx,cIdx)});
     wrap.appendChild(box);
-    const grid = box.querySelector(`#bingo-grid-${tIdx}`);
-    b.cells.forEach((cell, cIdx) => {
-      const btn = document.createElement('button');
-      btn.className = 'bingo-cell' + (cell.stamped ? ' stamped' : '');
-      btn.textContent = cell.term;
-      btn.onclick = () => clickBingoCell(tIdx, cIdx);
-      grid.appendChild(btn);
-    });
   });
 }
 
@@ -1053,8 +1040,8 @@ function clickBingoCell(tIdx, cIdx) {
   if (!currentBingoClue) { showToast('Click "Draw Next Clue" first!'); return; }
   if(window.LiveBuzzer?.active&&!window.LiveBuzzer.allowTile(tIdx))return;
   if (!bingoAllTeamsMode && tIdx !== activeTeamIdx) { showToast(`It is ${teams[activeTeamIdx].name}'s turn!`); return; }
-  const cell = bingoBoards[tIdx].cells[cIdx];
-  if (cell.stamped) return;
+  const cell = bingoBoards[tIdx]?.cells[cIdx];
+  if (!cell || cell.stamped) return false;
   if (cell.term === currentBingoClue.term) {
     cell.stamped = true;
     playSound('correct');
@@ -1063,29 +1050,27 @@ function clickBingoCell(tIdx, cIdx) {
     checkBingoLines(tIdx);
     $('draw').disabled=bingoBoards[tIdx].tombala;
     currentBingoClue = null;
-    window.LiveBuzzer?.onResolved();
+    window.LiveBuzzer?.onResolved((bingoBoards[tIdx].tombala?'TOMBALA! ':'Matched by ')+teams[tIdx].name+' — '+cell.term);
     document.getElementById('bingo-skip-btn').disabled = true;
     document.getElementById('bingo-clue-tag').textContent = `✅ Matched by ${teams[tIdx].name}! (+100 pts)`;
     if(bingoBoards[tIdx].tombala)$('bingo-clue-tag').textContent='Tombala! '+teams[tIdx].name+' won. Deal new cards to play again.';
     else if (!bingoAllTeamsMode) advanceTeamTurn();
     renderBingoBoards();
+    return true;
   } else {
     playSound('wrong');
-    showToast(`❌ Not "${cell.term}"! Try again or reveal answer.`);
+    showToast(`❌ Not "${cell.term}"!${window.LiveBuzzer?.active?'':' Try again or reveal answer.'}`);
+    if(window.LiveBuzzer?.active)window.LiveBuzzer.onWrongTile(tIdx);
+    return false;
   }
 }
 
 function checkBingoLines(tIdx) {
   const b = bingoBoards[tIdx];
-  const s = b.cells.map(c => c.stamped);
-  let lines = 0;
-  for (let r = 0; r < 4; r++) if (s[r*4] && s[r*4+1] && s[r*4+2] && s[r*4+3]) lines++;
-  for (let c = 0; c < 4; c++) if (s[c] && s[c+4] && s[c+8] && s[c+12]) lines++;
-  if (s[0] && s[5] && s[10] && s[15]) lines++;
-  if (s[3] && s[6] && s[9] && s[12]) lines++;
+  const lines=window.TombalaCard.completedRows(b.cells);
   if (lines >= 1 && !b.cinko1) { b.cinko1 = true; teams[tIdx].score += 250; playSound('fanfare'); triggerFireworks(3); showToast(`🏅 1. ÇİNKO! ${teams[tIdx].name} +250 pts!`); }
   if (lines >= 2 && !b.cinko2) { b.cinko2 = true; teams[tIdx].score += 400; playSound('fanfare'); triggerFireworks(4); showToast(`🥈 2. ÇİNKO! ${teams[tIdx].name} +400 pts!`); }
-  if (s.every(Boolean) && !b.tombala) { b.tombala = true; teams[tIdx].score += 1000; playSound('fanfare'); triggerFireworks(8); showToast(`🎆 TOMBALA!! ${teams[tIdx].name} WINS +1000 PTS!`); }
+  if (lines===window.TombalaCard.ROWS && !b.tombala) { b.tombala = true; teams[tIdx].score += 1000; playSound('fanfare'); triggerFireworks(8); showToast(`🎆 TOMBALA!! ${teams[tIdx].name} WINS +1000 PTS!`); }
   renderScoreboard();
 }
 

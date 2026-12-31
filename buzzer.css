@@ -48,3 +48,50 @@
 .live-answer-clock.urgent::after{background:#fda4af}
 .giant-buzzer.won.urgent{background:radial-gradient(circle at 43% 32%,#fb8597,#c82949 65%);border-color:#ffc4ce}
 @media(prefers-reduced-motion:reduce){.live-answer-clock::after{transition:none}}
+
+/* Real ticket-style Tombala cards: three rows, five words each. */
+.tombala-ticket{--ticket-edge:#9d2737;--ticket-dark:#731b28;box-sizing:border-box;min-width:0;width:100%;padding:11px;border:3px solid var(--ticket-edge);border-radius:14px;background:#f6e9cd;color:#2e2630;box-shadow:0 5px 0 #54202b,0 10px 24px #0005;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;overflow:hidden}
+.tombala-ticket[data-team="0"]{--ticket-edge:#155f8f;--ticket-dark:#103e65;box-shadow:0 5px 0 #0b354f,0 10px 24px #0005}
+.tombala-ticket[data-team="2"]{--ticket-edge:#76509f;--ticket-dark:#512e78}
+.tombala-ticket[data-team="3"]{--ticket-edge:#1b785c;--ticket-dark:#115740}
+.tombala-ticket.bingo-card-box{background:#f6e9cd;border:3px solid var(--ticket-edge);padding:11px;border-radius:14px}
+.tombala-ticket.active-board{outline:3px solid #fbbf24;outline-offset:2px}
+.ticket-header{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--ticket-dark);color:#fff5db;padding:8px 10px;border-radius:6px;font-weight:900;min-width:0}
+.ticket-name{font-size:clamp(14px,2vw,20px);overflow-wrap:anywhere}
+.ticket-total{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.ticket-milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.ticket-milestone{display:flex;flex-direction:column;align-items:center;padding:5px 2px;border:1px solid #c9ae86;color:#624b38;background:#fff8e8;border-radius:5px;font-size:clamp(10px,1.4vw,14px);line-height:1.2;text-align:center}
+.ticket-milestone small{font-size:.78em;font-weight:600}
+.ticket-milestone.achieved{background:#145b43;color:#eaffed;border-color:#1c855d}
+.ticket-rows{display:grid;gap:5px}
+.ticket-row{padding:3px;border:2px solid var(--ticket-edge);background:#fdf5df;border-radius:6px}
+.ticket-row.complete{border-color:#168158;background:#c9e9cd}
+.ticket-row-label{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:11px;line-height:1.1;color:var(--ticket-dark);font-weight:800;padding:1px 4px 5px}
+.ticket-row.complete .ticket-row-label{color:#116544}
+.ticket-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.tombala-ticket .tombala-tile{box-sizing:border-box;display:flex;position:relative;align-items:center;justify-content:center;width:100%;min-width:0;min-height:clamp(53px,7.3vw,86px);padding:4px 3px;background:#fffdf6;color:#28252b;border:1px solid #a8815c;border-radius:3px;font-family:inherit;font-size:clamp(10px,1.3vw,17px);font-weight:850;line-height:1.14;text-align:center;overflow-wrap:anywhere;white-space:normal;cursor:pointer;touch-action:manipulation;box-shadow:none;text-decoration:none;opacity:1;transition:background .12s}
+.tombala-ticket .tombala-tile:hover:not(:disabled){background:#ffe3a4;border-color:#946027}
+.tombala-ticket .tombala-tile:disabled{cursor:default;opacity:1}
+.tombala-ticket .tombala-tile.stamped{color:#115438;background:#d5ead1;border-color:#24835d;text-decoration:none;box-shadow:inset 0 0 0 2px #79b58c}
+.tombala-ticket .tombala-tile.stamped::after{content:'✓';position:absolute;right:3px;top:1px;font-size:13px;line-height:1;color:#13744b;font-weight:900}
+.tombala-ticket.ticket-answering .tombala-tile:not(.stamped):not(:disabled){border-color:var(--ticket-edge);box-shadow:inset 0 0 0 1px var(--ticket-edge)}
+.buzzer-tablet{max-width:1000px;padding:max(10px,env(safe-area-inset-top)) 18px max(12px,env(safe-area-inset-bottom));gap:9px}
+.buzzer-tablet .buzzer-status{min-height:0;font-size:clamp(14px,2.1vw,20px);line-height:1.25}
+.buzzer-play{flex:0;justify-content:flex-start;gap:10px;width:100%;min-width:0}
+.buzzer-team-head{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px}
+.buzzer-team-head h1{font-size:clamp(22px,3.6vw,34px);text-align:left;overflow-wrap:anywhere}
+.buzzer-team-head span{font-size:12px;white-space:nowrap}
+.buzzer-round-bar{display:grid;grid-template-columns:minmax(0,1fr) clamp(100px,18vw,155px);align-items:center;gap:10px;width:100%}
+.buzzer-round-bar .buzzer-clue{box-sizing:border-box;max-width:none;width:100%;font-size:clamp(16px,2.4vw,23px);padding:12px 15px;text-align:left;min-height:82px;display:grid;align-content:center}
+.buzzer-round-bar .giant-buzzer{width:100%;aspect-ratio:1.36;border-width:4px;border-radius:15px;font-size:clamp(25px,4.4vw,43px);box-shadow:inset 0 0 15px #101c3150,0 5px 0 #14263c}
+.buzzer-round-bar .giant-buzzer.ready{box-shadow:0 4px 0 #102957,0 0 20px #59b5fb66}
+.buzzer-page .tombala-ticket{padding:9px}
+.buzzer-page .tombala-tile{font-size:clamp(12px,2.15vw,22px);min-height:clamp(58px,9vw,100px)}
+.buzzer-page .ticket-row-label{font-size:13px}
+.buzzer-page .ticket-milestone{font-size:clamp(12px,2vw,17px)}
+.buzzer-play .buzzer-secondary{align-self:flex-end;min-height:36px;padding:6px 12px;font-size:12px}
+.tablet-card-note,.live-card-warning{background:#613b17;color:#ffecbc;border:1px solid #e3aa60;border-radius:8px;padding:9px 12px;font-size:14px}
+.live-card-warning a{color:#ffe0a0;text-decoration:underline}
+@media(max-width:520px){.buzzer-tablet{padding:9px 10px;gap:8px}.buzzer-team-head span{font-size:10px}.buzzer-round-bar{grid-template-columns:minmax(0,1fr) 96px}.buzzer-round-bar .buzzer-clue{min-height:74px;padding:8px;font-size:15px}.buzzer-page .tombala-ticket{padding:6px}.buzzer-page .tombala-tile{font-size:clamp(10px,2.8vw,14px);padding:3px 1px;min-height:58px}.ticket-row-label{font-size:10px!important}.ticket-header{padding:6px 7px}.ticket-total{font-size:11px}}
+@media(max-height:650px) and (orientation:landscape){.buzzer-tablet{padding:6px 12px;gap:5px}.buzzer-tablet header{font-size:12px}.buzzer-team-head h1{font-size:20px}.buzzer-play{gap:6px}.buzzer-round-bar{grid-template-columns:minmax(0,1fr) 100px}.buzzer-round-bar .buzzer-clue{min-height:64px;padding:7px 10px;font-size:16px}.buzzer-page .tombala-tile{min-height:44px;font-size:15px}.ticket-milestones{margin:4px 0}.ticket-row-label{padding-bottom:2px}.ticket-header{padding:4px 7px}.ticket-rows{gap:3px}.buzzer-play .buzzer-secondary{min-height:28px;padding:3px 9px}}
+.tombala-ticket .tombala-tile.tile-submitted:not(.stamped){background:#ffe4a0;color:#573705;box-shadow:inset 0 0 0 2px #c28623;border-color:#c28623}

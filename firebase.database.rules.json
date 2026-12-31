@@ -24,16 +24,51 @@
           }
         },
         "round": {
-          ".write": "auth != null && root.child('tombalaRoomsV1').child($room).child('expiresAt').val() > now && data.child('phase').val() === 'open' && data.child('winner').val() === -1 && newData.child('phase').val() === 'locked' && newData.child('id').val() === data.child('id').val() && newData.child('clue').val() === data.child('clue').val() && newData.child('excluded').val() === data.child('excluded').val() && newData.child('winner').val() !== data.child('excluded').val() && ((newData.child('winner').val() === 0 && root.child('tombalaRoomsV1').child($room).child('players').child('0').val() === auth.uid) || (newData.child('winner').val() === 1 && root.child('tombalaRoomsV1').child($room).child('players').child('1').val() === auth.uid))",
-          ".validate": "newData.hasChildren(['id','phase','clue','excluded','winner']) && ((newData.child('phase').val() === 'locked' && (newData.child('winner').val() === 0 || newData.child('winner').val() === 1) && newData.child('winner').val() !== newData.child('excluded').val()) || ((newData.child('phase').val() === 'open' || newData.child('phase').val() === 'idle') && newData.child('winner').val() === -1))",
-          "id": { ".validate": "newData.isString() && newData.val().length <= 50" },
-          "phase": { ".validate": "newData.val() === 'idle' || newData.val() === 'open' || newData.val() === 'locked'" },
-          "clue": { ".validate": "newData.isString() && newData.val().length <= 500" },
-          "excluded": { ".validate": "newData.val() === -1 || newData.val() === 0 || newData.val() === 1" },
-          "winner": { ".validate": "newData.val() === -1 || newData.val() === 0 || newData.val() === 1" },
-          "$other": { ".validate": false }
+          ".write": "auth != null && root.child('tombalaRoomsV1').child($room).child('expiresAt').val() > now && newData.child('id').val() === data.child('id').val() && newData.child('clue').val() === data.child('clue').val() && newData.child('excluded').val() === data.child('excluded').val() && newData.child('winner').val() !== data.child('excluded').val() && ((newData.child('winner').val() === 0 && root.child('tombalaRoomsV1').child($room).child('players').child('0').val() === auth.uid) || (newData.child('winner').val() === 1 && root.child('tombalaRoomsV1').child($room).child('players').child('1').val() === auth.uid)) && ((data.child('phase').val() === 'open' && data.child('winner').val() === -1 && newData.child('phase').val() === 'locked' && newData.child('pick').val() === data.child('pick').val()) || (data.child('phase').val() === 'locked' && newData.child('phase').val() === 'locked' && newData.child('winner').val() === data.child('winner').val() && data.child('pick').val() === -1 && newData.child('pick').isNumber() && newData.child('pick').val() >= 0 && newData.child('pick').val() < 15 && newData.child('pick').val() % 1 === 0 && root.child('tombalaRoomsV1').child($room).child('cards').exists()))",
+          ".validate": "newData.hasChildren(['id','phase','clue','excluded','winner']) && ((newData.child('phase').val() === 'locked' && (newData.child('winner').val() === 0 || newData.child('winner').val() === 1) && newData.child('winner').val() !== newData.child('excluded').val()) || ((newData.child('phase').val() === 'open' || newData.child('phase').val() === 'idle') && newData.child('winner').val() === -1)) && (!newData.child('pick').exists() || newData.child('phase').val() === 'locked' || newData.child('pick').val() === -1)",
+          "id": {
+            ".validate": "newData.isString() && newData.val().length <= 50"
+          },
+          "phase": {
+            ".validate": "newData.val() === 'idle' || newData.val() === 'open' || newData.val() === 'locked'"
+          },
+          "clue": {
+            ".validate": "newData.isString() && newData.val().length <= 500"
+          },
+          "excluded": {
+            ".validate": "newData.val() === -1 || newData.val() === 0 || newData.val() === 1"
+          },
+          "winner": {
+            ".validate": "newData.val() === -1 || newData.val() === 0 || newData.val() === 1"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "pick": {
+            ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() < 15 && newData.val() % 1 === 0"
+          }
         },
-        "$other": { ".validate": false }
+        "$other": {
+          ".validate": false
+        },
+        "cards": {
+          ".validate": "newData.hasChildren(['0','1'])",
+          "$slot": {
+            ".validate": "($slot === '0' || $slot === '1') && newData.hasChildren(['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14'])",
+            "$cell": {
+              ".validate": "$cell.matches(/^(0|[1-9]|1[0-4])$/) && newData.hasChildren(['term','stamped'])",
+              "term": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+              },
+              "stamped": {
+                ".validate": "newData.isBoolean()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
       }
     }
   }

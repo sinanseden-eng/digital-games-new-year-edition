@@ -7,8 +7,8 @@ export const roomCode = value => String(value || '').toUpperCase().replace(/[^A-
 export const validCode = value => /^[A-Z2-9]{10}$/.test(value);
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const randomCode = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), n => alphabet[n % alphabet.length]).join('');
-export const newRound = (phase = 'idle', clue = '', excluded = -1) => ({
-  id: crypto.randomUUID(), phase, clue, excluded, winner: -1
+export const newRound = (phase = 'idle', clue = '', excluded = -1, tablet = false) => ({
+  id: crypto.randomUUID(), phase, clue, excluded, winner: -1, ...(tablet?{pick:-1}:{})
 });
 // The teacher's observed Firebase lock is the authoritative answer deadline.
 export const ANSWER_SECONDS = 6;
@@ -28,6 +28,12 @@ export function buzzUpdate(round, id, slot) {
   if (!round || round.id !== id || round.phase !== 'open' || round.winner !== -1 || round.excluded === slot) return;
   return {...round, phase: 'locked', winner: slot};
 }
+// A winning tablet can submit exactly one tile, only for the same locked round.
+export function pickUpdate(round,id,slot,index) {
+  if(!round||round.id!==id||round.phase!=='locked'||round.winner!==slot||round.pick!==-1||
+     !Number.isInteger(index)||index<0||index>=15)return;
+  return {...round,pick:index};
+}
 export function connect() {
   if (!configured()) return Promise.reject(new Error('Firebase setup required. Add the web app configuration to firebase-config.js.'));
   if (!loading) loading = (async () => {
@@ -44,11 +50,11 @@ export function connect() {
       uid,
       watchConnection: callback => d.onValue(d.ref(db,'.info/connected'), s => callback(s.val() === true)),
       watchRoom: (code, callback, error) => d.onValue(base(code), s => callback(s.val()), error),
-      async createRoom(names) {
+      async createRoom(names,cards) {
         if (names.length !== 2) throw Error('Live buzzer requires exactly two teams.');
         for (let attempts=0; attempts<3; attempts++) {
           const code = randomCode();
-          const state = {host:uid,expiresAt:Date.now()+3*60*60*1000,names:{0:String(names[0]).slice(0,40),1:String(names[1]).slice(0,40)},round:newRound()};
+          const state = {host:uid,expiresAt:Date.now()+3*60*60*1000,names:{0:String(names[0]).slice(0,40),1:String(names[1]).slice(0,40)},round:newRound('idle','',-1,!!cards),...(cards?{cards}:{})};
           const transaction = await d.runTransaction(base(code), current => current ? undefined : state, {applyLocally:false});
           if (transaction.committed) return {code,state:transaction.snapshot.val()};
         }
@@ -70,7 +76,11 @@ export function connect() {
         assertCode(code);
         return d.runTransaction(child(code,'round'),state => buzzUpdate(state,roundId,slot),{applyLocally:false});
       },
-      setRound: (code,round) => d.set(child(code,'round'),round),
+      async pick(code,slot,roundId,index) {
+        assertCode(code);
+        return d.runTransaction(child(code,'round'),state=>pickUpdate(state,roundId,slot,index),{applyLocally:false});
+      },
+      setRound: (code,round,cards) => cards ? d.update(base(code),{round,cards}) : d.set(child(code,'round'),round),
       setNames: (code,names) => d.set(child(code,'names'),{0:String(names[0]).slice(0,40),1:String(names[1]).slice(0,40)}),
       release: (code,slot) => d.remove(child(code,'players/'+slot)),
       close: code => d.remove(base(code))

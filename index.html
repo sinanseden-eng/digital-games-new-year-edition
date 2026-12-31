@@ -219,7 +219,7 @@
         <div class="tombala-ball" id="tombala-ball">❄️</div>
         <div style="flex:1; min-width:240px;">
           <div style="font-size:0.78rem; font-weight:800; color:var(--gold-light); text-transform:uppercase; letter-spacing:0.08em;" id="bingo-clue-tag">Press "Draw Next Clue" to roll the frosty Tombala ball</div>
-          <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Match the general B2 vocabulary or culture clue to the right tile on your 4×4 Tombala card!</div>
+          <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Match the general B2 vocabulary or culture clue to the right tile on your three-row Tombala card!</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <div id="live-answer-clock" class="live-answer-clock" role="timer" hidden>
@@ -233,7 +233,7 @@
 
       <section id="live-panel" class="live-panel" hidden aria-label="Live iPad buzzer">
         <h3>Live iPad Buzzer</h3>
-        <p>Use two iPads, one per team. The first press received by Firebase wins the right to answer. The winning team has <strong>6 seconds</strong> to answer. The teacher stamps the correct tile; when time runs out, the other team gets a chance.</p>
+        <p>Use two iPads, one per team. The first press received by Firebase wins the right to answer. The winning team has <strong>6 seconds</strong> to answer. Each iPad displays its own three-row card. Buzz first, then tap the matching tile before the countdown ends. A wrong answer or timeout passes the chance to the other team.</p>
         <div class="live-controls">
           <button type="button" class="btn btn-gold" id="live-create">Create live room</button>
           <button type="button" class="btn btn-ice" id="live-pass" hidden disabled>Wrong answer — other team</button>
@@ -245,19 +245,20 @@
             <div class="live-invite">
               <strong id="live-team-0">Team A</strong><small id="live-joined-0">Waiting for iPad</small>
               <img id="live-qr-0" alt="Scan to join Team A" hidden>
-              <a id="live-link-0" target="_blank" rel="noopener">Open Team A buzzer</a>
+              <a id="live-link-0" target="_blank" rel="noopener">Open Team A card &amp; buzzer</a>
               <button class="btn btn-ice" id="live-copy-0" type="button">Copy Team A link</button>
               <button class="btn btn-ice" id="live-release-0" type="button" hidden>Release this device</button>
             </div>
             <div class="live-invite">
               <strong id="live-team-1">Team B</strong><small id="live-joined-1">Waiting for iPad</small>
               <img id="live-qr-1" alt="Scan to join Team B" hidden>
-              <a id="live-link-1" target="_blank" rel="noopener">Open Team B buzzer</a>
+              <a id="live-link-1" target="_blank" rel="noopener">Open Team B card &amp; buzzer</a>
               <button class="btn btn-ice" id="live-copy-1" type="button">Copy Team B link</button>
               <button class="btn btn-ice" id="live-release-1" type="button" hidden>Release this device</button>
             </div>
           </div>
         </div>
+        <p id="live-card-warning" class="live-card-warning" hidden>Tablet cards need the updated Firebase Rules. Until then the buzzers still work, but the teacher must stamp the answers. See <a href="https://github.com/sinanseden-eng/digital-games-new-year-edition/blob/main/firebase.database.rules.json" target="_blank" rel="noopener">updated rules</a>.</p>
         <p class="live-status" id="live-status" role="status" aria-live="polite">Create a private room for the two iPads.</p>
       </section>
       <div class="bingo-boards-grid" id="bingo-boards"></div>
@@ -393,6 +394,7 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="tombala-card.js"></script>
 <script src="games.js"></script>
 <script type="module" src="buzzer-host.js"></script>
 </body>

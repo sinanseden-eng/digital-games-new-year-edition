@@ -2,7 +2,42 @@ import {connect, configured, roomCode, validCode, createAnswerClock, ANSWER_SECO
 const $=id=>document.getElementById(id);
 let api, code='', slot=-1, state=null, connected=false, pressing=false, unwatch, unconnect, joining=false;
 const answerClock=createAnswerClock();
-let clockTicker=null;
+let clockTicker=null, submitting=false, cardKey='', submittedRoundId=null, selectedIndex=-1;
+const ownCard=()=>state?.cards?.[slot];
+const hasCard=()=>window.TombalaCard.validCells(ownCard());
+function canPick(){
+  const r=state?.round;
+  return !!(hasCard()&&connected&&!submitting&&state?.players?.[slot]===api?.uid&&
+    r?.phase==='locked'&&r.winner===slot&&r.pick===-1&&submittedRoundId!==r.id&&answerClock.milliseconds>0);
+}
+function refreshTiles(){
+  const ticket=$('player-ticket');
+  window.TombalaCard.setPlayable(ticket,canPick());
+  ticket.querySelectorAll('.tombala-tile').forEach(tile=>tile.classList.toggle('tile-submitted',
+    submittedRoundId===state?.round?.id&&Number(tile.dataset.index)===selectedIndex));
+}
+async function selectTile(index){
+  if(!canPick()||!Number.isInteger(index)||ownCard()[index]?.stamped)return;
+  const id=state.round.id;
+  submitting=true;submittedRoundId=id;selectedIndex=index;render();
+  try{
+    const result=await api.pick(code,slot,id,index);
+    if(!result.committed&&submittedRoundId===id){submittedRoundId=null;selectedIndex=-1;}
+  }catch(e){console.warn('Tile not accepted',e);if(submittedRoundId===id){submittedRoundId=null;selectedIndex=-1;}}
+  finally{submitting=false;render();}
+}
+function renderCard(member){
+  const card=ownCard(), visible=member&&hasCard(), ticket=$('player-ticket');
+  ticket.hidden=!visible;
+  $('player-card-note').hidden=visible||!member;
+  if(!visible){cardKey='';ticket.replaceChildren();return;}
+  const key=JSON.stringify([slot,state.names?.[slot],card]);
+  if(cardKey!==key){
+    cardKey=key;
+    window.TombalaCard.render(ticket,{cells:card,name:'Your Tombala card',slot,onPick:selectTile,enabled:canPick()});
+  }
+  refreshTiles();
+}
 function updateAnswerClock(){
   const button=$('buzz-button'), r=state?.round;
   const ownLock=state?.players?.[slot]===api?.uid&&r?.phase==='locked'&&r.winner===slot;
@@ -12,17 +47,20 @@ function updateAnswerClock(){
     button.textContent='BUZZ!';
     button.setAttribute('aria-label','Buzz in');
     button.classList.remove('urgent');
+    refreshTiles();
     return;
   }
   const seconds=answerClock.seconds;
   button.textContent=seconds+'s';
   button.setAttribute('aria-label',seconds+' seconds remaining');
   button.classList.toggle('urgent',seconds<=2);
+  refreshTiles();
   if(clockTicker===null)clockTicker=setInterval(updateAnswerClock,100);
 }
 function message(text){$('player-status').textContent=text;}
 function render(){
-  const r=state?.round, member=state?.players?.[slot]===api?.uid;
+  const r=state?.round, member=!!api?.uid&&state?.players?.[slot]===api.uid;
+  if(submittedRoundId&&submittedRoundId!==r?.id){submittedRoundId=null;selectedIndex=-1;}
   $('team-name').textContent=state?.names?.[slot]||'Team buzzer';
   $('round-clue').textContent=r?.clue||'Wait for the teacher to draw a clue.';
   const enabled=!!(member&&connected&&!pressing&&r?.phase==='open'&&r.excluded!==slot);
@@ -30,13 +68,17 @@ function render(){
   $('buzz-button').classList.toggle('ready',enabled);
   $('buzz-button').classList.toggle('won',member&&r?.phase==='locked'&&r.winner===slot);
   updateAnswerClock();
+  renderCard(member);
   if(!state){message('Room closed or unavailable. Ask your teacher for another link.');return;}
   if(!member){message('This seat was released. Rejoin or ask your teacher.');return;}
   if(!connected){message('Reconnecting…');return;}
   if(pressing){message('Buzz sent — waiting for the server…');return;}
-  if(r.phase==='locked')message(r.winner===slot?'🏆 You buzzed first! Answer within '+ANSWER_SECONDS+' seconds.':'Other team buzzed first. Wait for the teacher.');
-  else if(r.phase==='open')message(r.excluded===slot?'The other team has the next chance.':'Ready! Tap BUZZ when you know the answer.');
-  else message('Joined! Waiting for the next clue.');
+  if(submitting){message('Answer sent — checking the tile…');return;}
+  if(r.phase==='locked')message(r.winner===slot?
+    (hasCard()?((r.pick>=0||submittedRoundId===r.id)?'Answer submitted — wait for the result.':'🏆 You buzzed first! Tap the matching tile within '+ANSWER_SECONDS+' seconds.'):'🏆 You buzzed first! Tell the teacher your answer within '+ANSWER_SECONDS+' seconds.')
+    :'Other team buzzed first. Your card is locked.');
+  else if(r.phase==='open')message(r.excluded===slot?'Your chance has ended. The other team may buzz.':(hasCard()?'Ready! Find the answer on your card, then tap BUZZ.':'Ready! Tap BUZZ when you know the answer.'));
+  else message(r.clue?'Round complete — wait for the next clue.':'Joined! Waiting for the next clue.');
 }
 async function join(value,team){
   if(joining)return;
@@ -47,7 +89,7 @@ async function join(value,team){
   try{
     api=await connect();
     const current=await api.join(c,s);
-    unwatch?.();unconnect?.();code=c;slot=s;state=current;pressing=false;
+    unwatch?.();unconnect?.();code=c;slot=s;state=current;pressing=false;submitting=false;cardKey='';submittedRoundId=null;selectedIndex=-1;
     $('join-panel').hidden=true;$('play-panel').hidden=false;
     $('player-room').textContent=code;
     document.body.dataset.team=String(slot);
@@ -67,7 +109,7 @@ $('buzz-button').addEventListener('click',async()=>{
   finally{pressing=false;render();}
 });
 $('leave-button').addEventListener('click',()=>{
-  unwatch?.();unconnect?.();state=null;connected=false;pressing=false;updateAnswerClock();
+  unwatch?.();unconnect?.();state=null;connected=false;pressing=false;submitting=false;cardKey='';submittedRoundId=null;selectedIndex=-1;updateAnswerClock();renderCard(false);
   $('join-panel').hidden=false;$('play-panel').hidden=true;message('Enter your room code to join.');
 });
 const p=new URLSearchParams(location.search);

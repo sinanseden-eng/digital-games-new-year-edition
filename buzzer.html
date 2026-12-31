@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1830">
-  <title>New Year Arcade — Team Buzzer</title>
+  <title>New Year Arcade — Live Tombala</title>
   <link rel="stylesheet" href="buzzer.css">
 </head>
 <body class="buzzer-page">
 <main class="buzzer-tablet">
   <header><span class="buzzer-brand">❄️ Winter Arcade</span><a href="./">Game hub</a></header>
+  <p id="player-status" class="buzzer-status" role="status" aria-live="polite">Enter your room code to join.</p>
   <section id="join-panel" class="buzzer-join">
     <h1>Join live Tombala</h1>
     <form id="join-form">
@@ -22,12 +23,16 @@
   </section>
   <section id="play-panel" class="buzzer-play" hidden>
     <div class="buzzer-team-head"><h1 id="team-name">Team buzzer</h1><span>Room <strong id="player-room"></strong></span></div>
-    <div id="round-clue" class="buzzer-clue">Wait for the teacher to draw a clue.</div>
-    <button id="buzz-button" type="button" class="giant-buzzer" disabled aria-label="Buzz in">BUZZ!</button>
+    <div class="buzzer-round-bar">
+      <div id="round-clue" class="buzzer-clue">Wait for the teacher to draw a clue.</div>
+      <button id="buzz-button" type="button" class="giant-buzzer" disabled aria-label="Buzz in">BUZZ!</button>
+    </div>
+    <div id="player-ticket" class="tombala-ticket" hidden></div>
+    <p id="player-card-note" class="tablet-card-note" hidden>Card sharing is not enabled in this room. The teacher can still stamp the answers on the PC.</p>
     <button id="leave-button" class="buzzer-secondary" type="button">Back to room entry</button>
   </section>
-  <p id="player-status" class="buzzer-status" role="status" aria-live="polite">Enter your room code to join.</p>
 </main>
+<script src="tombala-card.js"></script>
 <script type="module" src="buzzer-player.js"></script>
 </body>
 </html>
