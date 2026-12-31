@@ -989,6 +989,66 @@ function billLifelinePhone() {
    4. GAME 2: NEW YEAR BINGO / TOMBALA 2027
    ===================================================================== */
 const BINGO_POOL = [
+  {"term":"Advice","clue":"An idea or suggestion about what someone should do.","level":"B1"},
+  {"term":"Advantage","clue":"Something that puts you in a better position than others.","level":"B1"},
+  {"term":"Ancestors","clue":"People in your family who lived a long time ago.","level":"B1"},
+  {"term":"Audience","clue":"People watching or listening to a performance.","level":"B1"},
+  {"term":"Bandage","clue":"A piece of cloth used to cover an injured part of the body.","level":"B1"},
+  {"term":"Benefit","clue":"A good or helpful result of something.","level":"B1"},
+  {"term":"Brilliant","clue":"Extremely good or clever.","level":"B1"},
+  {"term":"Career","clue":"The type of work you do for many years.","level":"B1"},
+  {"term":"Certificate","clue":"An official document showing that you have completed a course or passed a test.","level":"B1"},
+  {"term":"Coach","clue":"A person who trains a sports team or player.","level":"B1"},
+  {"term":"Get back","clue":"Return to the place where you started or where you live.","level":"B1"},
+  {"term":"Competition","clue":"An event in which people try to win against one another.","level":"B1"},
+  {"term":"Connect","clue":"Join two or more things together.","level":"B1"},
+  {"term":"Container","clue":"An object such as a box or bottle used to hold things.","level":"B1"},
+  {"term":"Contact","clue":"Communicate with someone by telephone, message or email.","level":"B1"},
+  {"term":"Continue","clue":"Keep doing something instead of stopping.","level":"B1"},
+  {"term":"Conversation","clue":"A talk between two or more people.","level":"B1"},
+  {"term":"Crowd","clue":"A large group of people gathered together.","level":"B1"},
+  {"term":"Deaf","clue":"Unable to hear sounds or able to hear very little.","level":"B1"},
+  {"term":"Decoration","clue":"Something added to a place to make it look attractive.","level":"B1"},
+  {"term":"Definitely","clue":"In a way that shows you are completely sure.","level":"B1"},
+  {"term":"Depend on","clue":"Need someone or something for help or support.","level":"B1"},
+  {"term":"Direct","clue":"Going straight from one place to another without stopping or changing direction.","level":"B1"},
+  {"term":"Discover","clue":"Find something or learn about it for the first time.","level":"B1"},
+  {"term":"Dislike","clue":"Not enjoy something or have a negative feeling about it.","level":"B1"},
+  {"term":"Download","clue":"Copy a file from the internet to your device.","level":"B1"},
+  {"term":"Emergency","clue":"A serious unexpected situation that needs immediate action.","level":"B1"},
+  {"term":"Employment","clue":"The state of having paid work.","level":"B1"},
+  {"term":"Equipment","clue":"The tools or objects needed for a particular activity.","level":"B1"},
+  {"term":"Exchange","clue":"Give something and receive something else in return.","level":"B1"},
+  {"term":"Expect","clue":"Think something is going to happen.","level":"B1"},
+  {"term":"Factory","clue":"A building where products are made in large numbers.","level":"B1"},
+  {"term":"Ferry","clue":"A boat that regularly carries people or vehicles across water.","level":"B1"},
+  {"term":"Foreign","clue":"From or belonging to another country.","level":"B1"},
+  {"term":"Friendship","clue":"A relationship between people who like and trust each other.","level":"B1"},
+  {"term":"Put away","clue":"Return something to the place where it is normally kept.","level":"B1"},
+  {"term":"Graduation","clue":"The event when students officially complete their studies.","level":"B1"},
+  {"term":"Habit","clue":"Something you do regularly, often without thinking.","level":"B1"},
+  {"term":"Work out","clue":"Calculate or find the solution to a problem.","level":"B1"},
+  {"term":"Hiking","clue":"Walking a long distance in the countryside or mountains for pleasure.","level":"B1"},
+  {"term":"Imagine","clue":"Form a picture or idea of something in your mind.","level":"B1"},
+  {"term":"Instruction","clue":"Information telling you how to do something.","level":"B1"},
+  {"term":"Interrupt","clue":"Stop someone while they are speaking or doing something.","level":"B1"},
+  {"term":"Introduce","clue":"Tell two people each other's names when they first meet.","level":"B1"},
+  {"term":"Knowledge","clue":"Information and understanding gained through learning or experience.","level":"B1"},
+  {"term":"Fill in","clue":"Write the missing information on a form.","level":"B1"},
+  {"term":"Lifestyle","clue":"The way a person lives, including daily habits and activities.","level":"B1"},
+  {"term":"Location","clue":"The place where something is situated.","level":"B1"},
+  {"term":"Find out","clue":"Learn the answer by asking or looking for information.","level":"B1"},
+  {"term":"Nervous","clue":"Worried or slightly afraid before a difficult event.","level":"B1"},
+  {"term":"Take off","clue":"Leave the ground, as an aeroplane does.","level":"B1"},
+  {"term":"Try on","clue":"Put clothes on to see if they fit before buying them.","level":"B1"},
+  {"term":"Passenger","clue":"A person travelling in a vehicle but not driving it.","level":"B1"},
+  {"term":"Peaceful","clue":"Quiet and free from conflict or disturbance.","level":"B1"},
+  {"term":"Look forward to","clue":"Feel happy and excited about something that will happen.","level":"B1"},
+  {"term":"Purpose","clue":"The reason for doing something or for which something exists.","level":"B1"},
+  {"term":"Receive","clue":"Get something that another person sends or gives you.","level":"B1"},
+  {"term":"Regular","clue":"Happening repeatedly at equal or usual intervals.","level":"B1"},
+  {"term":"Research","clue":"Careful study to find out facts about a subject.","level":"B1"},
+  {"term":"Schedule","clue":"A plan listing the times when events or activities will take place.","level":"B1"},
   {"term":"Relieved","clue":"Feeling less worried after discovering your lost phone is safe.","level":"B1+"},
   {"term":"Affordable","clue":"Not too expensive for your budget.","level":"B1+"},
   {"term":"Exhausted","clue":"Completely out of energy after a long day.","level":"B1+"},
@@ -1113,6 +1173,28 @@ const BINGO_POOL = [
 
 let bingoCount=0,bingoTeam=0,bingoBoards = [], currentBingoClue = null, bingoAllTeamsMode = false;
 const drawnBingoTerms = new Set();
+const BINGO_LEVELS = ['B1','B1+','B2','mixed'];
+let bingoLevel = 'mixed';
+const bingoLevelLabel = level => level==='mixed' ? 'Mixed B1+/B2' : level;
+
+function paintBingoLevel() {
+  BINGO_LEVELS.forEach((level,i)=>{
+    const button=$('bingo-level-'+i);
+    if(!button)return;
+    const selected=level===bingoLevel;
+    button.className='btn '+(selected?'btn-gold':'btn-ice');
+    button.setAttribute('aria-pressed',String(selected));
+  });
+  const summary=$('bingo-level-summary');
+  if(summary)summary.textContent= bingoLevelLabel(bingoLevel)+' · '+(bingoLevel==='mixed'?120:60)+' words · 15 per card';
+}
+
+function setBingoLevel(level) {
+  if(!BINGO_LEVELS.includes(level)||level===bingoLevel)return;
+  if(currentBingoClue)return showToast('Finish or reveal the current clue before changing level.');
+  if(bingoCount&&!confirm('Switch to '+bingoLevelLabel(level)+' and deal new cards? Current card marks and Çinko progress will reset; team scores stay.'))return;
+  if(initBingo(level))showToast(bingoLevelLabel(level)+' — new Tombala cards dealt.');
+}
 window.BingoGame={
   get teamNames(){return teams.map(t=>t.name)},
   get clue(){return currentBingoClue?.clue||null},
@@ -1132,10 +1214,16 @@ function toggleBingoMode() {
   showToast(bingoAllTeamsMode ? 'Buzz-In Mode: Click the matching tile on whichever team buzzes first!' : 'Turn-Based Mode: Only the highlighted active team stamps.');
 }
 
-// Each ticket contains eight B1+ and seven B2 entries. Six shared terms
-// keep competitive buzz rounds meaningful even with a much larger pool.
-// The remaining nine terms are different for every team in this deal.
-function dealBingoCards(count) {
+// Six shared terms sustain buzz competition; nine unique terms make each
+// ticket different. Single-level decks draw only from that level. The
+// optional mixed deck retains eight B1+ and seven B2 entries per ticket.
+function dealBingoCards(count,level=bingoLevel) {
+  if(level!=='mixed'){
+    const available=shuffle(BINGO_POOL.filter(q=>q.level===level));
+    const shared=available.splice(0,6);
+    return Array.from({length:count},()=>shuffle([...shared,...available.splice(0,9)])
+      .map(item=>({term:item.term,stamped:false})));
+  }
   const easy = shuffle(BINGO_POOL.filter(q=>q.level==='B1+'));
   const hard = shuffle(BINGO_POOL.filter(q=>q.level==='B2'));
   const sharedEasy = easy.splice(0,3), sharedHard = hard.splice(0,3);
@@ -1148,20 +1236,24 @@ function dealBingoCards(count) {
   });
 }
 
-function initBingo() {
-  if(window.LiveBuzzer?.active&&!window.LiveBuzzer.canResolve())return;
-  bingoBoards = dealBingoCards(teams.length).map(cells=>({
+function initBingo(level=bingoLevel) {
+  if(!BINGO_LEVELS.includes(level))return false;
+  if(window.LiveBuzzer?.active&&!window.LiveBuzzer.canResolve())return false;
+  bingoLevel=level;
+  bingoBoards = dealBingoCards(teams.length,bingoLevel).map(cells=>({
     cells, cinko1:false,cinko2:false,tombala:false
   }));
   drawnBingoTerms.clear();
   bingoCount=0; $('draw').disabled=false;
   currentBingoClue = null;
   document.getElementById('tombala-ball').textContent = '❄️';
-  document.getElementById('bingo-clue-tag').textContent = 'Ready to play Winter Tombala!';
+  document.getElementById('bingo-clue-tag').textContent = bingoLevelLabel(bingoLevel)+' · Ready to play Winter Tombala!';
   document.getElementById('bingo-clue-text').textContent = 'Click "Draw Next Clue" to roll a frosty Tombala ball.';
   document.getElementById('bingo-skip-btn').disabled = true;
   renderBingoBoards();
+  paintBingoLevel();
   window.LiveBuzzer?.onResolved();
+  return true;
 }
 
 function drawBingoClue() {

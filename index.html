@@ -215,11 +215,20 @@
         </div>
       </div>
 
+      <div class="game-header-actions" role="group" aria-label="Tombala vocabulary level" style="padding:10px 12px;margin:0 0 12px;background:rgba(7,27,54,.92);border:1px solid #d4e5ff42;border-radius:12px;">
+        <strong style="color:var(--gold-light);margin-right:4px;">Vocabulary level</strong>
+        <button type="button" class="btn btn-ice" id="bingo-level-0" aria-pressed="false" onclick="setBingoLevel('B1')">B1</button>
+        <button type="button" class="btn btn-ice" id="bingo-level-1" aria-pressed="false" onclick="setBingoLevel('B1+')">B1+</button>
+        <button type="button" class="btn btn-ice" id="bingo-level-2" aria-pressed="false" onclick="setBingoLevel('B2')">B2</button>
+        <button type="button" class="btn btn-gold" id="bingo-level-3" aria-pressed="true" onclick="setBingoLevel('mixed')">Mixed B1+/B2</button>
+        <span id="bingo-level-summary" role="status" style="color:var(--muted);font-size:.82rem;margin-left:auto;">Mixed B1+/B2 · 120 words · 15 per card</span>
+      </div>
+
       <div class="glass-panel bingo-caller">
         <div class="tombala-ball" id="tombala-ball">❄️</div>
         <div style="flex:1; min-width:240px;">
           <div style="font-size:0.78rem; font-weight:800; color:var(--gold-light); text-transform:uppercase; letter-spacing:0.08em;" id="bingo-clue-tag">Press "Draw Next Clue" to roll the frosty Tombala ball</div>
-          <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Match the B1+/B2 vocabulary clue to the right tile on your three-row Tombala card!</div>
+          <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Match the vocabulary clue to the right tile on your three-row Tombala card!</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <div id="live-answer-clock" class="live-answer-clock" role="timer" hidden>
@@ -395,7 +404,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="tombala-card.js"></script>
-<script src="games.js?v=b1b2-356"></script>
+<script src="games.js?v=tombala-levels-180"></script>
 <script type="module" src="buzzer-host.js"></script>
 </body>
 </html>
