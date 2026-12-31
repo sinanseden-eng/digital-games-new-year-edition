@@ -95,3 +95,9 @@
 @media(max-width:520px){.buzzer-tablet{padding:9px 10px;gap:8px}.buzzer-team-head span{font-size:10px}.buzzer-round-bar{grid-template-columns:minmax(0,1fr) 96px}.buzzer-round-bar .buzzer-clue{min-height:74px;padding:8px;font-size:15px}.buzzer-page .tombala-ticket{padding:6px}.buzzer-page .tombala-tile{font-size:clamp(10px,2.8vw,14px);padding:3px 1px;min-height:58px}.ticket-row-label{font-size:10px!important}.ticket-header{padding:6px 7px}.ticket-total{font-size:11px}}
 @media(max-height:650px) and (orientation:landscape){.buzzer-tablet{padding:6px 12px;gap:5px}.buzzer-tablet header{font-size:12px}.buzzer-team-head h1{font-size:20px}.buzzer-play{gap:6px}.buzzer-round-bar{grid-template-columns:minmax(0,1fr) 100px}.buzzer-round-bar .buzzer-clue{min-height:64px;padding:7px 10px;font-size:16px}.buzzer-page .tombala-tile{min-height:44px;font-size:15px}.ticket-milestones{margin:4px 0}.ticket-row-label{padding-bottom:2px}.ticket-header{padding:4px 7px}.ticket-rows{gap:3px}.buzzer-play .buzzer-secondary{min-height:28px;padding:3px 9px}}
 .tombala-ticket .tombala-tile.tile-submitted:not(.stamped){background:#ffe4a0;color:#573705;box-shadow:inset 0 0 0 2px #c28623;border-color:#c28623}
+
+/* Preserve long vocabulary words at a legible size within each five-cell ticket row. */
+.tombala-ticket{container-type:inline-size}
+.tombala-ticket .tombala-tile.long-word{font-size:clamp(10px,2.45cqw,15px)}
+.buzzer-page .tombala-ticket .tombala-tile.long-word{font-size:clamp(10px,2.45cqw,20px)}
+.tombala-ticket .tombala-tile{text-wrap:balance}

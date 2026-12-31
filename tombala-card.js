@@ -40,7 +40,8 @@
       const tiles=element('div','ticket-tiles');
       for(let column=0;column<COLS;column++){
         const i=row*COLS+column, cell=cells[i];
-        const btn=element('button','bingo-cell tombala-tile'+(cell.stamped?' stamped':''),cell.term);
+        const longWord=cell.term.split(/[\s-]+/).some(word=>word.length>=10);
+        const btn=element('button','bingo-cell tombala-tile'+(longWord?' long-word':'')+(cell.stamped?' stamped':''),cell.term);
         btn.type='button';
         btn.dataset.stamped=String(cell.stamped);
         btn.dataset.index=String(i);
