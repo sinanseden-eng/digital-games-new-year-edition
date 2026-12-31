@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Year 2027 Snow Wonderland — General B2 English &amp; Culture Game Hub</title>
+<title>New Year 2027 Snow Wonderland — General B1+ &amp; B2 English Game Hub</title>
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/hub.webp" as="image">
 <link rel="stylesheet" href="games.css">
@@ -53,7 +53,7 @@
   <button id="peek-toggle" class="ctrl-btn" onclick="togglePeek()">Return to game</button>
   <main class="main-content">
     <div class="intro">
-      <div class="eyebrow"><i></i> English &amp; Culture <b>✦</b> General B2</div>
+      <div class="eyebrow"><i></i> English Vocabulary <b>✦</b> B1+ &amp; B2</div>
       <h1>New Year <em>2027</em></h1>
     </div>
     <div class="teams">
@@ -219,7 +219,7 @@
         <div class="tombala-ball" id="tombala-ball">❄️</div>
         <div style="flex:1; min-width:240px;">
           <div style="font-size:0.78rem; font-weight:800; color:var(--gold-light); text-transform:uppercase; letter-spacing:0.08em;" id="bingo-clue-tag">Press "Draw Next Clue" to roll the frosty Tombala ball</div>
-          <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Match the general B2 vocabulary or culture clue to the right tile on your three-row Tombala card!</div>
+          <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Match the B1+/B2 vocabulary clue to the right tile on your three-row Tombala card!</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <div id="live-answer-clock" class="live-answer-clock" role="timer" hidden>
@@ -340,8 +340,8 @@
       <div class="game-header">
         <h2>Frosty Memory</h2>
         <div class="game-header-actions">
-          <button class="btn btn-gold" id="mem-deck-a" onclick="setMemoryDeck('A')">Deck A: Everyday B2</button>
-          <button class="btn btn-ice" id="mem-deck-b" onclick="setMemoryDeck('B')">Deck B: Culture Icons</button>
+          <button class="btn btn-gold" id="mem-deck-a" onclick="setMemoryDeck('A')">Deck A: Adjectives</button>
+          <button class="btn btn-ice" id="mem-deck-b" onclick="setMemoryDeck('B')">Deck B: Verbs</button>
           <button class="btn btn-ice" id="mem-size-btn" onclick="toggleMemorySize()">📐 Size: 16 Cards</button>
           <button class="btn btn-ice" onclick="initMemory()">🔄 Restart</button>
 
@@ -367,7 +367,7 @@
       <div class="glass-panel forge-panel">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
           <span class="stat-pill">Round <span id="forge-round">1</span> / 10</span>
-          <span class="stat-pill" id="forge-cat">B2 Idiom</span>
+          <span class="stat-pill" id="forge-cat">B1+/B2 Vocabulary</span>
           <span class="stat-pill">✅ Completed: <span id="forge-done">0</span> / 10</span>
         </div>
         <div style="background:rgba(7,19,38,0.75); border-left:4px solid var(--frost-cyan); padding:13px 16px; border-radius:10px; color:var(--gold-light); font-weight:700;" id="forge-clue">Loading...</div>
@@ -395,7 +395,8 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="tombala-card.js"></script>
-<script src="games.js"></script>
+<script src="games.js?v=b1b2-356"></script>
 <script type="module" src="buzzer-host.js"></script>
 </body>
 </html>
+

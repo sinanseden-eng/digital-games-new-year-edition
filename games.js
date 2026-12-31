@@ -551,111 +551,184 @@ function animateFx(now=0) {
 }
 
 /* =====================================================================
-   2. 90-QUESTION NON-REPEATING BANK (GENERAL B2 VOCABULARY & CULTURE)
+   2. DISJOINT GENERAL B1+/B2 GAME QUESTION BANKS
    ===================================================================== */
 const Q_BANK = [
-  {"id":1,"tag":"vocab_everyday","tier":1,"q":"The café is always packed on Saturday mornings. What does packed mean here?","opts":["very crowded","extremely expensive","newly decorated","completely silent"],"ans":0,"exp":"Packed describes a place full of people.","hint":"There is hardly any room to move."},
-  {"id":2,"tag":"vocab_everyday","tier":1,"q":"I was ______ when I realised my lost phone was safely in my bag.","opts":["relieved","jealous","furious","guilty"],"ans":0,"exp":"Relieved means no longer worried after a problem ends.","hint":"The worry disappears."},
-  {"id":3,"tag":"vocab_everyday","tier":1,"q":"This jacket is stylish, but at that price it isn't ______ for me.","opts":["affordable","comfortable","available","suitable"],"ans":0,"exp":"Affordable means not too expensive for someone's budget.","hint":"Think about being able to pay."},
-  {"id":4,"tag":"vocab_everyday","tier":1,"q":"My neighbour always offers to help carry heavy shopping bags. She's very ______.","opts":["considerate","careless","impatient","selfish"],"ans":0,"exp":"Considerate people think about other people's needs.","hint":"She thinks about others."},
-  {"id":5,"tag":"vocab_everyday","tier":1,"q":"After cycling all afternoon, we were absolutely ______ and ready for bed.","opts":["exhausted","delighted","embarrassed","confused"],"ans":0,"exp":"Exhausted means extremely tired.","hint":"You have no energy left."},
-  {"id":6,"tag":"vocab_everyday","tier":1,"q":"The instructions were so ______ that we assembled the shelf in ten minutes.","opts":["straightforward","complicated","vague","misleading"],"ans":0,"exp":"Straightforward means easy to understand or do.","hint":"There was nothing difficult about the instructions."},
-  {"id":7,"tag":"vocab_everyday","tier":1,"q":"Our hotel was a short walk from the station, which was really ______.","opts":["convenient","isolated","ordinary","unpleasant"],"ans":0,"exp":"Convenient means useful and easy to access or arrange.","hint":"It made the journey easier."},
-  {"id":8,"tag":"vocab_everyday","tier":2,"q":"When nobody spoke at the party, an ______ silence filled the room.","opts":["awkward","peaceful","pleasant","relaxing"],"ans":0,"exp":"Awkward describes an uncomfortable social situation.","hint":"Nobody knew what to say."},
-  {"id":9,"tag":"vocab_everyday","tier":2,"q":"Mia refuses to change her mind even when everyone proves her wrong. She's ______.","opts":["stubborn","flexible","generous","sensible"],"ans":0,"exp":"Stubborn means unwilling to change your mind.","hint":"She will not listen to other opinions."},
-  {"id":10,"tag":"vocab_everyday","tier":2,"q":"The new restaurant was fully booked, so we needed a ______.","opts":["reservation","receipt","refund","discount"],"ans":0,"exp":"A reservation is an arrangement to keep a table or place for you.","hint":"Book ahead next time."},
-  {"id":11,"tag":"vocab_everyday","tier":2,"q":"We all laughed at the costume, but Leo felt ______ because everyone was looking at him.","opts":["embarrassed","determined","confident","grateful"],"ans":0,"exp":"Embarrassed means feeling uncomfortable or ashamed in front of others.","hint":"He wished nobody were looking."},
-  {"id":12,"tag":"vocab_everyday","tier":2,"q":"I bought these shoes yesterday, but they're damaged. I'd like a ______, please.","opts":["refund","reward","fine","fare"],"ans":0,"exp":"A refund is money returned after a purchase.","hint":"You want your money back."},
-  {"id":13,"tag":"vocab_everyday","tier":2,"q":"Don't worry about the stain; it's only ______ and will wash out easily.","opts":["temporary","permanent","valuable","serious"],"ans":0,"exp":"Temporary means lasting for only a limited time.","hint":"It won't stay forever."},
-  {"id":14,"tag":"vocab_everyday","tier":2,"q":"I'm looking for a ______ laptop that won't keep breaking down.","opts":["reliable","fashionable","delicate","ordinary"],"ans":0,"exp":"Reliable things work as expected and can be depended on.","hint":"It should keep working."},
-  {"id":15,"tag":"vocab_everyday","tier":3,"q":"We didn't plan to go to the cinema. It was a completely ______ decision.","opts":["spontaneous","deliberate","predictable","routine"],"ans":0,"exp":"Spontaneous decisions are made without planning.","hint":"It happened on the spur of the moment."},
-  {"id":16,"tag":"vocab_everyday","tier":3,"q":"After a long day of noisy shops, a quiet evening at home sounded ______.","opts":["appealing","exhausting","irritating","demanding"],"ans":0,"exp":"Appealing means attractive or enjoyable to think about.","hint":"It sounds like something you would like."},
-  {"id":17,"tag":"vocab_everyday","tier":3,"q":"I knew the route was long, but the beautiful views made the hike ______.","opts":["worthwhile","pointless","unbearable","unsuitable"],"ans":0,"exp":"Worthwhile means worth the time or effort spent.","hint":"The reward made the effort worth it."},
-  {"id":18,"tag":"vocab_everyday","tier":3,"q":"The speaker was so ______ that the audience stayed interested for the whole hour.","opts":["engaging","dull","distant","defensive"],"ans":0,"exp":"Engaging means interesting and able to hold someone's attention.","hint":"Nobody got bored."},
-  {"id":19,"tag":"vocab_everyday","tier":3,"q":"The queue kept getting longer, and the customers grew increasingly ______.","opts":["impatient","grateful","cheerful","relaxed"],"ans":0,"exp":"Impatient means annoyed because you have to wait.","hint":"They wanted things to happen faster."},
-  {"id":20,"tag":"vocab_everyday","tier":3,"q":"The comedy show was ______; I laughed so hard my stomach hurt.","opts":["hilarious","gloomy","disappointing","predictable"],"ans":0,"exp":"Hilarious means extremely funny.","hint":"It made you laugh a lot."},
-  {"id":21,"tag":"vocab_b2","tier":1,"q":"The scenery from the top of the mountain was so beautiful that we stopped talking. It was ______.","opts":["breathtaking","ordinary","crowded","uncomfortable"],"ans":0,"exp":"Breathtaking means extremely impressive or beautiful.","hint":"The view took your breath away."},
-  {"id":22,"tag":"vocab_b2","tier":1,"q":"I can't hear the teacher because the constant notifications are so ______.","opts":["distracting","reassuring","refreshing","inspiring"],"ans":0,"exp":"Distracting things take your attention away from what matters.","hint":"You cannot concentrate."},
-  {"id":23,"tag":"vocab_b2","tier":1,"q":"She is very ______ to finish her first marathon, even when training gets tough.","opts":["determined","indifferent","hesitant","unwilling"],"ans":0,"exp":"Determined means strongly wanting to achieve something.","hint":"She refuses to give up."},
-  {"id":24,"tag":"vocab_b2","tier":1,"q":"The little guesthouse had a warm, friendly ______ that made us feel at home.","opts":["atmosphere","appointment","agreement","advertisement"],"ans":0,"exp":"Atmosphere is the feeling or mood of a place.","hint":"Think about the way a place feels."},
-  {"id":25,"tag":"vocab_b2","tier":1,"q":"The new video game is so ______ that I keep wanting to play another round.","opts":["addictive","outdated","confusing","ordinary"],"ans":0,"exp":"Addictive describes something you find hard to stop doing.","hint":"Just one more round!"},
-  {"id":26,"tag":"vocab_b2","tier":1,"q":"Our coach gave us some ______ advice before the match: stay calm and work together.","opts":["valuable","useless","inaccurate","irrelevant"],"ans":0,"exp":"Valuable advice is useful and important.","hint":"The advice helped."},
-  {"id":27,"tag":"vocab_b2","tier":1,"q":"The trip was ______; we'll still be talking about it in ten years.","opts":["memorable","forgettable","routine","temporary"],"ans":0,"exp":"Memorable means worth remembering for a long time.","hint":"You won't forget it."},
-  {"id":28,"tag":"vocab_b2","tier":2,"q":"You can change the date of your ticket without paying extra. The booking is ______.","opts":["flexible","permanent","strict","limited"],"ans":0,"exp":"Flexible arrangements can be changed to suit your needs.","hint":"The date is not fixed."},
-  {"id":29,"tag":"vocab_b2","tier":2,"q":"The directions I received were so ______ that I couldn't tell which bus I needed.","opts":["vague","precise","detailed","clear"],"ans":0,"exp":"Vague information is not clear or specific enough.","hint":"It lacks important details."},
-  {"id":30,"tag":"vocab_b2","tier":2,"q":"The room was full of strangers, but our friendly host immediately put us ______.","opts":["at ease","under pressure","on hold","in charge"],"ans":0,"exp":"Put someone at ease means make them feel comfortable and relaxed.","hint":"The host helped everyone relax."},
-  {"id":31,"tag":"vocab_b2","tier":2,"q":"We need to take our own food because there are very few shops in this ______ village.","opts":["remote","central","busy","coastal"],"ans":0,"exp":"Remote means far away from towns or other places.","hint":"It is difficult to reach."},
-  {"id":32,"tag":"vocab_b2","tier":2,"q":"The documentary was very ______; it made me question my everyday habits.","opts":["thought-provoking","irrelevant","shallow","monotonous"],"ans":0,"exp":"Thought-provoking describes something that makes you think deeply.","hint":"It made you reflect."},
-  {"id":33,"tag":"vocab_b2","tier":2,"q":"I was ______ by all the choices on the menu and couldn't decide what to order.","opts":["overwhelmed","satisfied","relieved","convinced"],"ans":0,"exp":"Overwhelmed means feeling there is too much to deal with.","hint":"There were too many choices."},
-  {"id":34,"tag":"vocab_b2","tier":2,"q":"He forgot my birthday, but I knew it wasn't ______. He'd simply been busy.","opts":["intentional","reasonable","avoidable","expected"],"ans":0,"exp":"Intentional means done on purpose.","hint":"It was an accident."},
-  {"id":35,"tag":"vocab_b2","tier":3,"q":"It's a busy weekend, so booking your train tickets in ______ is a good idea.","opts":["advance","return","private","person"],"ans":0,"exp":"In advance means before something happens or is needed.","hint":"Buy them before you travel."},
-  {"id":36,"tag":"vocab_b2","tier":3,"q":"The coach was ______: she understood why I was nervous and helped me practise.","opts":["reassuring","judgemental","unpredictable","aggressive"],"ans":0,"exp":"Reassuring means making someone feel less worried.","hint":"She helped calm your nerves."},
-  {"id":37,"tag":"culture_tr","tier":1,"q":"In which Turkish province is the 11,000-year-old site of Göbeklitepe located?","opts":["Şanlıurfa","Konya","Nevşehir","Mardin"],"ans":0,"exp":"Göbeklitepe in Şanlıurfa is one of the world’s oldest known temple complexes.","hint":"A southeastern city also famous for Balıklıgöl."},
-  {"id":38,"tag":"culture_tr","tier":1,"q":"Which Turkish scientist won the 2015 Nobel Prize in Chemistry for DNA repair?","opts":["Prof. Dr. Aziz Sancar","Cahit Arf","Oktay Sinanoğlu","Gazi Yaşargil"],"ans":0,"exp":"Aziz Sancar won the 2015 Nobel Prize in Chemistry for mapping cellular DNA repair.","hint":"He was born in Savur, Mardin."},
-  {"id":39,"tag":"culture_tr","tier":1,"q":"What is the highest mountain peak in Türkiye (5,137 m)?","opts":["Mount Ağrı (Ararat)","Mount Erciyes","Mount Uludağ","Mount Kaçkar"],"ans":0,"exp":"Mount Ağrı (Ağrı Dağı) in eastern Türkiye is the country’s highest peak.","hint":"Located in the far east of Türkiye."},
-  {"id":40,"tag":"culture_tr","tier":1,"q":"Which classic Turkish family board game is played across Türkiye every New Year’s Eve?","opts":["Tombala","Okey 101","Mangala","Backgammon"],"ans":0,"exp":"Tombala (Turkish Bingo) is the most iconic New Year’s Eve family game in Türkiye.","hint":"You shout \"Çinko!\" when you finish a row."},
-  {"id":41,"tag":"culture_tr","tier":1,"q":"Türkiye’s women’s national volleyball team (\"Filenin Sultanları\") won which major title in 2023?","opts":["CEV European Championship","Winter Olympics","Copa América","Wimbledon"],"ans":0,"exp":"Filenin Sultanları won both the 2023 FIVB Nations League and the 2023 European Championship.","hint":"They defeated Serbia in a thrilling 5-set final in Brussels."},
-  {"id":42,"tag":"culture_tr","tier":1,"q":"Which region of Türkiye is famous worldwide for its \"fairy chimneys\" (Peri Bacaları)?","opts":["Cappadocia","Bodrum","Rize","Edirne"],"ans":0,"exp":"Cappadocia in Central Anatolia is famous for volcanic rock formations and hot-air balloons.","hint":"Nevşehir and Göreme are right in the heart of it."},
-  {"id":43,"tag":"culture_tr","tier":2,"q":"Who won the 2003 Eurovision Song Contest for Türkiye with \"Everyway That I Can\"?","opts":["Sertab Erener","Tarkan","Hadise","Sezen Aksu"],"ans":0,"exp":"Sertab Erener won Eurovision 2003 in Riga with \"Everyway That I Can\".","hint":"Her victory brought the 2004 Eurovision contest to Istanbul."},
-  {"id":44,"tag":"culture_tr","tier":2,"q":"Which legendary Turkish weightlifter was nicknamed \"Pocket Hercules\" (Cep Herkülü)?","opts":["Naim Süleymanoğlu","Hamza Yerlikaya","Mete Gazoz","Taha Akgül"],"ans":0,"exp":"Naim Süleymanoğlu won three consecutive Olympic gold medals and broke 46 world records.","hint":"A hit Turkish biopic film was made about his life in 2019."},
-  {"id":45,"tag":"culture_tr","tier":2,"q":"Which Turkish novelist won the 2006 Nobel Prize in Literature?","opts":["Orhan Pamuk","Sabahattin Ali","Yaşar Kemal","Elif Şafak"],"ans":0,"exp":"Orhan Pamuk became the first Turkish Nobel laureate in 2006.","hint":"He wrote \"My Name Is Red\" and \"Snow\"."},
-  {"id":46,"tag":"culture_tr","tier":2,"q":"Which of these is NOT one of the three suspension bridges across the Istanbul Bosphorus?","opts":["Osmangazi Bridge","15 July Martyrs Bridge","Fatih Sultan Mehmet Bridge","Yavuz Sultan Selim Bridge"],"ans":0,"exp":"The Osmangazi Bridge crosses the Gulf of İzmit, not the Bosphorus Strait.","hint":"One of these crosses the Gulf of İzmit on the way to Bursa."},
-  {"id":47,"tag":"culture_tr","tier":2,"q":"Which beloved Anatolian rock musician hosted \"7’den 77’ye\" and sang \"Dağlar Dağlar\"?","opts":["Barış Manço","Cem Karaca","Erkin Koray","Haluk Levent"],"ans":0,"exp":"Barış Manço was a cultural icon whose songs and TV program united generations.","hint":"Famous for his long hair, rings, and \"Adam Olacak Çocuk\"."},
-  {"id":48,"tag":"culture_tr","tier":3,"q":"Mimar Sinan famously called which mosque in Edirne his \"masterpiece\" (ustalık eserim)?","opts":["Selimiye Mosque","Süleymaniye Mosque","Şehzade Mosque","Blue Mosque"],"ans":0,"exp":"Completed in 1575 in Edirne, the Selimiye Mosque is a UNESCO World Heritage Site.","hint":"Built for Sultan Selim II in Edirne."},
-  {"id":49,"tag":"culture_world","tier":1,"q":"In Spain, people eat 12 of which fruit at midnight on New Year’s Eve for good luck?","opts":["Grapes","Olives","Cherries","Figs"],"ans":0,"exp":"Spaniards eat 12 lucky grapes—one for each chime of the clock at midnight.","hint":"Small, round fruits that grow in bunches."},
-  {"id":50,"tag":"culture_world","tier":1,"q":"Which major city’s Harbour Bridge is among the very first in the world to celebrate New Year’s fireworks?","opts":["Sydney","London","New York","Rio de Janeiro"],"ans":0,"exp":"Because of its eastern time zone, Sydney, Australia welcomes the New Year hours before Europe.","hint":"Located right next to a famous white-sailed Opera House."},
-  {"id":51,"tag":"culture_world","tier":1,"q":"Who wrote the dystopian classic novel \"1984\"?","opts":["George Orwell","William Shakespeare","Charles Dickens","J.K. Rowling"],"ans":0,"exp":"George Orwell published \"1984\" in 1949, introducing \"Big Brother\".","hint":"He also wrote \"Animal Farm\"."},
-  {"id":52,"tag":"culture_world","tier":1,"q":"What is the capital city of Japan?","opts":["Tokyo","Kyoto","Osaka","Seoul"],"ans":0,"exp":"Tokyo has been Japan’s capital since 1868.","hint":"Famous for Shibuya Crossing."},
-  {"id":53,"tag":"culture_world","tier":2,"q":"In Japan’s \"Joya no Kane\" New Year tradition, how many times are Buddhist temple bells rung?","opts":["108 times","12 times","50 times","365 times"],"ans":0,"exp":"Bells ring 108 times to symbolize cleansing the 108 earthly desires.","hint":"Just over one hundred."},
-  {"id":54,"tag":"culture_world","tier":2,"q":"Who wrote the famous tragedies \"Hamlet\", \"Macbeth\", and \"Romeo and Juliet\"?","opts":["William Shakespeare","Victor Hugo","Leo Tolstoy","Jane Austen"],"ans":0,"exp":"English playwright William Shakespeare wrote all three plays.","hint":"Known as the Bard of Avon."},
-  {"id":55,"tag":"culture_world","tier":2,"q":"In Türkiye and Greece, smashing which fruit on the doorstep at New Year symbolizes abundance?","opts":["Pomegranate","Watermelon","Lemon","Peach"],"ans":0,"exp":"Smashing a pomegranate (nar kırmak) spreads its many seeds to symbolize prosperity.","hint":"Filled with hundreds of ruby-red seeds."},
-  {"id":56,"tag":"culture_world","tier":2,"q":"Which South American country is home to the ancient Incan citadel of Machu Picchu?","opts":["Peru","Brazil","Argentina","Chile"],"ans":0,"exp":"Machu Picchu sits high in the Andes Mountains of Peru.","hint":"Its capital is Lima."},
-  {"id":57,"tag":"culture_world","tier":3,"q":"What is the capital city of Australia?","opts":["Canberra","Sydney","Melbourne","Brisbane"],"ans":0,"exp":"Canberra was chosen as Australia’s capital in 1908 as a compromise between Sydney and Melbourne.","hint":"Careful—it is NOT Sydney or Melbourne!"},
-  {"id":58,"tag":"culture_world","tier":3,"q":"In which Italian city did the European Renaissance famously begin in the 14th century?","opts":["Florence","Venice","Milan","Naples"],"ans":0,"exp":"Florence (Firenze), backed by the Medici family, was the birthplace of the Renaissance.","hint":"Home to Michelangelo’s David."},
-  {"id":59,"tag":"science_tech","tier":1,"q":"What is the chemical symbol for Gold on the periodic table?","opts":["Au","Ag","Gd","Go"],"ans":0,"exp":"\"Au\" comes from the Latin word for gold, \"aurum\".","hint":"Ag is silver; gold starts with A-u."},
-  {"id":60,"tag":"science_tech","tier":1,"q":"Which process allows green plants to turn sunlight into chemical energy?","opts":["Photosynthesis","Evaporation","Respiration","Gravity"],"ans":0,"exp":"Photosynthesis converts light, water, and CO₂ into glucose and oxygen.","hint":"\"Photo\" means light, \"synthesis\" means putting together."},
-  {"id":61,"tag":"science_tech","tier":2,"q":"Who was the first person to win two Nobel Prizes in two different sciences (Physics & Chemistry)?","opts":["Marie Curie","Albert Einstein","Isaac Newton","Nikola Tesla"],"ans":0,"exp":"Marie Curie won the Nobel Prize in Physics (1903) and Chemistry (1911).","hint":"She discovered polonium and radium."},
-  {"id":62,"tag":"science_tech","tier":2,"q":"Which space telescope launched in 2021 captures deep infrared images of the early universe?","opts":["James Webb Space Telescope","Apollo 11","Voyager 2","Sputnik 1"],"ans":0,"exp":"The James Webb Space Telescope (JWST) observes distant galaxies in infrared light.","hint":"It has a famous golden hexagonal mirror."},
-  {"id":63,"tag":"science_tech","tier":2,"q":"Which British mathematician is known as the father of theoretical computer science and AI?","opts":["Alan Turing","Charles Darwin","Alexander Fleming","Galileo Galilei"],"ans":0,"exp":"Alan Turing formalized computation and proposed the famous Turing Test.","hint":"Featured in the movie \"The Imitation Game\"."},
-  {"id":64,"tag":"science_tech","tier":2,"q":"Which 17th-century Italian astronomer improved the telescope and discovered Jupiter’s four largest moons?","opts":["Galileo Galilei","Johannes Kepler","Archimedes","Louis Pasteur"],"ans":0,"exp":"Galileo Galilei observed Jupiter’s moons in 1610, transforming astronomy.","hint":"Queen mentions his name in \"Bohemian Rhapsody\"!"},
-  {"id":65,"tag":"science_tech","tier":3,"q":"Which planet in our solar system rotates on its side at an extreme 98-degree tilt?","opts":["Uranus","Mars","Venus","Mercury"],"ans":0,"exp":"Uranus is an ice giant that effectively rolls around the Sun on its side.","hint":"The seventh planet from the Sun."},
-  {"id":66,"tag":"science_tech","tier":3,"q":"What is the spiral-ladder shape of a DNA molecule called?","opts":["Double helix","Triple ring","Carbon prism","Ionic lattice"],"ans":0,"exp":"DNA consists of two complementary strands twisted into a double helix.","hint":"Two intertwined spirals."},
-  {"id":67,"tag":"vocab_b2","tier":3,"q":"Joining a music club helped me meet ______ people who shared my interests.","opts":["like-minded","absent-minded","short-tempered","narrow-minded"],"ans":0,"exp":"Like-minded people share similar opinions or interests.","hint":"They are interested in the same things."},
-  {"id":68,"tag":"vocab_b2","tier":3,"q":"He made a ______ remark about my outfit and really hurt my feelings.","opts":["tactless","thoughtful","complimentary","encouraging"],"ans":0,"exp":"Tactless means saying something without considering its effect on others.","hint":"He did not think before speaking."},
-  {"id":69,"tag":"vocab_b2","tier":3,"q":"Even though the delay was frustrating, she remained ______ and waited for the next train.","opts":["composed","reckless","furious","panicked"],"ans":0,"exp":"Composed means calm and in control of your emotions.","hint":"She kept her cool."},
-  {"id":70,"tag":"vocab_b2","tier":3,"q":"Nobody had predicted the sudden attention when the video went viral; it was an ______ consequence.","opts":["unforeseen","planned","predictable","expected"],"ans":0,"exp":"Unforeseen means not expected or predicted in advance.","hint":"She had not expected this consequence."},
-  {"id":71,"tag":"idioms_phrasal","tier":1,"q":"We have no milk left. We've ______ it.","opts":["run out of","looked after","come across","put up with"],"ans":0,"exp":"Run out of means use all of something so none is left.","hint":"The milk is finished."},
-  {"id":72,"tag":"idioms_phrasal","tier":1,"q":"I haven't seen Sara for months. Let's meet for coffee and ______.","opts":["catch up","give up","turn up","break up"],"ans":0,"exp":"Catch up means talk about what has happened since you last met.","hint":"Share your news."},
-  {"id":73,"tag":"idioms_phrasal","tier":1,"q":"We had to ______ the picnic because of the heavy rain.","opts":["call off","bring up","carry on","join in"],"ans":0,"exp":"Call off means cancel an arranged event.","hint":"The picnic won't take place."},
-  {"id":74,"tag":"idioms_phrasal","tier":1,"q":"The first joke helped ______ at our party, and soon everyone was talking.","opts":["break the ice","keep a secret","miss the boat","take a risk"],"ans":0,"exp":"Break the ice means help people relax in a new social situation.","hint":"It ends the uncomfortable silence."},
-  {"id":75,"tag":"idioms_phrasal","tier":1,"q":"Ben was disappointed about losing, so we tried to ______ him.","opts":["cheer up","let down","show off","turn down"],"ans":0,"exp":"Cheer someone up means make them feel happier.","hint":"Help him feel better."},
-  {"id":76,"tag":"idioms_phrasal","tier":1,"q":"I didn't understand the word, so I decided to ______ in a dictionary.","opts":["look it up","put it off","give it away","take it back"],"ans":0,"exp":"Look something up means search for information about it.","hint":"Use a dictionary."},
-  {"id":77,"tag":"idioms_phrasal","tier":1,"q":"The concert tickets were expensive, but I decided to ______ and buy one.","opts":["take a chance","make a mistake","keep a secret","break a promise"],"ans":0,"exp":"Take a chance means try something even when there is some risk.","hint":"You decide to risk it."},
-  {"id":78,"tag":"idioms_phrasal","tier":2,"q":"Our coach told us to ______ instead of letting one defeat ruin the season.","opts":["keep going","give in","back out","fall behind"],"ans":0,"exp":"Keep going means continue despite a difficulty.","hint":"Do not stop."},
-  {"id":79,"tag":"idioms_phrasal","tier":2,"q":"I promised to help with the party, and I always ______.","opts":["keep my word","lose my temper","change the subject","miss my chance"],"ans":0,"exp":"Keep your word means do what you promised to do.","hint":"Think of being trustworthy."},
-  {"id":80,"tag":"idioms_phrasal","tier":2,"q":"When I got the lead role in the play, I was ______ for the rest of the day.","opts":["on cloud nine","under the weather","out of touch","at a loss"],"ans":0,"exp":"On cloud nine means extremely happy.","hint":"You feel as if you are floating."},
-  {"id":81,"tag":"idioms_phrasal","tier":2,"q":"The maths puzzle looked difficult, but it turned out to be ______.","opts":["a piece of cake","a long shot","a close call","a blessing in disguise"],"ans":0,"exp":"A piece of cake means very easy.","hint":"It required little effort."},
-  {"id":82,"tag":"idioms_phrasal","tier":2,"q":"The offer was tempting, but I ______ because I already had other plans.","opts":["turned it down","took it up","passed it on","brought it up"],"ans":0,"exp":"Turn something down means refuse an offer or invitation.","hint":"You said no."},
-  {"id":83,"tag":"idioms_phrasal","tier":2,"q":"We finally managed to ______ a solution that worked for everyone.","opts":["come up with","get away with","run out of","look down on"],"ans":0,"exp":"Come up with means think of an idea or solution.","hint":"You invented a plan."},
-  {"id":84,"tag":"idioms_phrasal","tier":2,"q":"Mert and I disagree sometimes, but we generally ______ each other very well.","opts":["get along with","look up to","catch up with","fall out with"],"ans":0,"exp":"Get along with means have a friendly relationship.","hint":"You enjoy each other's company."},
-  {"id":85,"tag":"idioms_phrasal","tier":3,"q":"I was about to give up on learning guitar, but I decided to ______ for another month.","opts":["stick with it","brush it off","turn it away","let it go"],"ans":0,"exp":"Stick with something means continue doing it despite difficulties.","hint":"Give it more time."},
-  {"id":86,"tag":"idioms_phrasal","tier":3,"q":"When our teacher asked for volunteers, everyone ______ until Elif finally raised her hand.","opts":["kept quiet","lost track","made a fuss","took a break"],"ans":0,"exp":"Keep quiet means remain silent.","hint":"No one said anything."},
-  {"id":87,"tag":"idioms_phrasal","tier":3,"q":"I accidentally told Leyla about the surprise party. I really ______!","opts":["let the cat out of the bag","hit the nail on the head","broke the ice","kept it under wraps"],"ans":0,"exp":"Let the cat out of the bag means reveal a secret accidentally.","hint":"You spoiled the surprise."},
-  {"id":88,"tag":"idioms_phrasal","tier":3,"q":"I had so much fun with my cousins that I ______ time and missed the last bus.","opts":["lost track of","made room for","took care of","got rid of"],"ans":0,"exp":"Lose track of time means stop noticing how much time has passed.","hint":"You forgot to check the clock."},
-  {"id":89,"tag":"idioms_phrasal","tier":3,"q":"We can finish the project faster if we ______ and divide the tasks fairly.","opts":["pull together","stand out","fall apart","back down"],"ans":0,"exp":"Pull together means work as a team towards a shared goal.","hint":"Cooperation is the key."},
-  {"id":90,"tag":"idioms_phrasal","tier":3,"q":"I was nervous about the climbing wall at first, but once I ______, I couldn't wait to try it again.","opts":["got the hang of it","ran out of time","took it for granted","made up my mind"],"ans":0,"exp":"Get the hang of something means learn how to do it through practice.","hint":"It starts to feel easier."}
+  {"id":1,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Finishing her first marathon was a great ______ for Maya.","opts":["achievement","argument","accident","appointment"],"ans":0,"exp":"achievement: Something successful that you have done through effort.","hint":"Something successful that you have done through effort."},
+  {"id":2,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"I felt ______ before my interview because I was worried it would go badly.","opts":["anxious","amused","proud","cheerful"],"ans":0,"exp":"anxious: Worried about what might happen.","hint":"Worried about what might happen."},
+  {"id":3,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We need to ______ a meeting for next Friday; can you find a time for everyone?","opts":["arrange","cancel","attend","forget"],"ans":0,"exp":"arrange: Organise or plan something.","hint":"Organise or plan something."},
+  {"id":4,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"His positive ______ towards learning helped him enjoy even difficult lessons.","opts":["attitude","address","appearance","arrival"],"ans":0,"exp":"attitude: A way of thinking or feeling about something.","hint":"A way of thinking or feeling about something."},
+  {"id":5,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The bright window display is designed to ______ customers into the shop.","opts":["attract","ignore","prevent","separate"],"ans":0,"exp":"attract: Draw people's attention or interest.","hint":"Draw people's attention or interest."},
+  {"id":6,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"She tries to keep a healthy ______ between schoolwork and free time.","opts":["balance","distance","difference","border"],"ans":0,"exp":"balance: A situation in which things receive appropriate attention.","hint":"A situation in which things receive appropriate attention."},
+  {"id":7,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We will ______ your success with a family dinner tonight.","opts":["celebrate","complain","compete","collect"],"ans":0,"exp":"celebrate: Do something special to mark a happy event.","hint":"Do something special to mark a happy event."},
+  {"id":8,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Before buying a laptop, ______ the prices in several shops.","opts":["compare","confirm","collect","connect"],"ans":0,"exp":"compare: Look at two or more things to find similarities and differences.","hint":"Look at two or more things to find similarities and differences."},
+  {"id":9,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"I respect your opinion, but I ______ with your conclusion.","opts":["disagree","depend","deal","dream"],"ans":0,"exp":"disagree: Have a different opinion.","hint":"Have a different opinion."},
+  {"id":10,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Water and sleep are ______ for good health; we cannot do without them.","opts":["essential","optional","temporary","ordinary"],"ans":0,"exp":"essential: Completely necessary.","hint":"Completely necessary."},
+  {"id":11,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The tune sounded ______, as if I had heard it many times before.","opts":["familiar","foreign","silent","rare"],"ans":0,"exp":"familiar: Known or easily recognised.","hint":"Known or easily recognised."},
+  {"id":12,"game":"billionaire","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"She was ______ enough to share her last slice of pizza with me.","opts":["generous","greedy","strict","rude"],"ans":0,"exp":"generous: Willing to give or share.","hint":"Willing to give or share."},
+  {"id":13,"game":"billionaire","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"The young pianist gave an ______ performance that amazed the audience.","opts":["impressive","ordinary","dreadful","careless"],"ans":0,"exp":"impressive: Making people admire something.","hint":"Making people admire something."},
+  {"id":14,"game":"billionaire","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"Please ______ us if the train is cancelled, so we can change our plans.","opts":["inform","refuse","contain","hide"],"ans":0,"exp":"inform: Give someone information.","hint":"Give someone information."},
+  {"id":15,"game":"billionaire","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"With the sky so dark, it is ______ to rain soon.","opts":["likely","unusual","impossible","unclear"],"ans":0,"exp":"likely: Probably going to happen.","hint":"Probably going to happen."},
+  {"id":16,"game":"billionaire","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"Did you ______ that the bakery has changed its name?","opts":["notice","imagine","invent","announce"],"ans":0,"exp":"notice: Become aware of something by seeing or hearing it.","hint":"Become aware of something by seeing or hearing it."},
+  {"id":17,"game":"billionaire","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"The exchange programme gives students an ______ to study abroad.","opts":["opportunity","excuse","instruction","obligation"],"ans":0,"exp":"opportunity: A chance to do something.","hint":"A chance to do something."},
+  {"id":18,"game":"billionaire","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"It looked like an ______ notebook, with nothing special about it.","opts":["ordinary","luxurious","unusual","remarkable"],"ans":0,"exp":"ordinary: Normal, not special or unusual.","hint":"Normal, not special or unusual."},
+  {"id":19,"game":"billionaire","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"She has an ______ goal: to open her own restaurant before she turns thirty.","opts":["ambitious","modest","accidental","pointless"],"ans":0,"exp":"ambitious: Showing a strong desire to achieve something difficult.","hint":"Showing a strong desire to achieve something difficult."},
+  {"id":20,"game":"billionaire","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"Don't ______ the shop is closed just because the lights are off; check the opening hours.","opts":["assume","deny","announce","prove"],"ans":0,"exp":"assume: Accept something as true without proof.","hint":"Accept something as true without proof."},
+  {"id":21,"game":"billionaire","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"Wear ______ clothing for your interview: a neat shirt and trousers rather than beachwear.","opts":["appropriate","unsuitable","informal","ridiculous"],"ans":0,"exp":"appropriate: Suitable for a particular situation.","hint":"Suitable for a particular situation."},
+  {"id":22,"game":"billionaire","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"The photographer managed to ______ the exact moment the fireworks began.","opts":["capture","erase","avoid","destroy"],"ans":0,"exp":"capture: Record something in a photograph, film or sound.","hint":"Record something in a photograph, film or sound."},
+  {"id":23,"game":"billionaire","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"Everyone can ______ to the discussion by sharing an idea.","opts":["contribute","interfere","object","withdraw"],"ans":0,"exp":"contribute: Give something to help a common purpose.","hint":"Give something to help a common purpose."},
+  {"id":24,"game":"billionaire","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"Looking after three young children can be physically and mentally ______.","opts":["demanding","effortless","pointless","relaxing"],"ans":0,"exp":"demanding: Needing a great deal of effort and attention.","hint":"Needing a great deal of effort and attention."},
+  {"id":25,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"You can express your opinion clearly and firmly without being rude; try to be more ______.","opts":["assertive","aggressive","hesitant","passive"],"ans":0,"exp":"assertive: Confident in expressing your rights and views respectfully.","hint":"Confident in expressing your rights and views respectfully."},
+  {"id":26,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The review only praises products from the writer's own company; it is clearly ______.","opts":["biased","balanced","neutral","objective"],"ans":0,"exp":"biased: Unfairly favouring one side.","hint":"Unfairly favouring one side."},
+  {"id":27,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Her evidence was so ______ that nearly everyone changed their opinion.","opts":["compelling","irrelevant","weak","contradictory"],"ans":0,"exp":"compelling: Very persuasive or interesting.","hint":"Very persuasive or interesting."},
+  {"id":28,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"We are becoming more ______ of how much plastic we use every day.","opts":["conscious","ignorant","careless","doubtful"],"ans":0,"exp":"conscious: Aware of something.","hint":"Aware of something."},
+  {"id":29,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The proposal was ______: it caused strong disagreement throughout the community.","opts":["controversial","routine","unanimous","unremarkable"],"ans":0,"exp":"controversial: Causing public disagreement or debate.","hint":"Causing public disagreement or debate."},
+  {"id":30,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"A report based on solid evidence from trusted sources is more ______ than an anonymous rumour.","opts":["credible","doubtful","fictional","absurd"],"ans":0,"exp":"credible: Believable and worthy of trust.","hint":"Believable and worthy of trust."},
+  {"id":31,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"He became ______ when I questioned his decision and immediately tried to justify it.","opts":["defensive","receptive","relaxed","indifferent"],"ans":0,"exp":"defensive: Quick to protect yourself from criticism.","hint":"Quick to protect yourself from criticism."},
+  {"id":32,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The message was not sent accidentally; it was a ______ choice.","opts":["deliberate","random","unintentional","careless"],"ans":0,"exp":"deliberate: Done intentionally.","hint":"Done intentionally."},
+  {"id":33,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The coach did not want one defeat to ______ the young players from trying again.","opts":["discourage","motivate","inspire","prepare"],"ans":0,"exp":"discourage: Make someone less confident or willing to do something.","hint":"Make someone less confident or willing to do something."},
+  {"id":34,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The teacher placed special ______ on clear pronunciation rather than speed.","opts":["emphasis","pressure","doubt","restriction"],"ans":0,"exp":"emphasis: Special importance or attention given to something.","hint":"Special importance or attention given to something."},
+  {"id":35,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The two accounts are ______ different; they have nothing in common.","opts":["entirely","slightly","partly","almost"],"ans":0,"exp":"entirely: Completely or totally.","hint":"Completely or totally."},
+  {"id":36,"game":"billionaire","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The plan was ______ because it relied on information that was not true.","opts":["flawed","perfect","foolproof","complete"],"ans":0,"exp":"flawed: Having a weakness or mistake.","hint":"Having a weakness or mistake."},
+  {"id":37,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We have set a monthly ______ of $100 for entertainment.","opts":["budget","salary","receipt","loan"],"ans":0,"exp":"budget: A plan for how much money you can spend.","hint":"A plan for how much money you can spend."},
+  {"id":38,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Does the hotel ______ extra for parking?","opts":["charge","lend","owe","refund"],"ans":0,"exp":"charge: Ask someone to pay a price for a service.","hint":"Ask someone to pay a price for a service."},
+  {"id":39,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"A ______ asked the shop assistant for help choosing a coat.","opts":["customer","supplier","employee","owner"],"ans":0,"exp":"customer: A person who buys goods or services.","hint":"A person who buys goods or services."},
+  {"id":40,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Students receive a 20% ______ on museum tickets, so they pay less.","opts":["discount","deposit","fine","tax"],"ans":0,"exp":"discount: A reduction in the usual price.","hint":"A reduction in the usual price."},
+  {"id":41,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"She works on Saturdays to ______ extra money.","opts":["earn","spend","waste","lose"],"ans":0,"exp":"earn: Receive money for work you do.","hint":"Receive money for work you do."},
+  {"id":42,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"His monthly ______ from his job and other sources is enough to cover living costs.","opts":["income","rent","bill","debt"],"ans":0,"exp":"income: Money received regularly.","hint":"Money received regularly."},
+  {"id":43,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"They pay $600 in ______ each month to live in the flat.","opts":["rent","profit","tip","prize"],"ans":0,"exp":"rent: Money paid regularly to use a property.","hint":"Money paid regularly to use a property."},
+  {"id":44,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Keep your ______ as proof that you paid for the shoes.","opts":["receipt","menu","passport","ticket"],"ans":0,"exp":"receipt: A document showing that payment has been made.","hint":"A document showing that payment has been made."},
+  {"id":45,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The language course has a registration ______ of $25.","opts":["fee","reward","wage","bonus"],"ans":0,"exp":"fee: Money paid for a service or professional activity.","hint":"Money paid for a service or professional activity."},
+  {"id":46,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"I'm going to ______ for a new bicycle instead of spending all my pocket money.","opts":["save up","give away","pay back","throw out"],"ans":0,"exp":"save up: Keep money gradually for a future purchase.","hint":"Keep money gradually for a future purchase."},
+  {"id":47,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"She receives a fixed monthly ______ from the company she works for.","opts":["salary","discount","fare","deposit"],"ans":0,"exp":"salary: Regular payment from an employer.","hint":"Regular payment from an employer."},
+  {"id":48,"game":"monopoly","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The online shop offers free ______, so bringing the order to your home costs nothing.","opts":["delivery","advertising","storage","membership"],"ans":0,"exp":"delivery: Taking goods to the person who ordered them.","hint":"Taking goods to the person who ordered them."},
+  {"id":49,"game":"monopoly","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"You can ______ your tickets online rather than buying them at the door.","opts":["purchase","sell","return","exchange"],"ans":0,"exp":"purchase: Buy something.","hint":"Buy something."},
+  {"id":50,"game":"monopoly","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"The shop accepts ______ by cash or card.","opts":["payment","feedback","advice","delivery"],"ans":0,"exp":"payment: Money paid for something.","hint":"Money paid for something."},
+  {"id":51,"game":"monopoly","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"The painting has increased in ______ since the artist became famous.","opts":["value","size","weight","length"],"ans":0,"exp":"value: The amount of money something is worth.","hint":"The amount of money something is worth."},
+  {"id":52,"game":"monopoly","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"They started a small ______ selling handmade candles.","opts":["business","journey","hobby","holiday"],"ans":0,"exp":"business: An organised activity that provides goods or services for money.","hint":"An organised activity that provides goods or services for money."},
+  {"id":53,"game":"monopoly","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"After borrowing money from the bank, he spent years paying off his ______.","opts":["debt","bonus","profit","salary"],"ans":0,"exp":"debt: Money that you owe to someone.","hint":"Money that you owe to someone."},
+  {"id":54,"game":"monopoly","category":"","level":"B1+","tier":2,"tag":"vocab_everyday","q":"We booked six months in ______ so we could get the cheapest tickets.","opts":["advance","return","charge","detail"],"ans":0,"exp":"advance: Before a planned event or time.","hint":"Before a planned event or time."},
+  {"id":55,"game":"monopoly","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"For many families, electricity is a major monthly ______.","opts":["expense","earning","reward","saving"],"ans":0,"exp":"expense: Money that must be spent.","hint":"Money that must be spent."},
+  {"id":56,"game":"monopoly","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"We paid a small ______ to reserve the apartment and will pay the rest later.","opts":["deposit","fine","profit","tip"],"ans":0,"exp":"deposit: An initial payment to reserve or secure something.","hint":"An initial payment to reserve or secure something."},
+  {"id":57,"game":"monopoly","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"The builder gave us an ______ of the repair cost, not a final bill.","opts":["estimate","invoice","receipt","guarantee"],"ans":0,"exp":"estimate: An approximate calculation.","hint":"An approximate calculation."},
+  {"id":58,"game":"monopoly","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"The café decided to ______ in a new oven to improve its service.","opts":["invest","borrow","withdraw","owe"],"ans":0,"exp":"invest: Put money or resources into something for future benefit.","hint":"Put money or resources into something for future benefit."},
+  {"id":59,"game":"monopoly","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"After paying all its costs, the shop made a ______ of $500.","opts":["profit","loss","debt","loan"],"ans":0,"exp":"profit: Money remaining after costs have been deducted.","hint":"Money remaining after costs have been deducted."},
+  {"id":60,"game":"monopoly","category":"","level":"B2","tier":2,"tag":"vocab_b2","q":"The price was ______ for the quality of the meal; it wasn't too high.","opts":["reasonable","excessive","unfair","ridiculous"],"ans":0,"exp":"reasonable: Fair and not more than what is acceptable.","hint":"Fair and not more than what is acceptable."},
+  {"id":61,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The company's delivery van is a valuable ______ that it owns and uses for work.","opts":["asset","liability","expense","tax"],"ans":0,"exp":"asset: Something valuable owned by a person or organisation.","hint":"Something valuable owned by a person or organisation."},
+  {"id":62,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The hotel kept its prices ______ to attract guests away from similar hotels.","opts":["competitive","excessive","fixed","unaffordable"],"ans":0,"exp":"competitive: Able to compete favourably with others.","hint":"Able to compete favourably with others."},
+  {"id":63,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"A person buying food or clothing for personal use is a ______.","opts":["consumer","producer","retailer","landlord"],"ans":0,"exp":"consumer: Someone who purchases or uses goods and services.","hint":"Someone who purchases or uses goods and services."},
+  {"id":64,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Both parties signed a legally binding ______ to set out their responsibilities.","opts":["contract","receipt","brochure","advertisement"],"ans":0,"exp":"contract: A formal agreement between parties.","hint":"A formal agreement between parties."},
+  {"id":65,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The LED lighting was ______ because it saved enough electricity to justify its cost.","opts":["cost-effective","wasteful","extravagant","inefficient"],"ans":0,"exp":"cost-effective: Giving good results for the money spent.","hint":"Giving good results for the money spent."},
+  {"id":66,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The store will ______ $10 from the total because of your voucher.","opts":["deduct","add","multiply","raise"],"ans":0,"exp":"deduct: Subtract an amount from a total.","hint":"Subtract an amount from a total."},
+  {"id":67,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The firm sought ______ advice to solve its money problems.","opts":["financial","medical","legal","technical"],"ans":0,"exp":"financial: Connected with money management.","hint":"Connected with money management."},
+  {"id":68,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Rather than paying the full price today, we will pay the final ______ next month.","opts":["instalment","receipt","discount","bonus"],"ans":0,"exp":"instalment: One of several payments made over a period of time.","hint":"One of several payments made over a period of time."},
+  {"id":69,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Regular ______ keeps the elevator working and prevents breakdowns.","opts":["maintenance","demolition","neglect","replacement"],"ans":0,"exp":"maintenance: Work done to keep something in good condition.","hint":"Work done to keep something in good condition."},
+  {"id":70,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The house and surrounding land are private ______.","opts":["property","income","salary","inventory"],"ans":0,"exp":"property: Land, buildings or other possessions owned by someone.","hint":"Land, buildings or other possessions owned by someone."},
+  {"id":71,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The cinema's ticket sales are its main source of ______.","opts":["revenue","expenditure","debt","loss"],"ans":0,"exp":"revenue: Income received by a business or organisation.","hint":"Income received by a business or organisation."},
+  {"id":72,"game":"monopoly","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The small restaurant needs a ______ business model that it can maintain for years.","opts":["sustainable","temporary","short-lived","wasteful"],"ans":0,"exp":"sustainable: Able to be continued over a long period.","hint":"Able to be continued over a long period."},
+  {"id":73,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We were ______ by how quickly the children solved the puzzle.","opts":["amazed","bored","annoyed","upset"],"ans":0,"exp":"amazed: Very surprised and impressed.","hint":"Very surprised and impressed."},
+  {"id":74,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"I was ______ when my neighbour played loud music at midnight.","opts":["annoyed","delighted","relaxed","satisfied"],"ans":0,"exp":"annoyed: Slightly angry or irritated.","hint":"Slightly angry or irritated."},
+  {"id":75,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"It was ______ of her to speak in front of such a large audience despite her fear.","opts":["brave","careless","selfish","lazy"],"ans":0,"exp":"brave: Showing courage in a difficult situation.","hint":"Showing courage in a difficult situation."},
+  {"id":76,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The elephant was ______ compared with the tiny dog.","opts":["enormous","tiny","narrow","little"],"ans":0,"exp":"enormous: Extremely large.","hint":"Extremely large."},
+  {"id":77,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The students were ______ about the trip and couldn't wait to go.","opts":["enthusiastic","uninterested","reluctant","bored"],"ans":0,"exp":"enthusiastic: Showing strong interest and excitement.","hint":"Showing strong interest and excitement."},
+  {"id":78,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The bird managed to ______ through the open window.","opts":["escape","enter","remain","return"],"ans":0,"exp":"escape: Get away from a place or situation.","hint":"Get away from a place or situation."},
+  {"id":79,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"He invented an ______ for being late instead of admitting he forgot the time.","opts":["excuse","appointment","invitation","achievement"],"ans":0,"exp":"excuse: A reason given to explain a fault or failure.","hint":"A reason given to explain a fault or failure."},
+  {"id":80,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We missed the bus, but ______ a friend offered us a lift.","opts":["fortunately","unfortunately","suddenly","silently"],"ans":0,"exp":"fortunately: As a result of good luck.","hint":"As a result of good luck."},
+  {"id":81,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Please be ______ and tell me exactly what happened, even if it is embarrassing.","opts":["honest","dishonest","secretive","confused"],"ans":0,"exp":"honest: Truthful and not trying to deceive.","hint":"Truthful and not trying to deceive."},
+  {"id":82,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The project will ______ students from all three classes; everyone will have a role.","opts":["involve","exclude","reject","prevent"],"ans":0,"exp":"involve: Include someone or something as part of an activity.","hint":"Include someone or something as part of an activity."},
+  {"id":83,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Did she ______ the new timetable during the meeting, or say nothing about it?","opts":["mention","invent","deny","hide"],"ans":0,"exp":"mention: Refer to something briefly.","hint":"Refer to something briefly."},
+  {"id":84,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"I made a ______ in the address and sent the parcel to the wrong house.","opts":["mistake","decision","plan","choice"],"ans":0,"exp":"mistake: An error or something done incorrectly.","hint":"An error or something done incorrectly."},
+  {"id":85,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The school choir will ______ at the festival, singing three songs.","opts":["perform","practise","observe","attend"],"ans":0,"exp":"perform: Present music, drama or another act to an audience.","hint":"Present music, drama or another act to an audience."},
+  {"id":86,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"He was ______ enough to say please and thank you to the server.","opts":["polite","rude","impatient","arrogant"],"ans":0,"exp":"polite: Showing good manners and respect.","hint":"Showing good manners and respect."},
+  {"id":87,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Because of the storm, we had to ______ the football match until Monday.","opts":["postpone","complete","attend","begin"],"ans":0,"exp":"postpone: Arrange for something to happen at a later time.","hint":"Arrange for something to happen at a later time."},
+  {"id":88,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Wearing a helmet can help ______ serious head injuries.","opts":["prevent","cause","increase","create"],"ans":0,"exp":"prevent: Stop something from happening.","hint":"Stop something from happening."},
+  {"id":89,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Her parents were ______ of her hard work and excellent results.","opts":["proud","ashamed","jealous","doubtful"],"ans":0,"exp":"proud: Feeling satisfaction about an achievement.","hint":"Feeling satisfaction about an achievement."},
+  {"id":90,"game":"wheel","category":"","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Can you ______ a good film for us to watch tonight?","opts":["recommend","criticise","avoid","cancel"],"ans":0,"exp":"recommend: Suggest something as a good choice.","hint":"Suggest something as a good choice."},
+  {"id":91,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"A sponge can ______ water quickly.","opts":["absorb","release","produce","repel"],"ans":0,"exp":"absorb: Take in liquid, information or energy.","hint":"Take in liquid, information or energy."},
+  {"id":92,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"I was ______ when my quiet friend won the singing contest; I had never heard him sing.","opts":["astonished","unconcerned","expecting","bored"],"ans":0,"exp":"astonished: Extremely surprised.","hint":"Extremely surprised."},
+  {"id":93,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"With her training and experience, she is ______ of leading the entire project.","opts":["capable","incapable","unwilling","unaware"],"ans":0,"exp":"capable: Having the ability to do something.","hint":"Having the ability to do something."},
+  {"id":94,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Training for a marathon takes real ______ and regular effort over many months.","opts":["commitment","indifference","hesitation","distraction"],"ans":0,"exp":"commitment: A promise or willingness to give time and effort.","hint":"A promise or willingness to give time and effort."},
+  {"id":95,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"After losing the keys and missing the train, he was ______ to find a way home.","opts":["desperate","content","indifferent","unconcerned"],"ans":0,"exp":"desperate: Feeling an urgent need for something or a solution.","hint":"Feeling an urgent need for something or a solution."},
+  {"id":96,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The building work will ______ lessons with noise and delays.","opts":["disrupt","assist","restore","complete"],"ans":0,"exp":"disrupt: Interrupt something and stop it running normally.","hint":"Interrupt something and stop it running normally."},
+  {"id":97,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"She was absolutely ______ when her dream university accepted her.","opts":["ecstatic","miserable","impatient","unimpressed"],"ans":0,"exp":"ecstatic: Extremely happy and excited.","hint":"Extremely happy and excited."},
+  {"id":98,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The new system should ______ unnecessary paperwork completely.","opts":["eliminate","generate","increase","retain"],"ans":0,"exp":"eliminate: Remove something completely.","hint":"Remove something completely."},
+  {"id":99,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"To be ______, I did not enjoy the film at all.","opts":["frank","vague","secretive","doubtful"],"ans":0,"exp":"frank: Honest and direct, even about unpleasant things.","hint":"Honest and direct, even about unpleasant things."},
+  {"id":100,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Do you think you can ______ the pressure of organising an event for 300 people?","opts":["handle","escape","deny","ignore"],"ans":0,"exp":"handle: Deal with a difficult situation successfully.","hint":"Deal with a difficult situation successfully."},
+  {"id":101,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The athlete's recovery in just two weeks seemed ______; nobody expected it.","opts":["incredible","predictable","ordinary","likely"],"ans":0,"exp":"incredible: Difficult to believe because it is so remarkable.","hint":"Difficult to believe because it is so remarkable."},
+  {"id":102,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Once the bus had broken down, a delay was ______; there was no way to avoid it.","opts":["inevitable","unlikely","optional","avoidable"],"ans":0,"exp":"inevitable: Certain to happen and impossible to prevent.","hint":"Certain to happen and impossible to prevent."},
+  {"id":103,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"The musician was highly ______, inspiring a whole generation of artists.","opts":["influential","unknown","irrelevant","powerless"],"ans":0,"exp":"influential: Having a strong effect on other people or events.","hint":"Having a strong effect on other people or events."},
+  {"id":104,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"We thought the meeting was cancelled, but that was a ______; it was only moved to another room.","opts":["misunderstanding","agreement","confirmation","solution"],"ans":0,"exp":"misunderstanding: A situation in which something is interpreted incorrectly.","hint":"A situation in which something is interpreted incorrectly."},
+  {"id":105,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Living abroad gave me a new ______ on my own culture.","opts":["perspective","schedule","routine","direction"],"ans":0,"exp":"perspective: A particular way of thinking about something.","hint":"A particular way of thinking about something."},
+  {"id":106,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"He was ______ to try the unfamiliar dish and had to be persuaded.","opts":["reluctant","eager","keen","enthusiastic"],"ans":0,"exp":"reluctant: Unwilling or hesitant to do something.","hint":"Unwilling or hesitant to do something."},
+  {"id":107,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Despite several setbacks, she remained ______ and quickly recovered her confidence.","opts":["resilient","fragile","helpless","defeated"],"ans":0,"exp":"resilient: Able to recover from difficulties.","hint":"Able to recover from difficulties."},
+  {"id":108,"game":"wheel","category":"","level":"B2","tier":3,"tag":"vocab_b2","q":"Don't ______ the time needed for the climb; it may take much longer than you think.","opts":["underestimate","overstate","measure","calculate exactly"],"ans":0,"exp":"underestimate: Think something is smaller or less difficult than it really is.","hint":"Think something is smaller or less difficult than it really is."},
+  {"id":109,"game":"jeopardy","category":"People & Feelings","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Even when the plane shook, he stayed ______ and did not panic.","opts":["calm","angry","nervous","excited"],"ans":0,"exp":"calm: Relaxed and not worried.","hint":"Relaxed and not worried."},
+  {"id":110,"game":"jeopardy","category":"People & Feelings","level":"B1+","tier":1,"tag":"vocab_everyday","q":"My grandmother was ______ to see us after so many months apart.","opts":["delighted","disappointed","furious","lonely"],"ans":0,"exp":"delighted: Very pleased.","hint":"Very pleased."},
+  {"id":111,"game":"jeopardy","category":"People & Feelings","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The receptionist was ______, smiling and chatting with every visitor.","opts":["friendly","hostile","cold","unpleasant"],"ans":0,"exp":"friendly: Kind and pleasant towards other people.","hint":"Kind and pleasant towards other people."},
+  {"id":112,"game":"jeopardy","category":"People & Feelings","level":"B1+","tier":1,"tag":"vocab_everyday","q":"He felt ______ when his best friend spent all her time with someone else.","opts":["jealous","grateful","satisfied","secure"],"ans":0,"exp":"jealous: Unhappy because you fear losing someone's attention or affection.","hint":"Unhappy because you fear losing someone's attention or affection."},
+  {"id":113,"game":"jeopardy","category":"People & Feelings","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Although only sixteen, he handled the disagreement in a very ______ way, like a responsible adult.","opts":["mature","childish","silly","thoughtless"],"ans":0,"exp":"mature: Behaving in a sensible, adult way.","hint":"Behaving in a sensible, adult way."},
+  {"id":114,"game":"jeopardy","category":"People & Feelings","level":"B2","tier":3,"tag":"vocab_b2","q":"She dismissed everyone's ideas because she thought she was better than them; that was ______.","opts":["arrogant","modest","humble","courteous"],"ans":0,"exp":"arrogant: Believing that you are more important or able than others.","hint":"Believing that you are more important or able than others."},
+  {"id":115,"game":"jeopardy","category":"People & Feelings","level":"B2","tier":3,"tag":"vocab_b2","q":"The nurse was ______ towards patients who were frightened or in pain.","opts":["compassionate","cruel","indifferent","harsh"],"ans":0,"exp":"compassionate: Showing sympathy and a wish to help people who suffer.","hint":"Showing sympathy and a wish to help people who suffer."},
+  {"id":116,"game":"jeopardy","category":"People & Feelings","level":"B2","tier":3,"tag":"vocab_b2","q":"A good listener is ______ and tries to understand how the other person feels.","opts":["empathetic","judgemental","insensitive","apathetic"],"ans":0,"exp":"empathetic: Able to understand and share another person's feelings.","hint":"Able to understand and share another person's feelings."},
+  {"id":117,"game":"jeopardy","category":"People & Feelings","level":"B2","tier":3,"tag":"vocab_b2","q":"She felt ______ about her abilities and constantly needed reassurance.","opts":["insecure","assured","confident","composed"],"ans":0,"exp":"insecure: Lacking confidence in yourself.","hint":"Lacking confidence in yourself."},
+  {"id":118,"game":"jeopardy","category":"People & Feelings","level":"B2","tier":3,"tag":"vocab_b2","q":"He felt ______ after being unfairly blamed for a colleague's mistake.","opts":["resentful","thankful","content","forgiving"],"ans":0,"exp":"resentful: Feeling bitter or angry about unfair treatment.","hint":"Feeling bitter or angry about unfair treatment."},
+  {"id":119,"game":"jeopardy","category":"Everyday Life","level":"B1+","tier":1,"tag":"vocab_everyday","q":"His desk was ______, with papers and cables scattered everywhere.","opts":["messy","tidy","empty","organised"],"ans":0,"exp":"messy: Untidy or disordered.","hint":"Untidy or disordered."},
+  {"id":120,"game":"jeopardy","category":"Everyday Life","level":"B1+","tier":1,"tag":"vocab_everyday","q":"There are several parks and cafés in our ______, all within a short walk from home.","opts":["neighbourhood","country","continent","province"],"ans":0,"exp":"neighbourhood: An area around the place where someone lives.","hint":"An area around the place where someone lives."},
+  {"id":121,"game":"jeopardy","category":"Everyday Life","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Reading the news over breakfast is part of my daily ______.","opts":["routine","adventure","exception","accident"],"ans":0,"exp":"routine: A series of things you do regularly.","hint":"A series of things you do regularly."},
+  {"id":122,"game":"jeopardy","category":"Everyday Life","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We waited in a long ______ at the checkout before we could pay.","opts":["queue","crowd","circle","audience"],"ans":0,"exp":"queue: A line of people waiting for something.","hint":"A line of people waiting for something."},
+  {"id":123,"game":"jeopardy","category":"Everyday Life","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The market sells a wide ______ of fruit, from apples to mangoes.","opts":["variety","quantity","portion","weight"],"ans":0,"exp":"variety: A range of different types.","hint":"A range of different types."},
+  {"id":124,"game":"jeopardy","category":"Everyday Life","level":"B2","tier":3,"tag":"vocab_b2","q":"These hiking boots are ______ enough to last for many years.","opts":["durable","delicate","disposable","fragile"],"ans":0,"exp":"durable: Able to last a long time without breaking.","hint":"Able to last a long time without breaking."},
+  {"id":125,"game":"jeopardy","category":"Everyday Life","level":"B2","tier":3,"tag":"vocab_b2","q":"Having to fill out the same form three times was a real ______.","opts":["hassle","pleasure","privilege","reward"],"ans":0,"exp":"hassle: An annoying difficulty requiring effort.","hint":"An annoying difficulty requiring effort."},
+  {"id":126,"game":"jeopardy","category":"Everyday Life","level":"B2","tier":3,"tag":"vocab_b2","q":"The survey asked how many people live in each ______ under the same roof.","opts":["household","community","district","nation"],"ans":0,"exp":"household: All the people living together in one home.","hint":"All the people living together in one home."},
+  {"id":127,"game":"jeopardy","category":"Everyday Life","level":"B2","tier":3,"tag":"vocab_b2","q":"The map is ______: the new train line is missing.","opts":["outdated","current","up-to-date","recent"],"ans":0,"exp":"outdated: No longer suitable because it is old.","hint":"No longer suitable because it is old."},
+  {"id":128,"game":"jeopardy","category":"Everyday Life","level":"B2","tier":3,"tag":"vocab_b2","q":"A ______ jacket can be worn for hiking, work and evenings out.","opts":["versatile","specialised","limited","impractical"],"ans":0,"exp":"versatile: Useful in many different situations.","hint":"Useful in many different situations."},
+  {"id":129,"game":"jeopardy","category":"Work & Study","level":"B1+","tier":1,"tag":"vocab_everyday","q":"She will ______ for a summer job by sending her CV to the shop.","opts":["apply","resign","retire","dismiss"],"ans":0,"exp":"apply: Make a formal request for a job or opportunity.","hint":"Make a formal request for a job or opportunity."},
+  {"id":130,"game":"jeopardy","category":"Work & Study","level":"B1+","tier":1,"tag":"vocab_everyday","q":"The school records students' ______ to check who comes to class each day.","opts":["attendance","homework","progress","grades"],"ans":0,"exp":"attendance: The act of being present at an event or place.","hint":"The act of being present at an event or place."},
+  {"id":131,"game":"jeopardy","category":"Work & Study","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Could you ______ how you found the answer, step by step?","opts":["explain","guess","copy","forget"],"ans":0,"exp":"explain: Make something clear or understandable.","hint":"Make something clear or understandable."},
+  {"id":132,"game":"jeopardy","category":"Work & Study","level":"B1+","tier":1,"tag":"vocab_everyday","q":"A teaching certificate is a useful ______ for someone who wants to teach.","opts":["qualification","hobby","routine","preference"],"ans":0,"exp":"qualification: An official achievement showing a person's skills or knowledge.","hint":"An official achievement showing a person's skills or knowledge."},
+  {"id":133,"game":"jeopardy","category":"Work & Study","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Students should ______ the key topics before the exam to refresh their memory.","opts":["revise","ignore","skip","forget"],"ans":0,"exp":"revise: Study material again in preparation for a test.","hint":"Study material again in preparation for a test."},
+  {"id":134,"game":"jeopardy","category":"Work & Study","level":"B2","tier":3,"tag":"vocab_b2","q":"The two design teams will ______ on a project instead of working separately.","opts":["collaborate","compete","separate","disagree"],"ans":0,"exp":"collaborate: Work together to achieve a shared goal.","hint":"Work together to achieve a shared goal."},
+  {"id":135,"game":"jeopardy","category":"Work & Study","level":"B2","tier":3,"tag":"vocab_b2","q":"She is a ______ technician and can complete the job correctly without help.","opts":["competent","untrained","incapable","inexperienced"],"ans":0,"exp":"competent: Having enough ability to do something well.","hint":"Having enough ability to do something well."},
+  {"id":136,"game":"jeopardy","category":"Work & Study","level":"B2","tier":3,"tag":"vocab_b2","q":"He showed ______ by fixing the problem before anyone asked him to.","opts":["initiative","dependence","indifference","reluctance"],"ans":0,"exp":"initiative: The ability to act independently without waiting for instructions.","hint":"The ability to act independently without waiting for instructions."},
+  {"id":137,"game":"jeopardy","category":"Work & Study","level":"B2","tier":3,"tag":"vocab_b2","q":"The new software increased ______: employees completed more tasks in less time.","opts":["productivity","absenteeism","confusion","waste"],"ans":0,"exp":"productivity: The amount of work produced relative to time or resources.","hint":"The amount of work produced relative to time or resources."},
+  {"id":138,"game":"jeopardy","category":"Work & Study","level":"B2","tier":3,"tag":"vocab_b2","q":"After medical school, she decided to ______ in children's health rather than general medicine.","opts":["specialise","generalise","retire","withdraw"],"ans":0,"exp":"specialise: Focus on a particular area of work or study.","hint":"Focus on a particular area of work or study."},
+  {"id":139,"game":"jeopardy","category":"Travel & Leisure","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We booked our ______ before travelling, so we knew where we would sleep.","opts":["accommodation","transport","entertainment","insurance"],"ans":0,"exp":"accommodation: A place to stay when travelling.","hint":"A place to stay when travelling."},
+  {"id":140,"game":"jeopardy","category":"Travel & Leisure","level":"B1+","tier":1,"tag":"vocab_everyday","q":"After hours on the train, we finally reached our ______, Edinburgh.","opts":["destination","departure","origin","platform"],"ans":0,"exp":"destination: The place where someone is travelling to.","hint":"The place where someone is travelling to."},
+  {"id":141,"game":"jeopardy","category":"Travel & Leisure","level":"B1+","tier":1,"tag":"vocab_everyday","q":"On our first day, we decided to ______ the old town and discover its hidden streets.","opts":["explore","leave","avoid","cross"],"ans":0,"exp":"explore: Travel around a place to learn about it.","hint":"Travel around a place to learn about it."},
+  {"id":142,"game":"jeopardy","category":"Travel & Leisure","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Passengers collected their ______ from the baggage carousel after landing.","opts":["luggage","tickets","boarding passes","passports"],"ans":0,"exp":"luggage: Bags and cases taken on a journey.","hint":"Bags and cases taken on a journey."},
+  {"id":143,"game":"jeopardy","category":"Travel & Leisure","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We spent the afternoon ______, visiting famous buildings and museums.","opts":["sightseeing","sunbathing","camping","shopping"],"ans":0,"exp":"sightseeing: Visiting interesting places as a tourist.","hint":"Visiting interesting places as a tourist."},
+  {"id":144,"game":"jeopardy","category":"Travel & Leisure","level":"B2","tier":3,"tag":"vocab_b2","q":"We felt ______ enough to try rafting for the first time.","opts":["adventurous","cautious","timid","unwilling"],"ans":0,"exp":"adventurous: Willing to try exciting or unfamiliar experiences.","hint":"Willing to try exciting or unfamiliar experiences."},
+  {"id":145,"game":"jeopardy","category":"Travel & Leisure","level":"B2","tier":3,"tag":"vocab_b2","q":"The little harbour was ______, with colourful houses beside the water.","opts":["picturesque","ugly","industrial","featureless"],"ans":0,"exp":"picturesque: Attractive in a way that resembles a picture.","hint":"Attractive in a way that resembles a picture."},
+  {"id":146,"game":"jeopardy","category":"Travel & Leisure","level":"B2","tier":3,"tag":"vocab_b2","q":"The cool breeze after the hot hike was wonderfully ______.","opts":["refreshing","exhausting","stuffy","uncomfortable"],"ans":0,"exp":"refreshing: Making you feel less tired or hot.","hint":"Making you feel less tired or hot."},
+  {"id":147,"game":"jeopardy","category":"Travel & Leisure","level":"B2","tier":3,"tag":"vocab_b2","q":"We took the ______ route through mountains and lakes rather than the motorway.","opts":["scenic","direct","industrial","underground"],"ans":0,"exp":"scenic: Having attractive natural views.","hint":"Having attractive natural views."},
+  {"id":148,"game":"jeopardy","category":"Travel & Leisure","level":"B2","tier":3,"tag":"vocab_b2","q":"They chose a ______ beach far away from roads and crowds.","opts":["secluded","crowded","central","busy"],"ans":0,"exp":"secluded: Quiet and isolated from other people.","hint":"Quiet and isolated from other people."},
+  {"id":149,"game":"jeopardy","category":"Phrasal Verbs","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We need to ______ the bus before it leaves.","opts":["get on","get off","get over","get rid of"],"ans":0,"exp":"get on: Board a vehicle.","hint":"Board a vehicle."},
+  {"id":150,"game":"jeopardy","category":"Phrasal Verbs","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Don't ______ learning the piano just because the first lessons were difficult.","opts":["give up","take up","carry on","look after"],"ans":0,"exp":"give up: Stop trying to do something.","hint":"Stop trying to do something."},
+  {"id":151,"game":"jeopardy","category":"Phrasal Verbs","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Could you ______ my cat while I'm on holiday?","opts":["look after","look for","look into","look at"],"ans":0,"exp":"look after: Take care of someone or something.","hint":"Take care of someone or something."},
+  {"id":152,"game":"jeopardy","category":"Phrasal Verbs","level":"B1+","tier":1,"tag":"vocab_everyday","q":"Can you ______ the parcel from the post office on your way home?","opts":["pick up","put down","give away","drop off"],"ans":0,"exp":"pick up: Collect someone or something.","hint":"Collect someone or something."},
+  {"id":153,"game":"jeopardy","category":"Phrasal Verbs","level":"B1+","tier":1,"tag":"vocab_everyday","q":"We plan to ______ before sunrise to avoid the traffic.","opts":["set off","settle down","turn back","arrive"],"ans":0,"exp":"set off: Start a journey.","hint":"Start a journey."},
+  {"id":154,"game":"jeopardy","category":"Phrasal Verbs","level":"B2","tier":3,"tag":"vocab_b2","q":"He agreed to the plan but decided to ______ just before the trip.","opts":["back out","join in","carry on","follow through"],"ans":0,"exp":"back out: Withdraw from an arrangement or promise.","hint":"Withdraw from an arrangement or promise."},
+  {"id":155,"game":"jeopardy","category":"Phrasal Verbs","level":"B2","tier":3,"tag":"vocab_b2","q":"The new policy could ______ important changes in the school.","opts":["bring about","put off","turn down","rule out"],"ans":0,"exp":"bring about: Cause something to happen.","hint":"Cause something to happen."},
+  {"id":156,"game":"jeopardy","category":"Phrasal Verbs","level":"B2","tier":3,"tag":"vocab_b2","q":"You might ______ a rare book while browsing the market.","opts":["come across","get rid of","look down on","pass on"],"ans":0,"exp":"come across: Find or meet something by chance.","hint":"Find or meet something by chance."},
+  {"id":157,"game":"jeopardy","category":"Phrasal Verbs","level":"B2","tier":3,"tag":"vocab_b2","q":"She had to ______ a difficult period before she recovered.","opts":["go through","get away with","look down on","put off"],"ans":0,"exp":"go through: Experience a difficult situation.","hint":"Experience a difficult situation."},
+  {"id":158,"game":"jeopardy","category":"Phrasal Verbs","level":"B2","tier":3,"tag":"vocab_b2","q":"I cannot ______ the constant noise outside my window any longer.","opts":["put up with","look forward to","depend on","make up for"],"ans":0,"exp":"put up with: Tolerate something unpleasant.","hint":"Tolerate something unpleasant."}
 ];
 
 let usedQuestionIds = new Set();
-function getFreshQuestion(filterFn = null) {
-  let pool = filterFn ? Q_BANK.filter(filterFn) : Q_BANK;
+const lastQuestionLevel = {};
+function getFreshQuestion(game, filterFn = null) {
+  const pool = Q_BANK.filter(q => q.game === game && (!filterFn || filterFn(q)));
+  if (!pool.length) throw new Error('Empty question pool for ' + game);
   let avail = pool.filter(q => !usedQuestionIds.has(q.id));
-  if (avail.length === 0) {
+  if (!avail.length) {
     pool.forEach(q => usedQuestionIds.delete(q.id));
     avail = pool;
   }
-  const chosen = avail[Math.floor(Math.random() * avail.length)];
+  const preferred = lastQuestionLevel[game] === 'B1+' ? 'B2' : 'B1+';
+  const preferredItems = avail.filter(q => q.level === preferred);
+  const chosen = shuffle(preferredItems.length ? preferredItems : avail)[0];
   usedQuestionIds.add(chosen.id);
+  lastQuestionLevel[game] = chosen.level;
   const indices=shuffle(chosen.opts.map((_,i)=>i));
   return {...chosen,opts:indices.map(i=>chosen.opts[i]),ans:indices.indexOf(chosen.ans)};
 }
@@ -744,7 +817,7 @@ function loadBillionaireStep() {
   $('bll-class').disabled=billUsed.llClass;
   $('bll-phone').disabled=billUsed.llPhone;
   const tier = billStep < 4 ? 1 : billStep < 8 ? 2 : 3;
-  billQ = getFreshQuestion(q => q.tier === tier);
+  billQ = getFreshQuestion('billionaire', q => q.tier === tier);
   $('bank').disabled=false;
   billSelected = -1;
   billLocked = false;
@@ -916,49 +989,130 @@ function billLifelinePhone() {
    4. GAME 2: NEW YEAR BINGO / TOMBALA 2027
    ===================================================================== */
 const BINGO_POOL = [
-  {"term":"Relieved","clue":"Feeling less worried after finding your missing bag."},
-  {"term":"Considerate","clue":"Someone who notices other people's needs and tries to help."},
-  {"term":"Breathtaking","clue":"The mountain view was so impressive that everyone stopped to stare."},
-  {"term":"Affordable","clue":"A price low enough for you to pay."},
-  {"term":"Exhausted","clue":"Completely out of energy after a long day."},
-  {"term":"Convenient","clue":"A delivery time that fits easily into your busy schedule."},
-  {"term":"Awkward","clue":"An uncomfortable silence when no one knows what to say."},
-  {"term":"Stubborn","clue":"Unwilling to change your mind even when given good reasons."},
-  {"term":"Reservation","clue":"An arrangement to keep a table for you at a restaurant."},
-  {"term":"Refund","clue":"Money returned to you after you take a faulty item back."},
-  {"term":"Reliable","clue":"A person or object that you can depend on."},
-  {"term":"Spontaneous","clue":"A decision made without planning in advance."},
-  {"term":"Worthwhile","clue":"An activity that is worth the effort or time."},
-  {"term":"Engaging","clue":"So interesting that it holds your attention."},
-  {"term":"Distracting","clue":"Notifications that stop you from concentrating."},
-  {"term":"Memorable","clue":"A trip that you know you will never forget."},
-  {"term":"Vague","clue":"Directions that lack clear or specific details."},
-  {"term":"Remote","clue":"A village far away from towns."},
-  {"term":"Overwhelmed","clue":"Feeling unable to deal with too many demands at once."},
-  {"term":"Thought-provoking","clue":"A film that makes you think deeply about an issue."},
-  {"term":"Catch up","clue":"Meet an old friend and share each other's news."},
-  {"term":"Run out of","clue":"Use your entire supply and have none left."},
-  {"term":"Call off","clue":"Cancel a planned event."},
-  {"term":"Cheer up","clue":"Become happier after feeling sad."},
-  {"term":"Break the ice","clue":"Help strangers feel comfortable enough to start talking."},
-  {"term":"On cloud nine","clue":"Extremely happy after receiving great news."},
-  {"term":"Keep your word","clue":"Do what you promised to do."},
-  {"term":"Turn down","clue":"Refuse an invitation or offer."},
-  {"term":"Get the hang of","clue":"Learn how to do something through practice."},
-  {"term":"Lose track of time","clue":"Become so absorbed in something that you forget the time."},
-  {"term":"Göbeklitepe","clue":"Türkiye Culture: 11,000-year-old ancient temple site in Şanlıurfa"},
-  {"term":"Aziz Sancar","clue":"Türkiye Culture: 2015 Nobel Prize winner in Chemistry for DNA repair"},
-  {"term":"Cappadocia","clue":"Türkiye Culture: Famous region of fairy chimneys and hot-air balloons"},
-  {"term":"Mount Ağrı","clue":"Türkiye Culture: The highest mountain peak in Türkiye (5,137 m)"},
-  {"term":"Sertab Erener","clue":"Türkiye Culture: Won Eurovision 2003 with \"Everyway That I Can\""},
-  {"term":"12 Grapes","clue":"New Year Tradition: Eaten at midnight in Spain for 12 lucky months"},
-  {"term":"Pomegranate","clue":"New Year Tradition: Smashed on the doorstep in Türkiye for abundance"},
-  {"term":"108 Bells","clue":"New Year Tradition: Rung in Japanese Buddhist temples on New Year’s Eve"},
-  {"term":"Au (Gold)","clue":"Science: Chemical symbol for Gold on the periodic table"},
-  {"term":"Marie Curie","clue":"Science: First person to win two Nobel Prizes in Physics & Chemistry"}
+  {"term":"Relieved","clue":"Feeling less worried after discovering your lost phone is safe.","level":"B1+"},
+  {"term":"Affordable","clue":"Not too expensive for your budget.","level":"B1+"},
+  {"term":"Exhausted","clue":"Completely out of energy after a long day.","level":"B1+"},
+  {"term":"Convenient","clue":"Easy to use or arrange at a suitable time or place.","level":"B1+"},
+  {"term":"Reservation","clue":"An arrangement to keep a seat or table for you.","level":"B1+"},
+  {"term":"Refund","clue":"Money returned when you take a faulty purchase back.","level":"B1+"},
+  {"term":"Reliable","clue":"Able to be trusted to do what is expected.","level":"B1+"},
+  {"term":"Memorable","clue":"Worth remembering for a long time.","level":"B1+"},
+  {"term":"Remote","clue":"Far away from towns or other populated places.","level":"B1+"},
+  {"term":"Stubborn","clue":"Unwilling to change your mind despite good reasons.","level":"B1+"},
+  {"term":"Catch up","clue":"Talk with someone about news you have missed.","level":"B1+"},
+  {"term":"Run out of","clue":"Use all of a supply so that none remains.","level":"B1+"},
+  {"term":"Call off","clue":"Cancel an event that was planned.","level":"B1+"},
+  {"term":"Cheer up","clue":"Become happier after feeling sad.","level":"B1+"},
+  {"term":"Turn down","clue":"Refuse an invitation or an offer.","level":"B1+"},
+  {"term":"Admission","clue":"Permission to enter a place or institution.","level":"B1+"},
+  {"term":"Apologise","clue":"Say you are sorry for something you did.","level":"B1+"},
+  {"term":"Appointment","clue":"An arranged time to see a doctor or another professional.","level":"B1+"},
+  {"term":"Aware","clue":"Knowing that something exists or is happening.","level":"B1+"},
+  {"term":"Avoid","clue":"Stay away from something or prevent it from happening.","level":"B1+"},
+  {"term":"Bargain","clue":"Something sold for an unusually low price.","level":"B1+"},
+  {"term":"Behaviour","clue":"The way a person acts.","level":"B1+"},
+  {"term":"Belongings","clue":"Personal things that someone owns.","level":"B1+"},
+  {"term":"Borrow","clue":"Take something temporarily with the intention of returning it.","level":"B1+"},
+  {"term":"Challenge","clue":"A task that tests someone's skills or ability.","level":"B1+"},
+  {"term":"Complaint","clue":"An expression of dissatisfaction with a service or situation.","level":"B1+"},
+  {"term":"Confident","clue":"Sure that you can do something successfully.","level":"B1+"},
+  {"term":"Curious","clue":"Eager to learn or find out about something.","level":"B1+"},
+  {"term":"Deadline","clue":"The latest time by which work must be finished.","level":"B1+"},
+  {"term":"Delay","clue":"Make something happen later than planned.","level":"B1+"},
+  {"term":"Embarrassed","clue":"Feeling uncomfortable because you did something silly in public.","level":"B1+"},
+  {"term":"Encourage","clue":"Give someone support to help them try something.","level":"B1+"},
+  {"term":"Entrance","clue":"The place where you go into a building.","level":"B1+"},
+  {"term":"Environmental","clue":"Connected with the natural world around us.","level":"B1+"},
+  {"term":"Experience","clue":"Knowledge or skill gained by doing something.","level":"B1+"},
+  {"term":"Faulty","clue":"Not working properly because of a defect.","level":"B1+"},
+  {"term":"Flexible","clue":"Able to change easily to suit different situations.","level":"B1+"},
+  {"term":"Grateful","clue":"Feeling thankful for someone's help.","level":"B1+"},
+  {"term":"Hesitate","clue":"Pause before acting because you are uncertain.","level":"B1+"},
+  {"term":"Improve","clue":"Make something better than it was before.","level":"B1+"},
+  {"term":"Independent","clue":"Able to manage without help from others.","level":"B1+"},
+  {"term":"Injury","clue":"Physical harm caused by an accident.","level":"B1+"},
+  {"term":"Invitation","clue":"A request for someone to attend an event.","level":"B1+"},
+  {"term":"Journey","clue":"Travel from one place to another.","level":"B1+"},
+  {"term":"Local","clue":"Connected with the area near where you live.","level":"B1+"},
+  {"term":"Manage","clue":"Succeed in doing something difficult.","level":"B1+"},
+  {"term":"Occasion","clue":"A particular event or special time.","level":"B1+"},
+  {"term":"Participate","clue":"Take part in an activity.","level":"B1+"},
+  {"term":"Patient","clue":"Able to wait without becoming annoyed.","level":"B1+"},
+  {"term":"Permission","clue":"Approval allowing you to do something.","level":"B1+"},
+  {"term":"Pleasant","clue":"Enjoyable or agreeable.","level":"B1+"},
+  {"term":"Promise","clue":"A statement that you will definitely do something.","level":"B1+"},
+  {"term":"Recognise","clue":"Identify someone or something you have seen before.","level":"B1+"},
+  {"term":"Reduce","clue":"Make an amount smaller.","level":"B1+"},
+  {"term":"Remind","clue":"Help someone remember something they need to do.","level":"B1+"},
+  {"term":"Repair","clue":"Fix something that is broken.","level":"B1+"},
+  {"term":"Request","clue":"An act of politely asking for something.","level":"B1+"},
+  {"term":"Risk","clue":"The possibility that something bad may happen.","level":"B1+"},
+  {"term":"Suitable","clue":"Right for a particular purpose or situation.","level":"B1+"},
+  {"term":"Volunteer","clue":"A person who offers to help without being paid.","level":"B1+"},
+  {"term":"Considerate","clue":"Taking other people's needs and feelings into account.","level":"B2"},
+  {"term":"Breathtaking","clue":"So beautiful or impressive that it amazes you.","level":"B2"},
+  {"term":"Awkward","clue":"Socially uncomfortable, like a silence when no one knows what to say.","level":"B2"},
+  {"term":"Spontaneous","clue":"Done naturally without prior planning.","level":"B2"},
+  {"term":"Worthwhile","clue":"Valuable enough to justify the time or effort.","level":"B2"},
+  {"term":"Engaging","clue":"Interesting enough to hold someone's attention.","level":"B2"},
+  {"term":"Distracting","clue":"Making it difficult to concentrate.","level":"B2"},
+  {"term":"Vague","clue":"Lacking clear or specific details.","level":"B2"},
+  {"term":"Overwhelmed","clue":"Feeling unable to cope with too many demands at once.","level":"B2"},
+  {"term":"Thought-provoking","clue":"Making you think deeply about an issue.","level":"B2"},
+  {"term":"Break the ice","clue":"Help strangers relax and start talking.","level":"B2"},
+  {"term":"On cloud nine","clue":"Feeling extremely happy after receiving wonderful news.","level":"B2"},
+  {"term":"Keep your word","clue":"Do what you promised to do.","level":"B2"},
+  {"term":"Get the hang of","clue":"Learn how to perform a skill through practice.","level":"B2"},
+  {"term":"Lose track of time","clue":"Become so absorbed that you stop noticing the passing hours.","level":"B2"},
+  {"term":"Accomplish","clue":"Successfully finish something that required effort.","level":"B2"},
+  {"term":"Accurate","clue":"Correct and free from errors.","level":"B2"},
+  {"term":"Adaptable","clue":"Able to adjust readily to new conditions.","level":"B2"},
+  {"term":"Adequate","clue":"Enough for a particular need or purpose.","level":"B2"},
+  {"term":"Anticipate","clue":"Expect something and prepare for it in advance.","level":"B2"},
+  {"term":"Appreciate","clue":"Recognise the value of something.","level":"B2"},
+  {"term":"Compromise","clue":"An agreement in which each side gives up something it wants.","level":"B2"},
+  {"term":"Consequence","clue":"A result or effect of an action.","level":"B2"},
+  {"term":"Convincing","clue":"Able to make someone believe that something is true.","level":"B2"},
+  {"term":"Crucial","clue":"Extremely important to the success of something.","level":"B2"},
+  {"term":"Decline","clue":"Become lower in amount, number or quality.","level":"B2"},
+  {"term":"Determined","clue":"Firmly decided to succeed despite difficulties.","level":"B2"},
+  {"term":"Disappointed","clue":"Unhappy because something was not as good as expected.","level":"B2"},
+  {"term":"Distinguish","clue":"Recognise the difference between two things.","level":"B2"},
+  {"term":"Efficient","clue":"Producing results without wasting time or energy.","level":"B2"},
+  {"term":"Exaggerate","clue":"Describe something as larger or more serious than it really is.","level":"B2"},
+  {"term":"Exceptional","clue":"Unusually good or impressive.","level":"B2"},
+  {"term":"Frustrated","clue":"Annoyed because you cannot achieve what you want.","level":"B2"},
+  {"term":"Genuine","clue":"Real or sincere rather than fake.","level":"B2"},
+  {"term":"Gradual","clue":"Happening slowly over a period of time.","level":"B2"},
+  {"term":"Harmless","clue":"Not causing damage or danger.","level":"B2"},
+  {"term":"Insight","clue":"A deep and clear understanding of something.","level":"B2"},
+  {"term":"Intention","clue":"Something you plan or aim to do.","level":"B2"},
+  {"term":"Misleading","clue":"Giving someone a false impression.","level":"B2"},
+  {"term":"Negotiate","clue":"Discuss an issue in order to reach an agreement.","level":"B2"},
+  {"term":"Obvious","clue":"Easy to see or understand without explanation.","level":"B2"},
+  {"term":"Obstacle","clue":"Something that prevents or slows your progress.","level":"B2"},
+  {"term":"Outcome","clue":"The final result of an event or process.","level":"B2"},
+  {"term":"Persuade","clue":"Convince someone to do or believe something.","level":"B2"},
+  {"term":"Precise","clue":"Exact and clearly defined.","level":"B2"},
+  {"term":"Priority","clue":"Something that should receive attention before other things.","level":"B2"},
+  {"term":"Resemble","clue":"Look or be similar to another person or thing.","level":"B2"},
+  {"term":"Resourceful","clue":"Good at finding solutions with what is available.","level":"B2"},
+  {"term":"Reveal","clue":"Make something previously secret or hidden known.","level":"B2"},
+  {"term":"Sensible","clue":"Showing good practical judgement.","level":"B2"},
+  {"term":"Significant","clue":"Important or large enough to be noticed.","level":"B2"},
+  {"term":"Sufficient","clue":"As much as is needed, rather than too little.","level":"B2"},
+  {"term":"Tempted","clue":"Attracted by the idea of doing something.","level":"B2"},
+  {"term":"Thorough","clue":"Done carefully and completely without missing details.","level":"B2"},
+  {"term":"Unexpected","clue":"Not predicted or planned beforehand.","level":"B2"},
+  {"term":"Unpredictable","clue":"Impossible to know in advance what will happen.","level":"B2"},
+  {"term":"Urgent","clue":"Needing immediate attention or action.","level":"B2"},
+  {"term":"Willing","clue":"Ready and happy to do something if asked.","level":"B2"},
+  {"term":"Withdraw","clue":"Take something back or stop taking part.","level":"B2"},
+  {"term":"Witness","clue":"Someone who sees an event happen.","level":"B2"}
 ];
 
 let bingoCount=0,bingoTeam=0,bingoBoards = [], currentBingoClue = null, bingoAllTeamsMode = false;
+const drawnBingoTerms = new Set();
 window.BingoGame={
   get teamNames(){return teams.map(t=>t.name)},
   get clue(){return currentBingoClue?.clue||null},
@@ -978,12 +1132,28 @@ function toggleBingoMode() {
   showToast(bingoAllTeamsMode ? 'Buzz-In Mode: Click the matching tile on whichever team buzzes first!' : 'Turn-Based Mode: Only the highlighted active team stamps.');
 }
 
+// Each ticket contains eight B1+ and seven B2 entries. Six shared terms
+// keep competitive buzz rounds meaningful even with a much larger pool.
+// The remaining nine terms are different for every team in this deal.
+function dealBingoCards(count) {
+  const easy = shuffle(BINGO_POOL.filter(q=>q.level==='B1+'));
+  const hard = shuffle(BINGO_POOL.filter(q=>q.level==='B2'));
+  const sharedEasy = easy.splice(0,3), sharedHard = hard.splice(0,3);
+  return Array.from({length:count},()=>{
+    const b1 = shuffle([...sharedEasy,...easy.splice(0,5)]);
+    const b2 = shuffle([...sharedHard,...hard.splice(0,4)]);
+    const rowMix = shuffle([3,3,2]);
+    return rowMix.flatMap(n=>shuffle([...b1.splice(0,n),...b2.splice(0,5-n)]))
+      .map(item=>({term:item.term,stamped:false}));
+  });
+}
+
 function initBingo() {
   if(window.LiveBuzzer?.active&&!window.LiveBuzzer.canResolve())return;
-  bingoBoards = teams.map(() => ({
-    cells: shuffle(BINGO_POOL).slice(0, window.TombalaCard.SIZE).map(item => ({ term: item.term, stamped: false })),
-    cinko1: false, cinko2: false, tombala: false
+  bingoBoards = dealBingoCards(teams.length).map(cells=>({
+    cells, cinko1:false,cinko2:false,tombala:false
   }));
+  drawnBingoTerms.clear();
   bingoCount=0; $('draw').disabled=false;
   currentBingoClue = null;
   document.getElementById('tombala-ball').textContent = '❄️';
@@ -1001,7 +1171,13 @@ function drawBingoClue() {
     (bingoAllTeamsMode||i===activeTeamIdx)?board.cells.filter(c=>!c.stamped).map(c=>c.term):[]));
   const pool=BINGO_POOL.filter(q=>playable.has(q.term));
   if(!pool.length)return showToast('Full card! Deal new cards to play again.');
-  currentBingoClue=shuffle(pool)[0]; bingoTeam=activeTeamIdx;
+  let fresh = pool.filter(q=>!drawnBingoTerms.has(q.term));
+  if (!fresh.length) {
+    pool.forEach(q=>drawnBingoTerms.delete(q.term));
+    fresh=pool;
+  }
+  currentBingoClue=shuffle(fresh)[0]; bingoTeam=activeTeamIdx;
+  drawnBingoTerms.add(currentBingoClue.term);
   bingoCount++; $('draw').disabled=true;
   const ball = document.getElementById('tombala-ball');
   ball.classList.remove('spin'); void ball.offsetWidth; ball.classList.add('spin');
@@ -1307,7 +1483,7 @@ function handleMonopolyLanding(p) {
 
   const own = monoOwners[sp.id];
   if (!own) {
-    openMonopolyQuestionModal(sp, getFreshQuestion(), 'buy', p);
+    openMonopolyQuestionModal(sp, getFreshQuestion('monopoly'), 'buy', p);
   } else if (own.ownerIdx === p.idx) {
     if (own.level<MONO_LEVELS.length-1 && !p.upgradeUsed && p.cash>=monoUpgradeCost(sp)) offerMonopolyUpgrade(sp.id,true);
     else { $('mono-log').textContent = `${tName} visited their ${MONO_LEVELS[own.level]} at ${sp.name}.`; finishMonopolyTurn(p); }
@@ -1352,7 +1528,7 @@ function startMonopolyUpgrade(spId,onLanding) {
   if(!own || own.ownerIdx!==p.idx || own.level>=MONO_LEVELS.length-1 || p.upgradeUsed || p.cash<monoUpgradeCost(sp))return;
   monoStarted=true;
   p.upgradeUsed=true;
-  openMonopolyQuestionModal(sp,getFreshQuestion(x=>x.tier>=2),'upgrade',p,{onLanding});
+  openMonopolyQuestionModal(sp,getFreshQuestion('monopoly',x=>x.tier>=2),'upgrade',p,{onLanding});
 }
 function continueMonopolyUpgrade(onLanding) {
   if(onLanding)endMonopolyTurn();
@@ -1360,7 +1536,7 @@ function continueMonopolyUpgrade(onLanding) {
 }
 
 function startMonopolyRescue(fromIdx, toIdx, fullRent, spId) {
-  openMonopolyQuestionModal(MONO_SPACES[spId], getFreshQuestion(x => x.tier >= 2), 'rescue', monoPlayers[fromIdx], { toIdx, fullRent });
+  openMonopolyQuestionModal(MONO_SPACES[spId], getFreshQuestion('monopoly',x => x.tier >= 2), 'rescue', monoPlayers[fromIdx], { toIdx, fullRent });
 }
 
 function openMonopolyQuestionModal(sp, q, mode, p, extra = {}) {
@@ -1461,11 +1637,11 @@ function declareMonopolyTycoon() {
    6. GAME 4: SNOWFALL JEOPARDY 2027 (5x5)
    ===================================================================== */
 const JEO_CATS = [
-  { name: 'Everyday B2', tags: ['vocab_everyday', 'vocab_b2'] },
-  { name: 'Idioms & Phrases', tags: ['idioms_phrasal'] },
-  { name: 'Türkiye Culture', tags: ['culture_tr'] },
-  { name: 'World & Science', tags: ['science_tech', 'culture_world'] },
-  { name: 'New Year Trivia', tags: ['culture_world', 'culture_tr'] }
+  {"name":"People & Feelings"},
+  {"name":"Everyday Life"},
+  {"name":"Work & Study"},
+  {"name":"Travel & Leisure"},
+  {"name":"Phrasal Verbs"}
 ];
 let jeoGrid = [], jeoUsed = new Set(), jeoDD = new Set(), jeoPenalty = false;
 
@@ -1474,12 +1650,12 @@ function toggleJeoPenalty() { jeoPenalty = !jeoPenalty; document.getElementById(
 function initJeopardy() {
   jeoUsed.clear(); jeoDD.clear();
   while (jeoDD.size < 2) jeoDD.add(`${Math.floor(Math.random()*5)}-${Math.floor(Math.random()*5)}`);
-  const traditions=[40,49,50,53,55];
-  jeoGrid=JEO_CATS.map((cat,col)=>{
-    const candidates=Q_BANK.filter(q=>col===4?traditions.includes(q.id):cat.tags.includes(q.tag)&&!traditions.includes(q.id));
-    const selection=shuffle(candidates).sort((a,b)=>Number(usedQuestionIds.has(a.id))-Number(usedQuestionIds.has(b.id)))
-      .slice(0,5).sort((a,b)=>a.tier-b.tier);
-    const qs=selection.map((q,r)=>({pts:(r+1)*100,q:getFreshQuestion(item=>item.id===q.id)}));
+  jeoGrid=JEO_CATS.map(cat=>{
+    const candidates=Q_BANK.filter(q=>q.game==='jeopardy'&&q.category===cat.name);
+    const select=(level,n)=>shuffle(candidates.filter(q=>q.level===level))
+      .sort((a,b)=>Number(usedQuestionIds.has(a.id))-Number(usedQuestionIds.has(b.id))).slice(0,n);
+    const selection=[...select('B1+',2),...select('B2',3)];
+    const qs=selection.map((q,r)=>({pts:(r+1)*100,q:getFreshQuestion('jeopardy',item=>item.id===q.id)}));
     return {name:cat.name,qs};
   });
   renderJeopardy();
@@ -1672,7 +1848,7 @@ function handleWheelResult(w) {
   const pts = wheelDouble ? w.val * 2 : w.val;
   wheelPending=true;
   $('spin-btn').disabled=true;
-  const q=getFreshQuestion(w.label==='MYSTERY B2'?q=>q.tag==='vocab_b2':null);
+  const q=getFreshQuestion('wheel',w.label==='MYSTERY B2'?q=>q.level==='B2':null);
   card.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span class="stat-pill">Playing for +${pts} pts${wheelDouble ? ' (2x!)' : ''}</span>
@@ -1710,8 +1886,58 @@ function handleWheelResult(w) {
    8. GAME 6: FROSTY MEMORY SPARK (12 OR 16 CARDS, 2 DECKS)
    ===================================================================== */
 const MEM_DECKS = {
-  A: [["Relieved","No longer worried"],["Considerate","Thinks of others"],["Spontaneous","Done without planning"],["Worthwhile","Worth the effort"],["Breathtaking","Extremely impressive"],["Vague","Not clear or specific"],["Reliable","Can be depended on"],["Overwhelmed","Too much to handle"],["Awkward","Socially uncomfortable"],["Stubborn","Unwilling to change"],["Refund","Money returned"],["Memorable","Easy to remember"],["Composed","Calm and in control"],["Like-minded","Shares your interests"],["Catch up","Share recent news"],["Call off","Cancel an event"],["Turn down","Refuse an offer"],["On cloud nine","Extremely happy"],["Break the ice","Ease social tension"],["Pull together","Work as a team"]],
-  B: [["Göbeklitepe","Şanlıurfa"],["Aziz Sancar","Nobel Chemistry"],["Cappadocia","Fairy Chimneys"],["Mount Ağrı","5,137 m Peak"],["Sertab Erener","Eurovision 2003"],["12 Grapes","Spain Midnight"],["108 Bells","Japan New Year"],["Marie Curie","2 Nobel Prizes"]]
+  A: [
+    {"term":"Active","clue":"Often moving or taking part","level":"B1+"},
+    {"term":"Ancient","clue":"From a very distant past","level":"B1+"},
+    {"term":"Available","clue":"Ready to be used","level":"B1+"},
+    {"term":"Brief","clue":"Lasting a short time","level":"B1+"},
+    {"term":"Correct","clue":"Without mistakes","level":"B1+"},
+    {"term":"Crowded","clue":"Full of people","level":"B1+"},
+    {"term":"Fierce","clue":"Very strong or aggressive","level":"B1+"},
+    {"term":"Handy","clue":"Useful and easy to use","level":"B1+"},
+    {"term":"Natural","clue":"Not made by humans","level":"B1+"},
+    {"term":"Private","clue":"Not open to everyone","level":"B1+"},
+    {"term":"Rare","clue":"Not often found","level":"B1+"},
+    {"term":"Visible","clue":"Able to be seen","level":"B1+"},
+    {"term":"Abundant","clue":"Existing in large quantities","level":"B2"},
+    {"term":"Authentic","clue":"Truly as claimed","level":"B2"},
+    {"term":"Cautious","clue":"Careful to avoid danger","level":"B2"},
+    {"term":"Clumsy","clue":"Moving without coordination","level":"B2"},
+    {"term":"Definite","clue":"Certain and clear","level":"B2"},
+    {"term":"Devoted","clue":"Deeply loyal and loving","level":"B2"},
+    {"term":"Diverse","clue":"Including many different types","level":"B2"},
+    {"term":"Elegant","clue":"Graceful and stylish","level":"B2"},
+    {"term":"Fragile","clue":"Easily broken or damaged","level":"B2"},
+    {"term":"Massive","clue":"Very large and heavy","level":"B2"},
+    {"term":"Obscure","clue":"Not well known","level":"B2"},
+    {"term":"Portable","clue":"Easy to carry","level":"B2"}
+  ],
+  B: [
+    {"term":"Admire","clue":"Respect someone for their qualities","level":"B1+"},
+    {"term":"Announce","clue":"Tell the public something officially","level":"B1+"},
+    {"term":"Attach","clue":"Fasten one thing to another","level":"B1+"},
+    {"term":"Behave","clue":"Act in a particular way","level":"B1+"},
+    {"term":"Collect","clue":"Gather things together","level":"B1+"},
+    {"term":"Deliver","clue":"Take goods to a recipient","level":"B1+"},
+    {"term":"Decorate","clue":"Make a place look more attractive","level":"B1+"},
+    {"term":"Protect","clue":"Keep someone safe from harm","level":"B1+"},
+    {"term":"Replace","clue":"Put something else in its place","level":"B1+"},
+    {"term":"Rescue","clue":"Save someone from danger","level":"B1+"},
+    {"term":"Select","clue":"Choose from several options","level":"B1+"},
+    {"term":"Support","clue":"Give someone help","level":"B1+"},
+    {"term":"Abandon","clue":"Leave something permanently","level":"B2"},
+    {"term":"Adjust","clue":"Change slightly to fit","level":"B2"},
+    {"term":"Assign","clue":"Give someone a specific task","level":"B2"},
+    {"term":"Conceal","clue":"Keep something hidden","level":"B2"},
+    {"term":"Detect","clue":"Discover something hard to notice","level":"B2"},
+    {"term":"Enhance","clue":"Make quality or value better","level":"B2"},
+    {"term":"Expand","clue":"Become larger or more extensive","level":"B2"},
+    {"term":"Identify","clue":"Establish what something is","level":"B2"},
+    {"term":"Preserve","clue":"Keep something in its original condition","level":"B2"},
+    {"term":"Restore","clue":"Return something to a good condition","level":"B2"},
+    {"term":"Retain","clue":"Continue to keep something","level":"B2"},
+    {"term":"Tolerate","clue":"Accept something unpleasant without complaining","level":"B2"}
+  ]
 };
 function resetStreak(){
   memStreak=0;
@@ -1737,9 +1963,11 @@ function initMemory() {
   document.getElementById('mem-total').textContent = memPairsCount;
   document.getElementById('mem-moves').textContent = '0';
   document.getElementById('mem-streak').textContent = '0';
-  const pairs = shuffle(MEM_DECKS[memDeck]).slice(0, memPairsCount);
+  const deck=MEM_DECKS[memDeck], half=memPairsCount/2;
+  const pairs=shuffle([...shuffle(deck.filter(p=>p.level==='B1+')).slice(0,half),
+    ...shuffle(deck.filter(p=>p.level==='B2')).slice(0,half)]);
   memCards = [];
-  pairs.forEach((p, id) => { memCards.push({ id, text: p[0], matched: false }); memCards.push({ id, text: p[1], matched: false }); });
+  pairs.forEach((p, id) => { memCards.push({ id, text: p.term, matched: false }); memCards.push({ id, text: p.clue, matched: false }); });
   memCards=shuffle(memCards);
   const grid = document.getElementById('memory-grid');
   grid.innerHTML = '';
@@ -1787,25 +2015,51 @@ function flipMem(i) {
    9. GAME 7: SNOWFLAKE SENTENCE FORGE (10 ROUNDS)
    ===================================================================== */
 const FORGE_DATA = [
-  {"cat":"B2 Idiom","clue":"Make a fresh start and improve your habits.","words":["I","will","turn","over","a","new","leaf","in","2027."],"dist":["page","turning"]},
-  {"cat":"Phrasal Verb","clue":"Invent an idea for the New Year celebration.","words":["She","came","up","with","a","brilliant","party","idea."],"dist":["went","into"]},
-  {"cat":"B2 Collocation","clue":"Making an effort to continue a friendship.","words":["We","should","make","an","effort","to","stay","in","touch."],"dist":["do","on"]},
-  {"cat":"Türkiye Culture","clue":"2015 Nobel Prize winner in Chemistry.","words":["Aziz","Sancar","won","the","Nobel","Prize","in","Chemistry."],"dist":["Physics","wins"]},
-  {"cat":"New Year Tradition","clue":"Turkish family game on New Year’s Eve.","words":["Families","in","Türkiye","play","Tombala","on","New","Year’s","Eve."],"dist":["playing","at"]},
-  {"cat":"B2 Vocabulary","clue":"A view that is extremely impressive or beautiful.","words":["The","view","from","our","hotel","was","absolutely","breathtaking."],"dist":["ordinary","at"]},
-  {"cat":"B2 Idiom","clue":"Feeling extremely happy about winning the contest.","words":["I","was","on","cloud","nine","after","winning","the","contest."],"dist":["at","seven"]},
-  {"cat":"B2 Vocabulary","clue":"The concert was worth the time and effort.","words":["The","concert","was","definitely","worth","the","long","journey."],"dist":["worthy","an"]},
-  {"cat":"New Year Tradition","clue":"Spanish midnight countdown custom.","words":["People","in","Spain","eat","twelve","grapes","at","midnight."],"dist":["ten","olives"]},
-  {"cat":"Phrasal Verb","clue":"Learning to do something through practice.","words":["I","finally","got","the","hang","of","playing","the","guitar."],"dist":["took","in"]}
+  {"term":"make progress","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Move closer to achieving a goal.","words":["We","made","steady","progress","with","the","renovation."],"dist":["did","over"]},
+  {"term":"take part","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Participate in an event.","words":["Many","students","took","part","in","the","school","play."],"dist":["made","on"]},
+  {"term":"pay attention","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Concentrate on what you are hearing.","words":["Please","pay","attention","to","the","safety","instructions."],"dist":["give","at"]},
+  {"term":"take responsibility","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Accept that a task is yours to deal with.","words":["I","will","take","responsibility","for","the","final","report."],"dist":["make","about"]},
+  {"term":"make friends","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Begin to have friendly relationships with people.","words":["She","made","new","friends","at","her","summer","camp."],"dist":["did","on"]},
+  {"term":"have difficulty","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Find something challenging.","words":["He","had","difficulty","opening","the","heavy","door."],"dist":["made","on"]},
+  {"term":"keep in touch","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Stay in contact with someone.","words":["We","kept","in","touch","after","leaving","school."],"dist":["took","at"]},
+  {"term":"make a difference","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Have an effect that helps improve a situation.","words":["Small","actions","can","make","a","big","difference."],"dist":["do","many"]},
+  {"term":"take place","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Happen at a particular time or location.","words":["The","festival","will","take","place","in","July."],"dist":["make","on"]},
+  {"term":"get used to","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Become familiar with something new.","words":["I","soon","got","used","to","the","early","mornings."],"dist":["became","with"]},
+  {"term":"have a look","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Examine something briefly.","words":["Can","you","have","a","look","at","my","design?"],"dist":["make","on"]},
+  {"term":"make up one's mind","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Reach a decision after thinking.","words":["She","made","up","her","mind","to","study","abroad."],"dist":["did","of"]},
+  {"term":"on purpose","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Do something intentionally.","words":["He","did","not","break","the","vase","on","purpose."],"dist":["by","in"]},
+  {"term":"at least","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Indicate a minimum amount.","words":["The","trip","will","take","at","least","two","hours."],"dist":["on","most"]},
+  {"term":"be in charge","level":"B1+","cat":"B1+ Vocabulary & Phrases","clue":"Have responsibility for running something.","words":["Our","teacher","is","in","charge","of","the","competition."],"dist":["on","from"]},
+  {"term":"set an example","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Behave in a way that others can learn from.","words":["Older","students","should","set","a","good","example."],"dist":["make","an"]},
+  {"term":"come to terms with","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Accept and learn to deal with a difficult reality.","words":["She","gradually","came","to","terms","with","the","news."],"dist":["went","at"]},
+  {"term":"make ends meet","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Have enough money to cover basic expenses.","words":["They","worked","hard","to","make","ends","meet."],"dist":["do","join"]},
+  {"term":"take into account","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Consider a factor before making a decision.","words":["We","must","take","everyone's","views","into","account."],"dist":["put","on"]},
+  {"term":"draw a conclusion","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Reach a judgement based on the facts.","words":["They","drew","a","conclusion","from","the","results."],"dist":["made","at"]},
+  {"term":"reach a consensus","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Arrive at a general agreement.","words":["The","committee","finally","reached","a","consensus."],"dist":["arrived","on"]},
+  {"term":"raise awareness","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Make more people know about an important issue.","words":["The","campaign","raised","awareness","of","ocean","pollution."],"dist":["lifted","at"]},
+  {"term":"come in handy","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Prove useful when needed.","words":["A","spare","charger","might","come","in","handy."],"dist":["go","on"]},
+  {"term":"go the extra mile","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Make an additional effort beyond what is expected.","words":["Our","guide","went","the","extra","mile","for","us."],"dist":["did","kilometre"]},
+  {"term":"get carried away","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Become so excited that you lose control.","words":["I","got","carried","away","during","the","celebration."],"dist":["took","off"]},
+  {"term":"miss the point","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Fail to understand the main idea.","words":["You","missed","the","point","of","his","argument."],"dist":["lost","at"]},
+  {"term":"have second thoughts","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Begin to doubt a previous decision.","words":["She","had","second","thoughts","about","the","offer."],"dist":["made","on"]},
+  {"term":"take something for granted","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Fail to appreciate something because it seems certain.","words":["We","often","take","clean","water","for","granted."],"dist":["make","given"]},
+  {"term":"keep someone in the loop","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Keep someone informed about what is happening.","words":["Please","keep","me","in","the","loop","about","changes."],"dist":["take","on"]},
+  {"term":"stand a chance","level":"B2","cat":"B2 Vocabulary & Phrases","clue":"Have a possibility of succeeding.","words":["Our","team","still","stands","a","chance","of","winning."],"dist":["sits","to"]}
 ];
 let fSolved=false, fIdx = 0, fDone = 0, fRail = [], fBank = [], fChecked = false;
+let forgeRounds=[];
 
-function initForge() { fIdx = 0; fDone = 0; document.getElementById('forge-done').textContent = '0'; loadForge(); }
+function initForge() {
+  const easy=shuffle(FORGE_DATA.filter(q=>q.level==='B1+')).slice(0,5);
+  const hard=shuffle(FORGE_DATA.filter(q=>q.level==='B2')).slice(0,5);
+  forgeRounds=easy.flatMap((item,i)=>[item,hard[i]]);
+  fIdx=0; fDone=0; $('forge-done').textContent='0'; loadForge();
+}
 function loadForge() {
   fSolved=false;
-  $('forge-next-btn').textContent=fIdx===FORGE_DATA.length-1?'Finish →':'Next round →';
+  $('forge-next-btn').textContent=fIdx===forgeRounds.length-1?'Finish →':'Next round →';
   document.querySelectorAll('.forge-panel .btn').forEach(b=>b.disabled=false);
-  const r = FORGE_DATA[fIdx]; fChecked = false; fRail = [];
+  const r = forgeRounds[fIdx]; fChecked = false; fRail = [];
   fBank = shuffle([...r.words,...r.dist]);
   document.getElementById('forge-round').textContent = fIdx + 1;
   document.getElementById('forge-cat').textContent = r.cat;
@@ -1816,7 +2070,7 @@ function loadForge() {
 }
 function renderForge() {
   if(!fChecked)$('forge-explain').className='explain-box';
-  const target = FORGE_DATA[fIdx].words, rail = document.getElementById('forge-rail'), bank = document.getElementById('forge-bank');
+  const target = forgeRounds[fIdx].words, rail = document.getElementById('forge-rail'), bank = document.getElementById('forge-bank');
   rail.innerHTML = fRail.length ? '' : '<span style="color:var(--muted); font-size:0.88rem;">Click icy tiles below to build the sentence...</span>';
   fRail.forEach((w, i) => {
     const t = document.createElement('button');
@@ -1837,7 +2091,7 @@ function renderForge() {
 }
 function checkForge() {
   if(fSolved)return;
-  const target = FORGE_DATA[fIdx].words; fChecked = true; renderForge();
+  const target = forgeRounds[fIdx].words; fChecked = true; renderForge();
   const exp = document.getElementById('forge-explain');
   if (fRail.length === target.length && fRail.every((w, i) => w === target[i])) {
     fSolved=true;
@@ -1853,7 +2107,7 @@ function checkForge() {
   }
 }
 function hintForge() {
-  const target = FORGE_DATA[fIdx].words;
+  const target = forgeRounds[fIdx].words;
   let p = 0; while (p < target.length && fRail[p] === target[p]) p++;
   if (p >= target.length) return;
   const need = target[p], bi = fBank.indexOf(need);
@@ -1864,7 +2118,7 @@ function hintForge() {
 function clearForge() { fBank.push(...fRail); fRail = []; fChecked = false; renderForge(); }
 function shuffleForgeBank() { fBank=shuffle(fBank); playSound('click'); renderForge(); }
 function nextForgeRound() {
-  if (fIdx < FORGE_DATA.length - 1) { fIdx++; advanceTeamTurn(); loadForge(); }
+  if (fIdx < forgeRounds.length - 1) { fIdx++; advanceTeamTurn(); loadForge(); }
   else { triggerFireworks(6); playSound('fanfare'); showToast('All 10 sentences complete!'); initForge(); showScreen('hub'); }
 }
 
@@ -1883,3 +2137,4 @@ initBingo();
 initMonopoly();
 initMemory();
 initForge();
+
