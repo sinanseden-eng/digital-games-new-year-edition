@@ -1,25 +1,43 @@
 # Activate Live iPad Buzzer (Tombala)
-The original single-computer game works without Firebase. The optional live room requires a Firebase project.
 
-## Firebase Console (one-time setup)
-1. Open https://console.firebase.google.com/ and choose the Firebase project. Use a dedicated project if possible.
-2. Under **Build → Authentication → Sign-in method**, enable **Anonymous**. The students will not need accounts.
-3. Under **Build → Realtime Database**, create a Realtime Database in a suitable region, with locked-down rules. Copy the **Database URL**, not a Firestore URL.
-4. Open **Project settings → General → Your apps**. Register a web app if necessary. Select **Config** and copy the public web app configuration into `firebase-config.js`, including `databaseURL`. Use `export const firebaseConfig = { ... };`. Never include a service-account key, private key, or Admin SDK credentials.
-5. In **Realtime Database → Rules**, publish the contents of `firebase.database.rules.json` if this is a new dedicated database. If the Firebase project already has an application, **merge only the `tombalaRoomsV1` subtree** into its existing rules; do not replace unrelated rules. **Important:** Realtime Database read/write rules cascade. A permissive ancestor rule (such as root `.read: true` or `.write: true`, or a root wildcard granting all users access) cannot be tightened by a child rule. If the existing database has such rules, do not use it for live rooms. Use a dedicated database instance or Firebase project, or have its rules safely redesigned first. The included rules permit anonymous room participants to atomically claim an open round once and submit one tile from the winning seat. Only the room creator can publish cards, stamps, round controls, or release a device. Rooms are private by unguessable invite code, not discoverable by listing the database.
-6. If the Firebase project requires authorised domains, add the actual site's domain in Authentication → Settings. Deploy the updated GitHub repo to the existing host. No build step or Firebase Hosting migration is required.
+Regular Tombala (2–4 players or teams on one computer) does not need Firebase.
+For live devices, use your Firebase project with Anonymous Authentication and Realtime Database enabled.
 
-## Upgrade an existing Firebase room
-Existing sites need the updated `tombalaRoomsV1` rules in `firebase.database.rules.json` before tablet cards can appear. In the **Realtime Database → Rules** editor, replace **only** the existing `tombalaRoomsV1` object under `rules` with the updated object; preserve all unrelated paths and existing default-deny rules. Click **Publish**. End any existing live room, refresh all three devices, and create a new room. If old rules are still active, the host displays a warning and the original teacher-stamping buzzer remains available.
+## Enable 3 or 4 live players
+
+The existing 2-player room uses `tombalaRoomsV1` exactly as before. The new 3/4-player rooms use `tombalaRoomsV2`, with a separate 11-character room code and new rules. Adding these rules does not change the existing two-player permission model.
+
+1. Open [Firebase Console](https://console.firebase.google.com/), select your existing project, then open **Realtime Database → Rules**.
+2. Back up the current rules (copy them into a local text file).
+3. If the currently published rules still consist only of `users`, `publicPosts`, `tombalaRoomsV1` and default-deny root read/write rules, use [firebase.multiplayer.merged.rules.json](./firebase.multiplayer.merged.rules.json). This full copy preserves those original paths and adds `tombalaRoomsV2`. Check it against your current rules before replacing.
+4. If other applications or paths have been added, preserve them. Instead copy only the `"tombalaRoomsV2": {...}` property from [firebase.multiplayer.rules.json](./firebase.multiplayer.rules.json) into the top-level `"rules"` object of your existing rules, with correct commas. Keep `tombalaRoomsV1` and all other rules unchanged.
+5. Click **Publish**. Never open the whole database to public reads/writes. You do not need a new Firebase account, web app, or API key.
+6. Refresh the game hub and devices. Choose **3** or **4** in the **Players / teams** selector, open **Live iPad Buzzer**, and create a new room. Scan each player's separate QR code or open the link on that player's device.
+
+Two-player live rooms remain compatible with the older V1 rules. If V2 rules are not yet published, the host displays a setup message when a 3/4-player live room cannot be created; local 3/4-player Tombala still works.
+
+## New dedicated Firebase project (one-time setup)
+
+1. Open Firebase Console and choose a project. A dedicated project/database is recommended.
+2. Under **Authentication → Sign-in method**, enable **Anonymous**.
+3. Under **Realtime Database**, create a database with default-deny rules.
+4. Copy the public web app configuration from **Project settings → General → Your apps** into `firebase-config.js`, including `databaseURL` (the Realtime Database URL, not Firestore). Use `export const firebaseConfig = { ... };`. Never include service-account keys or private keys.
+5. For a fresh dedicated database, publish [firebase.database.rules.json](./firebase.database.rules.json). For a shared database, merge only the Tombala subtrees. Firebase read/write permissions cascade: a permissive ancestor cannot be tightened by a more specific child rule. Keep root permissions restricted.
+6. If required, add the site's actual domain to Authentication → Settings → authorised domains.
 
 ## Play
-- Set exactly two teams. Open **Tombala → Live iPad Buzzer → Create live room**.
-- Scan Team A's QR with its iPad and Team B's QR with the other. If QR creation is blocked, copy the separate links or open `buzzer.html` on each iPad, enter the 10-character code and choose the assigned team.
-- Wait until both have joined. **Draw Next Clue** arms the buzzers and mirrors the clue on the tablets. The first accepted database transaction is the winner. Each tablet displays its assigned 3×5 ticket (15 tiles), with row progress. Only the winning tablet can tap a tile; the teacher’s PC checks the answer and broadcasts updated stamps.
-- When the teacher receives the winning Firebase lock, a **6-second** answer clock starts; the winning iPad also shows a countdown. The teacher's clock is authoritative. The winning team taps its answer before time expires. A wrong tile or timeout gives the other team a chance; a second wrong answer or timeout reveals the answer. The teacher may also select a tile manually or pass the turn. One completed horizontal row earns 1. Çinko, two rows earn 2. Çinko, and all three rows earn Tombala. Only the teacher decides whether a tile is correct; students cannot directly stamp their own card.
-- Close the room when finished. Use **Release this device** between clues if a tablet needs replacing. Refreshing a participant page preserves its anonymous identity on the same browser; do not use a different browser mid-game unless the teacher releases that seat.
-- For a real-world fairness check, connect both iPads to the same Wi-Fi. The first signal **received by Firebase** wins, not necessarily the exact first finger touch. Differences in network latency can affect very close ties.
-- Rooms expire after three hours. The host's **End live room** removes the room; if offline, removal is best-effort and the expiry still prevents further access. Expired abandoned rooms can be deleted in the Firebase console periodically. Normal Tombala can be used without creating a live room.
 
-## Tests
-The client is a static website using Firebase modular CDN libraries. Verify configuration, database rules and authorised domains with a real test room on all three devices before using it in class. The rules are designed to prevent a participant from changing round controls or claiming the other team's seat; a dedicated Firebase project is recommended for simple management.
+- Choose the number of players (2, 3 or 4) and the vocabulary level (B1, B1+, B2 or Mixed). A new card is dealt to each player or team. The global hub's team count changes as well.
+- For a live room, open the buzzer panel and create a room. Each player uses a different physical device/browser identity, with a unique card and buzzer. Scan or copy the corresponding invitation. Manual entry accepts a 10-character two-player room code or 11-character multiplayer room code beginning with M.
+- Wait until all selected players have joined. Draw a clue. The first transaction received by Firebase locks the round to one player. The teacher's PC is authoritative and starts a six-second timer.
+- The winning player taps a matching tile. Correct answers stamp the player's card and score points. Incorrect answers or timeouts reopen the buzzers to the remaining players, with every player allowed at most one attempt per clue. When everyone has failed, the answer is revealed. The teacher can pass the chance manually or reveal the answer.
+- The live room keeps its player count fixed. End the room before choosing a different number of players. Changes to the vocabulary level between clues deal new cards to all connected devices.
+- Use **Release this device** between clues if you need to replace a device. A seat is bound to one anonymous Firebase identity. Rejoining from the same browser retains that identity.
+- The first signal **received by Firebase** wins; different network latency can affect very close races. Connect all devices to the same reliable Wi-Fi when practical.
+- End the room when finished. Rooms expire after three hours. Expired abandoned rooms can be cleaned up in the Firebase console.
+
+## Security and tests
+
+V2 permissions are restricted to authenticated devices holding the unpredictable invite code. The room host alone creates, publishes or deletes cards, resets rounds, or releases seats. Participants can claim only an eligible, empty or already-owned seat, lock an open round once, and submit one tile for the same locked round. Participant writes cannot change exclusions, names, cards, the host, or expiry. None can list all rooms under the default-deny configuration.
+
+Use the Firebase Rules playground/emulator and a real 3/4-device test room once you publish your rules. Local simulation tests exercise all player counts, multi-chance answers and timeouts, card syncing and the legacy two-player path.

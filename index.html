@@ -8,7 +8,7 @@
 <link rel="preload" href="assets/hub.webp" as="image">
 <link rel="stylesheet" href="games.css">
 <link rel="stylesheet" href="winter.css">
-<link rel="stylesheet" href="buzzer.css">
+<link rel="stylesheet" href="buzzer.css?v=multi-2027">
 </head>
 <body data-view="hub">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.34 17L20.66 7M3.5 10.5l4-1.1-1-4M17.5 18.6l-1-4 4-1.1M3.5 13.5l4 1.1-1 4M17.5 5.4l-1 4 4 1.1"/></symbol>
@@ -215,6 +215,14 @@
         </div>
       </div>
 
+      <div class="game-header-actions" role="group" aria-label="Number of Tombala players" style="padding:10px 12px;margin:0 0 8px;background:rgba(7,27,54,.92);border:1px solid #d4e5ff42;border-radius:12px;">
+        <strong style="color:var(--gold-light);margin-right:4px;">Players / teams</strong>
+        <button type="button" class="btn btn-gold" id="bingo-players-2" aria-pressed="true" onclick="setBingoPlayerCount(2)">2</button>
+        <button type="button" class="btn btn-ice" id="bingo-players-3" aria-pressed="false" onclick="setBingoPlayerCount(3)">3</button>
+        <button type="button" class="btn btn-ice" id="bingo-players-4" aria-pressed="false" onclick="setBingoPlayerCount(4)">4</button>
+        <span id="bingo-players-note" style="color:var(--muted);font-size:.82rem;margin-left:auto;">One Tombala card per player or team.</span>
+      </div>
+
       <div class="game-header-actions" role="group" aria-label="Tombala vocabulary level" style="padding:10px 12px;margin:0 0 12px;background:rgba(7,27,54,.92);border:1px solid #d4e5ff42;border-radius:12px;">
         <strong style="color:var(--gold-light);margin-right:4px;">Vocabulary level</strong>
         <button type="button" class="btn btn-ice" id="bingo-level-0" aria-pressed="false" onclick="setBingoLevel('B1')">B1</button>
@@ -242,33 +250,48 @@
 
       <section id="live-panel" class="live-panel" hidden aria-label="Live iPad buzzer">
         <h3>Live iPad Buzzer</h3>
-        <p>Use two iPads, one per team. The first press received by Firebase wins the right to answer. The winning team has <strong>6 seconds</strong> to answer. Each iPad displays its own three-row card. Buzz first, then tap the matching tile before the countdown ends. A wrong answer or timeout passes the chance to the other team.</p>
+        <p>Connect one iPad, phone or tablet per player. The first press received by Firebase wins the right to answer. Each player has a three-row card and <strong>6 seconds</strong> to tap the matching tile after buzzing. A wrong answer or timeout reopens the buzzers for players who have not answered yet.</p>
         <div class="live-controls">
           <button type="button" class="btn btn-gold" id="live-create">Create live room</button>
-          <button type="button" class="btn btn-ice" id="live-pass" hidden disabled>Wrong answer — other team</button>
+          <button type="button" class="btn btn-ice" id="live-pass" hidden disabled>Wrong answer — pass chance</button>
           <button type="button" class="btn btn-ice" id="live-stop" hidden>End live room</button>
         </div>
         <div id="live-invites" hidden>
           <div class="live-room-caption">Room code: <span id="live-code" class="live-code"></span> · If scanning is unavailable, open <a href="buzzer.html" target="_blank" rel="noopener" style="color:#9fdefd">buzzer.html</a> on each iPad and enter the code and assigned team.</div>
           <div class="live-invites">
-            <div class="live-invite">
-              <strong id="live-team-0">Team A</strong><small id="live-joined-0">Waiting for iPad</small>
-              <img id="live-qr-0" alt="Scan to join Team A" hidden>
-              <a id="live-link-0" target="_blank" rel="noopener">Open Team A card &amp; buzzer</a>
-              <button class="btn btn-ice" id="live-copy-0" type="button">Copy Team A link</button>
+            <div class="live-invite" id="live-seat-0">
+              <strong id="live-team-0">Player 1</strong><small id="live-joined-0">Waiting for device</small>
+              <img id="live-qr-0" alt="Scan to join Player 1" hidden>
+              <a id="live-link-0" target="_blank" rel="noopener">Open Player 1 card &amp; buzzer</a>
+              <button class="btn btn-ice" id="live-copy-0" type="button">Copy Player 1 link</button>
               <button class="btn btn-ice" id="live-release-0" type="button" hidden>Release this device</button>
             </div>
-            <div class="live-invite">
-              <strong id="live-team-1">Team B</strong><small id="live-joined-1">Waiting for iPad</small>
-              <img id="live-qr-1" alt="Scan to join Team B" hidden>
-              <a id="live-link-1" target="_blank" rel="noopener">Open Team B card &amp; buzzer</a>
-              <button class="btn btn-ice" id="live-copy-1" type="button">Copy Team B link</button>
+            <div class="live-invite" id="live-seat-1">
+              <strong id="live-team-1">Player 2</strong><small id="live-joined-1">Waiting for device</small>
+              <img id="live-qr-1" alt="Scan to join Player 2" hidden>
+              <a id="live-link-1" target="_blank" rel="noopener">Open Player 2 card &amp; buzzer</a>
+              <button class="btn btn-ice" id="live-copy-1" type="button">Copy Player 2 link</button>
               <button class="btn btn-ice" id="live-release-1" type="button" hidden>Release this device</button>
+            </div>
+            <div class="live-invite" id="live-seat-2" hidden>
+              <strong id="live-team-2">Player 3</strong><small id="live-joined-2">Waiting for device</small>
+              <img id="live-qr-2" alt="Scan to join Player 3" hidden>
+              <a id="live-link-2" target="_blank" rel="noopener">Open Player 3 card &amp; buzzer</a>
+              <button class="btn btn-ice" id="live-copy-2" type="button">Copy Player 3 link</button>
+              <button class="btn btn-ice" id="live-release-2" type="button" hidden>Release this device</button>
+            </div>
+            <div class="live-invite" id="live-seat-3" hidden>
+              <strong id="live-team-3">Player 4</strong><small id="live-joined-3">Waiting for device</small>
+              <img id="live-qr-3" alt="Scan to join Player 4" hidden>
+              <a id="live-link-3" target="_blank" rel="noopener">Open Player 4 card &amp; buzzer</a>
+              <button class="btn btn-ice" id="live-copy-3" type="button">Copy Player 4 link</button>
+              <button class="btn btn-ice" id="live-release-3" type="button" hidden>Release this device</button>
             </div>
           </div>
         </div>
+        <p id="live-multi-warning" class="live-card-warning" hidden>Using 3–4 live devices for the first time? Publish the new multiplayer Firebase rules first. <a href="https://github.com/sinanseden-eng/digital-games-new-year-edition/blob/main/FIREBASE_SETUP.md#enable-3-or-4-live-players" target="_blank" rel="noopener">Setup instructions</a>.</p>
         <p id="live-card-warning" class="live-card-warning" hidden>Tablet cards need the updated Firebase Rules. Until then the buzzers still work, but the teacher must stamp the answers. See <a href="https://github.com/sinanseden-eng/digital-games-new-year-edition/blob/main/firebase.database.rules.json" target="_blank" rel="noopener">updated rules</a>.</p>
-        <p class="live-status" id="live-status" role="status" aria-live="polite">Create a private room for the two iPads.</p>
+        <p class="live-status" id="live-status" role="status" aria-live="polite">Create a private room for your players.</p>
       </section>
       <div class="bingo-boards-grid" id="bingo-boards"></div>
     </section>
@@ -404,8 +427,8 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="tombala-card.js"></script>
-<script src="games.js?v=tombala-levels-180"></script>
-<script type="module" src="buzzer-host.js"></script>
+<script src="games.js?v=multi-2027"></script>
+<script type="module" src="buzzer-host.js?v=multi-2027"></script>
 </body>
 </html>
 

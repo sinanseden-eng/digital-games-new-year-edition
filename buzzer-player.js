@@ -1,4 +1,4 @@
-import {connect, configured, roomCode, validCode, createAnswerClock, ANSWER_SECONDS} from './buzzer-core.js';
+import {connect, configured, roomCode, validCode, validSlot, isExcluded, createAnswerClock, ANSWER_SECONDS} from './buzzer-core.js?v=multi-2027';
 const $=id=>document.getElementById(id);
 let api, code='', slot=-1, state=null, connected=false, pressing=false, unwatch, unconnect, joining=false;
 const answerClock=createAnswerClock();
@@ -63,7 +63,7 @@ function render(){
   if(submittedRoundId&&submittedRoundId!==r?.id){submittedRoundId=null;selectedIndex=-1;}
   $('team-name').textContent=state?.names?.[slot]||'Team buzzer';
   $('round-clue').textContent=r?.clue||'Wait for the teacher to draw a clue.';
-  const enabled=!!(member&&connected&&!pressing&&r?.phase==='open'&&r.excluded!==slot);
+  const enabled=!!(member&&connected&&!pressing&&r?.phase==='open'&&!isExcluded(r,slot));
   $('buzz-button').disabled=!enabled;
   $('buzz-button').classList.toggle('ready',enabled);
   $('buzz-button').classList.toggle('won',member&&r?.phase==='locked'&&r.winner===slot);
@@ -76,14 +76,14 @@ function render(){
   if(submitting){message('Answer sent — checking the tile…');return;}
   if(r.phase==='locked')message(r.winner===slot?
     (hasCard()?((r.pick>=0||submittedRoundId===r.id)?'Answer submitted — wait for the result.':'🏆 You buzzed first! Tap the matching tile within '+ANSWER_SECONDS+' seconds.'):'🏆 You buzzed first! Tell the teacher your answer within '+ANSWER_SECONDS+' seconds.')
-    :'Other team buzzed first. Your card is locked.');
-  else if(r.phase==='open')message(r.excluded===slot?'Your chance has ended. The other team may buzz.':(hasCard()?'Ready! Find the answer on your card, then tap BUZZ.':'Ready! Tap BUZZ when you know the answer.'));
+    :'Another player buzzed first. Your card is locked.');
+  else if(r.phase==='open')message(isExcluded(r,slot)?'Your chance has ended. Remaining players may buzz.':(hasCard()?'Ready! Find the answer on your card, then tap BUZZ.':'Ready! Tap BUZZ when you know the answer.'));
   else message(r.clue?'Round complete — wait for the next clue.':'Joined! Waiting for the next clue.');
 }
 async function join(value,team){
   if(joining)return;
   const c=roomCode(value),s=Number(team);
-  if(!validCode(c)||![0,1].includes(s)){message('Enter the 10-character room code and select a team.');return;}
+  if(!validCode(c)||!validSlot(s)){message('Enter the room code and select your assigned player.');return;}
   if(!configured()){message('This game is waiting for Firebase setup. Ask the teacher.');return;}
   joining=true;$('join-button').disabled=true;message('Joining room…');
   try{
@@ -114,6 +114,6 @@ $('leave-button').addEventListener('click',()=>{
 });
 const p=new URLSearchParams(location.search);
 $('room-input').value=roomCode(p.get('room'));
-if(['0','1'].includes(p.get('team')))$('team-input').value=p.get('team');
-if(validCode($('room-input').value)&&['0','1'].includes(p.get('team')))join($('room-input').value,p.get('team'));
+if(['0','1','2','3'].includes(p.get('team')))$('team-input').value=p.get('team');
+if(validCode($('room-input').value)&&['0','1','2','3'].includes(p.get('team')))join($('room-input').value,p.get('team'));
 else if(!configured())message('Firebase setup is required before joining.');

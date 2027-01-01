@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1830">
   <title>New Year Arcade — Live Tombala</title>
-  <link rel="stylesheet" href="buzzer.css">
+  <link rel="stylesheet" href="buzzer.css?v=multi-2027">
 </head>
 <body class="buzzer-page">
 <main class="buzzer-tablet">
@@ -15,9 +15,9 @@
     <h1>Join live Tombala</h1>
     <form id="join-form">
       <label for="room-input">Room code</label>
-      <input id="room-input" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="10" placeholder="10-character code">
-      <label for="team-input">Your assigned team</label>
-      <select id="team-input" required><option value="0">Team A</option><option value="1">Team B</option></select>
+      <input id="room-input" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="11" placeholder="Room code">
+      <label for="team-input">Your assigned player</label>
+      <select id="team-input" required><option value="0">Player 1 (Team A)</option><option value="1">Player 2 (Team B)</option><option value="2">Player 3 (Team C)</option><option value="3">Player 4 (Team D)</option></select>
       <button id="join-button" type="submit" class="buzzer-primary">Join room</button>
     </form>
   </section>
@@ -33,6 +33,6 @@
   </section>
 </main>
 <script src="tombala-card.js"></script>
-<script type="module" src="buzzer-player.js"></script>
+<script type="module" src="buzzer-player.js?v=multi-2027"></script>
 </body>
 </html>

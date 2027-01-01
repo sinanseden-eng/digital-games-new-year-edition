@@ -238,15 +238,44 @@ function renameTeam(i,name){
   renderScoreboard();syncTeamViews();
   window.LiveBuzzer?.onNames(teams.map(t=>t.name));
 }
-function changeTeams(delta){
-  if(window.LiveBuzzer?.active)return showToast('End the live room before changing the number of teams.');
+function setTeamCount(count){
+  if(![2,3,4].includes(count)||count===teams.length)return false;
+  if(window.LiveBuzzer?.busy){showToast('End the live room before changing the number of players.');return false;}
+  if(turnBusy())return false;
   if(wheelPending || wheelDouble || memFlipped.length || currentBingoClue){
-    return showToast('Finish the open turn in '+(wheelPending||wheelDouble?'Wheel Blitz':memFlipped.length?'Memory':'Tombala')+' first.');
+    showToast('Finish the open turn in '+(wheelPending||wheelDouble?'Wheel Blitz':memFlipped.length?'Memory':'Tombala')+' first.');return false;
   }
   if((bingoCount || Object.keys(monoOwners).length || monoStarted) &&
-     !confirm('Restart Tombala and Winter Metropolis to change teams?'))return;
-  if(delta>0)addTeam();else removeTeam();
-  manageTeams();
+     !confirm('Change to '+count+' players? Tombala cards and the Winter Metropolis board will reset. Scores of remaining players stay.'))return false;
+  while(teams.length<count){
+    const i=teams.length;
+    teams.push({name:DEFAULT_NAMES[i],score:0,color:TEAM_COLORS[i],token:TEAM_TOKENS[i]});
+  }
+  if(teams.length>count)teams.splice(count);
+  if(activeTeamIdx>=count)activeTeamIdx=0;
+  renderScoreboard();
+  initBingo();
+  initMonopoly();
+  window.LiveBuzzer?.refreshCount();
+  showToast(count+' players — new Tombala cards dealt.');
+  return true;
+}
+function changeTeams(delta){
+  if(setTeamCount(teams.length+delta))manageTeams();
+}
+function setBingoPlayerCount(count){setTeamCount(count);}
+function paintBingoPlayers(){
+  const locked=!!window.LiveBuzzer?.busy;
+  for(const n of [2,3,4]){
+    const button=$('bingo-players-'+n);
+    if(!button)continue;
+    const selected=n===teams.length;
+    button.className='btn '+(selected?'btn-gold':'btn-ice');
+    button.setAttribute('aria-pressed',String(selected));
+    button.disabled=locked;
+  }
+  const note=$('bingo-players-note');
+  if(note)note.textContent=locked?'End live room to change player count.':'One Tombala card per player or team.';
 }
 function surprise(){showScreen(shuffle(Object.keys(SCENE_META).filter(k=>k!=='hub'))[0])}
 function showScreen(name) {
@@ -317,25 +346,6 @@ function showToast(msg) {
 function adjustScore(i, delta) { teams[i].score += delta; renderScoreboard(); }
 function awardActiveTeam(pts) { teams[activeTeamIdx].score += pts; renderScoreboard(); }
 function advanceTeamTurn() { activeTeamIdx = (activeTeamIdx + 1) % teams.length; renderScoreboard(); syncTeamViews(); }
-
-function addTeam() {
-  if (teams.length >= 4) { showToast('Maximum 4 teams reached!'); return; }
-  const i = teams.length;
-  teams.push({ name: DEFAULT_NAMES[i], score: 0, color: TEAM_COLORS[i], token: TEAM_TOKENS[i] });
-  renderScoreboard();
-  initBingo();
-  initMonopoly();
-  showToast(`${DEFAULT_NAMES[i]} joined the Winter Gala!`);
-}
-
-function removeTeam() {
-  if (teams.length <= 2) { showToast('Minimum 2 teams required!'); return; }
-  teams.pop();
-  if (activeTeamIdx >= teams.length) activeTeamIdx = 0;
-  renderScoreboard();
-  initBingo();
-  initMonopoly();
-}
 
 function resetAllScores() {
   teams.forEach(t => t.score = 0);
@@ -1197,6 +1207,7 @@ function setBingoLevel(level) {
 }
 window.BingoGame={
   get teamNames(){return teams.map(t=>t.name)},
+  paintPlayers:paintBingoPlayers,
   get clue(){return currentBingoClue?.clue||null},
   get cards(){return bingoBoards.map(b=>b.cells.map(c=>({term:c.term,stamped:c.stamped})))},
   pick:clickBingoCell,
@@ -1252,6 +1263,7 @@ function initBingo(level=bingoLevel) {
   document.getElementById('bingo-skip-btn').disabled = true;
   renderBingoBoards();
   paintBingoLevel();
+  paintBingoPlayers();
   window.LiveBuzzer?.onResolved();
   return true;
 }
